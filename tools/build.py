@@ -76,6 +76,14 @@ WORK = [("lambo-interior", "Glossline technician detailing the orange and black 
         ("062", "Blue McLaren 720S with doors up"), ("096", "Black Lamborghini Urus, detailed"),
         ("114", "Silver BMW 8 Series after a wash"), ("003", "White BMW X7 after a full detail"),
         ("039", "White Jaguar F-Type, detailed"), ("080", "Red Ford Explorer after a wash and wax")]
+REVIEWS = [  # real Google reviews (excerpts), CarPlay Mobile Detailing listing
+    ("Catelyn A.", "Ehis was amazing! He answered all of my questions, explained everything in detail, and made the entire process so easy. And let me tell you, my car looked ABSOLUTELY IMPECCABLE when they were done!! … If you’re thinking about getting your vehicle detailed, DO IT and book with Ehis!"),
+    ("Gabrielle S.", "I texted them around 6:00 AM looking for a detailing so I could sell a car. They responded around 7:00 and were there at 8:00 ready to go. The car looked shiny and as new as it could possibly look."),
+    ("Junior B.", "I got the wash and wax package, and I honestly can’t believe how good my car looks. The paint looks brand new again, and the shine is incredible. You can tell they really took their time instead of rushing through it."),
+    ("Celene R.", "They arrived on time and showed excellent attention to detail from start to finish. Professional, friendly and highly skilled. … Left my car looking brand new."),
+    ("Jason L.", "They scheduled me the next day, came out and did a bang up job. I couldn’t be more pleased driving my new clean truck. I highly recommend them."),
+]
+GOOGLE_REVIEWS_URL = "https://www.google.com/maps/place/CarPlay+Mobile+Detailing/@30.0136356,-95.5983078,17z/data=!4m8!3m7!1s0x8640d3f2c222a123:0x294eb048f10cd3d!8m2!3d30.0136356!4d-95.5983078!9m1!1b1"
 FAQS = [
     ("What is the final price of my detail?",
      "It depends on the size and condition of your vehicle. When our technician arrives they'll look over the whole vehicle and confirm the final price before any work starts. Want an accurate number ahead of time? Send us photos of the interior and exterior."),
@@ -485,6 +493,22 @@ def driveway():
 </div></section>"""
 
 
+def testimonials():
+    slides = "".join(f"""<figure class="tslide" role="group" aria-roledescription="slide" aria-label="{i+1} of {len(REVIEWS)}">
+      <div class="rstars" aria-label="5 out of 5 stars">{STAR*5}</div>
+      <blockquote>“{e(q)}”</blockquote>
+      <figcaption><b>{e(n)}</b><span>Google review</span></figcaption></figure>""" for i, (n, q) in enumerate(REVIEWS))
+    dots = "".join(f'<button type="button" class="tdot" aria-label="Show review {i+1}"></button>' for i in range(len(REVIEWS)))
+    return f"""<section class="band dark" id="testimonials" aria-roledescription="carousel" aria-label="Customer reviews"><div class="wrap">
+  <div class="head split">
+    <div style="display:grid;gap:14px"><span class="eyebrow">What customers say</span><h2>5.0 stars from 700+ Google reviews</h2></div>
+    <div class="tnav"><button type="button" class="tprev" aria-label="Previous review">&#8592;</button><button type="button" class="tnext" aria-label="Next review">&#8594;</button></div>
+  </div>
+  <div class="ttrack" tabindex="0">{slides}</div>
+  <div class="tfoot"><div class="tdots">{dots}</div><a class="tall" href="{GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">Read all reviews on Google &#8599;</a></div>
+</div></section>"""
+
+
 def steps():
     return """<section class="band" id="how"><div class="wrap">
   <div class="head"><span class="eyebrow">How to book</span><h2>Three steps to a clean car</h2></div>
@@ -579,7 +603,7 @@ def homepage():
 </header>
 <div class="strip"><div class="wrap"><span>We come to your home or office. Formerly CarPlay Mobile Detailing.</span><span class="sstar"><span class="rstars">{STAR*5}</span><b>700+ five-star reviews</b> &middot; One of Houston's top-rated mobile detailers</span></div></div>
 """
-    out += why() + driveway() + results(skip=[h[0] for h in HERO_BA]) + gallery(WORK) + crew() + packages() + membership() + steps() + quote() + area() + faq(FAQS) + email_offer() + book() + foot()
+    out += why() + driveway() + testimonials() + results(skip=[h[0] for h in HERO_BA]) + gallery(WORK) + crew() + packages() + membership() + steps() + quote() + area() + faq(FAQS) + email_offer() + book() + foot()
     return out
 
 

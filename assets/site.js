@@ -264,3 +264,27 @@ const INSTAGRAM = "carplayhtx"; // handle without the @
     if (window.scrollY > document.body.scrollHeight * 0.35) show();
   }, { passive: true });
 })();
+
+/* ---------- review slideshow ---------- */
+(function () {
+  const sec = document.getElementById("testimonials");
+  if (!sec) return;
+  const track = sec.querySelector(".ttrack");
+  const slides = [...track.children];
+  const dots = [...sec.querySelectorAll(".tdot")];
+  const step = () => slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth;
+  const idx = () => Math.round(track.scrollLeft / step());
+  const maxIdx = () => Math.max(0, Math.round((track.scrollWidth - track.clientWidth) / step()));
+  const go = (i) => { const m = maxIdx(); if (i > m) i = 0; if (i < 0) i = m; track.scrollTo({ left: i * step() }); };
+  const sync = () => { const i = idx(); dots.forEach((d, k) => d.setAttribute("aria-current", k === i ? "true" : "false")); };
+  sec.querySelector(".tnext").addEventListener("click", () => go(idx() + 1));
+  sec.querySelector(".tprev").addEventListener("click", () => go(idx() - 1));
+  dots.forEach((d, k) => d.addEventListener("click", () => go(Math.min(k, maxIdx()))));
+  track.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+  sync();
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let paused = false;
+  ["mouseenter", "focusin", "touchstart"].forEach(ev => sec.addEventListener(ev, () => paused = true, { passive: true }));
+  ["mouseleave", "focusout"].forEach(ev => sec.addEventListener(ev, () => paused = false));
+  setInterval(() => { if (!paused && !document.hidden) go(idx() + 1); }, 6000);
+})();
