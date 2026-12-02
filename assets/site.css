@@ -550,3 +550,5 @@ nav .logo small{color:var(--mute)}
 .g10{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;background:#eaf6ff;border:1px dashed var(--blue-d);border-radius:12px;padding:12px 14px;color:var(--ink);text-decoration:none;font-size:15px;min-height:44px}
 .g10 b{color:var(--blue-d)}
 .g10:hover{background:#dff1ff}
+.extlink{margin:18px 0 0;padding:14px 18px;border-radius:12px;background:#eef4ff;font-size:16px}
+.extlink a{color:#0b5cd5;text-decoration:none}

@@ -372,7 +372,7 @@ def foot():
     return f"""</main>
 <footer><div class="wrap">
   <div class="fbrand"><a class="logo" href="/" aria-label="Glossline home"><span class="wm">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a><div class="social"><a href="https://www.instagram.com/glosslinetx/" target="_blank" rel="noopener" aria-label="Glossline on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.8v3.1c-1.5 0-2.9-.4-4-1.2v6.1c0 3.3-2.6 5.7-5.8 5.7S5 18.1 5 15s2.6-5.6 5.8-5.6c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 0 0-.9-.2c-1.4 0-2.6 1.1-2.6 2.5s1.2 2.5 2.6 2.5 2.6-1.1 2.6-2.6V3z"/></svg></a><a href="https://www.facebook.com/glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg></a></div></div>
-  <div class="fl">{city_links}<a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
+  <div class="fl">{city_links}<a href="/exterior-wash/">$59 exterior wash</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
   <div class="legal">© <span id="yr">2026</span> Glossline Mobile Detailing. Formerly CarPlay Mobile Detailing. <a href="/terms/">Terms of Service</a> · <a href="/privacy/">Privacy Policy</a></div>
 </div></footer>
 """ + email_popup() + f"""<div class="mbar"><a class="btn pri book-link" href="#book">Book online now</a></div>
@@ -441,6 +441,7 @@ def packages(heading="Packages and prices"):
   <div class="head split"><div style="display:grid;gap:12px"><span class="eyebrow">Detail packages</span><h2>{e(heading)}</h2></div>
     <div class="sizes" role="group" aria-label="Vehicle size">{sizes}</div></div>
   <div class="pkgs four">{''.join(pkg_card(p) for p in PACKAGES)}</div>
+  <p class="extlink">Live within 5 miles of our shop? <a href="/exterior-wash/"><b>Get a $59 exterior hand wash</b> &rarr;</a></p>
   {builder()}
   {price_table()}
   <p class="note">Starting prices. We confirm the final price on site before we start, based on size and condition. You pay after.</p>
@@ -898,6 +899,50 @@ def hood_page(h):
     out += book(f"Book in {t} in about a minute. We come to you.") + foot()
     return out
 
+EXT = dict(price=59, bug=10, radius=5,
+           items=["Hand wash", "Spray wax", "Wheels cleaned", "Tire shine", "Exterior windows"])
+EXT_FAQ = [
+    ("Who can book the $59 exterior wash?", "It's only for homes and offices within 5 miles of our shop. Not sure if you're in range? Text us your address and we'll tell you."),
+    ("What's included?", "A hand wash, spray wax, wheels cleaned, tire shine and exterior windows. Bug removal is $10 extra."),
+    ("Is it the same price for SUVs and trucks?", "Yes. It's $59 for any size vehicle."),
+    ("How is it different from Wash & Wax?", "Wash & Wax adds wheel wells and door jambs and is available across our whole service area. The $59 exterior wash is a lighter wash for neighbors close to our shop."),
+    ("Do I need to be home?", "No. Leave the car where we can reach every side of it. We bring our own water and power, and you pay after."),
+]
+
+
+def exterior_page():
+    path = "/exterior-wash/"
+    inc = "".join(f"<li><b>{e(i)}</b></li>" for i in EXT["items"])
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "$59 exterior hand wash", "item": SITE + path}]}
+    svc = {"@context": "https://schema.org", "@type": "Service", "serviceType": "Mobile exterior hand wash",
+           "name": "Mobile exterior hand wash and spray wax", "provider": {"@id": SITE + "/#business"},
+           "description": "Hand wash, spray wax, wheels cleaned, tire shine and exterior windows at your home or office, within 5 miles of our shop. Bug removal $10 extra.",
+           "offers": {"@type": "Offer", "price": EXT["price"], "priceCurrency": "USD"}}
+    out = head("$59 Mobile Exterior Hand Wash & Spray Wax | Glossline",
+               "Mobile exterior hand wash and spray wax for $59, any size vehicle: wheels, tire shine and exterior windows. Bug removal +$10. Within 5 miles of our shop.",
+               path, [crumbs, faq_ld(EXT_FAQ), svc])
+    out += hero("Exterior hand wash", f"${EXT['price']} hand wash & spray wax.",
+                f"Any size vehicle, at your home or office. Only within {EXT['radius']} miles of our shop.", "Houston",
+                f'<a href="/">Home</a> / Exterior wash', ("See what's included", "#included"))
+    out += f"""<section class="band" id="included"><div class="wrap twocol">
+  <div class="prose">
+    <span class="eyebrow">Neighbors only</span>
+    <h2>A quick, clean outside for ${EXT['price']}</h2>
+    <p>We come to your driveway with our own water and power and wash your car by hand. You pay after.</p>
+    <ul class="mlist">{inc}<li><b>Bug removal</b> +${EXT['bug']}</li></ul>
+    <p class="feeline">Only available within {EXT['radius']} miles of our shop. Not sure? <a data-phone="sms" href="#">Text us your address</a>.</p>
+    <p>Want wheel wells and door jambs too? See <a href="/#packages">Wash &amp; Wax</a>.</p>
+    <div class="ctas"><a class="btn pri book-link" href="#book">Book the ${EXT['price']} wash</a><a class="btn line" href="/#packages">See all packages</a></div>
+  </div>
+  <img src="/img/work/045.webp" alt="Green BMW M4 after an exterior hand wash" loading="lazy" width="900" height="675">
+</div></section>
+"""
+    out += review_cards() + why() + steps() + faq(EXT_FAQ) + email_offer()
+    out += book(f"Book your ${EXT['price']} exterior wash in about a minute.") + foot()
+    return out
+
 
 def llms_txt():
     L = ["# Glossline Mobile Detailing", "",
@@ -924,6 +969,7 @@ def llms_txt():
          "## Packages (starting prices: " + " / ".join(SIZES) + ")"]
     for p in PACKAGES:
         L.append(f"- {p['name']}: " + " / ".join("$" + x for x in p["prices"]) + f". {p['what']} Includes: " + ", ".join(p["items"]) + ".")
+    L.append("- Exterior hand wash (only within 5 miles of our shop): $59 any size. Hand wash, spray wax, wheels cleaned, tire shine, exterior windows. Bug removal +$10. " + SITE + "/exterior-wash/")
     L += ["", "## Add-ons"] + [f"- {a['name']}: ${a['price']}. {a['what']}" for a in ADDONS]
     L += ["", "## Maintenance membership",
           "- Monthly (1 visit/month): " + " / ".join(f"${m} ({v})" for v, m, w, f in PLANS),
@@ -993,6 +1039,7 @@ def main():
     for h in HOODS:
         d = ROOT / h["slug"]; d.mkdir(exist_ok=True)
         (d / "index.html").write_text(hood_page(h))
+    (ROOT / "exterior-wash").mkdir(exist_ok=True); (ROOT / "exterior-wash" / "index.html").write_text(exterior_page())
     # Short link for yard signs / QR codes: /book/ forwards to the Urable booking page.
     BOOK_URL = "https://app.urable.com/virtual-shop/HjsLaeZbSEwOreS89EKc"
     (ROOT / "book").mkdir(exist_ok=True)
@@ -1005,7 +1052,7 @@ def main():
     for slug, t, d, secs in (("terms", "Terms of Service", "Terms of service for Glossline Mobile Detailing: booking, pricing, payment, travel fee, cancellations, membership and ceramic coating offer.", TERMS),
                              ("privacy", "Privacy Policy", "How Glossline Mobile Detailing collects, uses and protects your information.", PRIVACY)):
         (ROOT / slug).mkdir(exist_ok=True); (ROOT / slug / "index.html").write_text(legal_page(slug, t, d, secs))
-    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES] + [f"/{h['slug']}/" for h in HOODS] + ["/terms/", "/privacy/"]
+    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES] + [f"/{h['slug']}/" for h in HOODS] + ["/exterior-wash/", "/terms/", "/privacy/"]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
