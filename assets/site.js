@@ -164,7 +164,7 @@ const INSTAGRAM = "carplayhtx"; // handle without the @
     const book = document.getElementById("sumBook");
     book.classList.toggle("dim", !curPkg);
     const mb = document.querySelector(".mbar .book-link");
-    if (mb) mb.textContent = curPkg ? `Book · ${money(total)}` : "Book now";
+    if (mb) mb.textContent = curPkg ? `Book online · ${money(total)}` : "Book online now";
     const txt = document.getElementById("sumText");
     if (PHONE && txt) {
       const body = curPkg ? `Hi Glossline! I'd like a quote: ${lines.map(l => l[0]).join(" + ")} for my ${curLabel || SIZE_NAMES[curSize]}. Starting total ${money(total)}.` : "Hi Glossline! I'd like a quote.";

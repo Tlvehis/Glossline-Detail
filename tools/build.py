@@ -97,13 +97,14 @@ FAQS = [
      "Yes. A car detailed to showroom condition shows fewer flaws, which can help you get a better offer from a buyer or dealership."),
     ("Do I need to provide water or electricity?", "No. We bring our own water and power, so all we need is access to the vehicle."),
     ("Do I need to be home during the detail?", "No. Contactless detailing is available. Just tell us how we'll get to the vehicle when you book, and we'll let you know when it's done."),
+    ("How do I book?", "All bookings are made online. Choose your package, vehicle size, add-ons and a time, and you'll get a confirmation right away. Need a price first? Use the custom quote form."),
     ("Do I pay before or after?", "After. You pay once the appointment is finished."),
     ("Do you offer multi-car discounts?", "Yes, we do. Let us know how many vehicles when you book."),
     ("Will you come to my location?",
      "Yes. We service Spring, Tomball, Cypress, Houston (including River Oaks, Memorial, the Heights and City Centre), Willowbrook, Cypresswood and Louetta, plus Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland. Our technicians arrive fully equipped."),
     ("Is there a travel fee?",
      "Only for Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland, which are outside our main area. It's $50 per visit, and it's waived when you book 2 or more vehicles. Everywhere else, there's no travel fee."),
-    ("Do you offer same-day service?", "Yes. Same-day detailing is a $30 add-on. Call or text us and we'll fit you in the same day when a spot is open."),
+    ("Do you offer same-day service?", "Yes. Same-day detailing is a $30 add-on. Book online and add same-day detailing, and we'll fit you in the same day when a spot is open."),
     ("How does the membership work?",
      "Choose a monthly visit or a visit every two weeks. Monthly plans start at $109 a month, and every-2-weeks plans at $199 a month, depending on vehicle size. There's a one-time $99 sign-up fee, then we keep the car at a maintained level. Members get priority scheduling and 15% off add-ons. There's a 3-month minimum, then it's month to month. Sign up for the every-2-weeks plan with a 12-month commitment and we'll add a free 5-year ceramic coating and waive the sign-up fee."),
     ("Is this still CarPlay Mobile Detailing?", "Yes. CarPlay Mobile Detailing is now Glossline. Same owner, same team, same standards."),
@@ -198,7 +199,7 @@ def head(title, desc, path, extra_ld=None):
   <div class="links">
     <a href="/#why">Why us</a><a href="/#results">Results</a><a href="/#packages">Prices</a><a href="/#membership">Membership</a><a href="/#how">Book</a><a href="/#quote">Quote</a><a href="/#area">Areas</a>
   </div>
-  <div class="navcta"><a class="btn ghost" data-phone="tel" href="#">Call</a><a class="btn pri book-link" href="#book">Book now</a></div>
+  <div class="navcta"><a class="btn pri book-link" href="#book">Book online</a></div>
 </div></nav>
 <main id="main">
 """
@@ -212,7 +213,7 @@ def foot():
   <div class="fl">{city_links}<a data-ig href="#">Instagram</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
   <div class="legal">© <span id="yr">2026</span> Glossline Mobile Detailing. Formerly CarPlay Mobile Detailing.</div>
 </div></footer>
-""" + email_popup() + f"""<div class="mbar"><a class="btn ghost" data-phone="sms" href="#">Text us</a><a class="btn pri book-link" href="#book">Book now</a></div>
+""" + email_popup() + f"""<div class="mbar"><a class="btn pri book-link" href="#book">Book online now</a></div>
 <script src="/assets/vehicles.js"></script>
 <script src="/assets/site.js"></script>
 </body>
@@ -513,11 +514,12 @@ def steps():
     return """<section class="band" id="how"><div class="wrap">
   <div class="head"><span class="eyebrow">How to book</span><h2>Three steps to a clean car</h2></div>
   <div class="steps">
-    <div class="step"><span class="n">1</span><h3>Book online</h3><p>Pick your package, vehicle size and a time. Want an exact quote first? Send us a few photos.</p></div>
+    <div class="step"><span class="n">1</span><h3>Book online</h3><p>All appointments are booked online. Pick your package, vehicle size and a time. Want an exact quote first? Use the quote form.</p></div>
     <div class="step"><span class="n">2</span><h3>We arrive with water and power</h3><p>No hose or outlet needed. Your technician confirms the price before starting, or we can go contactless if you're away.</p></div>
     <div class="step"><span class="n">3</span><h3>Pay when it's done</h3><p>We walk you through the results before we leave. You pay after the job is finished.</p></div>
   </div>
-  <div class="ctas" style="margin-top:36px"><a class="btn pri book-link" href="#book">Book online</a><a class="btn line" data-phone="tel" href="#">Call <span class="num"></span></a><a class="btn line" data-phone="sms" href="#">Text us</a></div>
+  <div class="ctas" style="margin-top:36px"><a class="btn pri book-link" href="#book">Book online</a><a class="btn line" href="#quote">Get a custom quote</a></div>
+  <p class="onlyonline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8.5 14.5l2.5 2.5 4.5-4.5"/></svg><span><b>Bookings are online only.</b> Pick your package and time in about a minute.</span></p>
 </div></section>"""
 
 
@@ -569,12 +571,13 @@ def faq(items):
 </div></section>"""
 
 
-def book(line="Join 700+ five-star customers. Book in about a minute and we'll come to your home or office."):
+def book(line="Join 700+ five-star customers. All bookings are made online, and it takes about a minute. We'll come to your home or office."):
     return f"""<section class="band dark" id="book"><div class="wrap book">
   <div class="wm">Ready for the shine?</div><div class="ul"></div>
   <p class="lede">{e(line)}</p>
-  <div class="ctas" style="justify-content:center"><a class="btn pri book-link" href="#book" style="min-width:220px">Book your detail</a>
-  <a class="btn ghost" data-phone="sms" href="#">Text us photos for a quote</a></div>
+  <div class="ctas" style="justify-content:center"><a class="btn pri book-link" href="#book" style="min-width:240px">Book online now</a>
+  <a class="btn ghost" href="#quote">Get a custom quote</a></div>
+  <p class="onlyonline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8.5 14.5l2.5 2.5 4.5-4.5"/></svg><span><b>Bookings are online only.</b> Pick your package and time in about a minute.</span></p>
 </div></section>"""
 
 
@@ -591,7 +594,8 @@ def homepage():
       <div class="pitchwrap"><div class="come"><p class="come-h">We come to you.</p>
       <ul class="come-l"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>At your home</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M11 21v-3h2v3"/></svg>At your office</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg>We bring water</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>We bring power</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4 10-10"/></svg>Contactless available</li></ul></div>
       <p class="pitch"><b class="claim">One of Houston's top-rated mobile detailers.</b> Showroom-level detailing at your home or office. We bring our own water and power, and contactless detailing is available, so you don't even have to be home.</p></div>
-      <div class="ctas"><a class="btn pri book-link" href="#book">Book a detail</a><a class="btn ghost" href="#packages">Find my price</a></div>
+      <div class="ctawrap"><div class="ctas"><a class="btn pri book-link" href="#book">Book online</a><a class="btn ghost" href="#packages">Find my price</a></div>
+      <p class="onlyonline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8.5 14.5l2.5 2.5 4.5-4.5"/></svg><span><b>Bookings are online only.</b> Pick your package and time in about a minute.</span></p></div>
     </div>
     <div class="proof">
       <div class="p700"><b>700+</b>five-star reviews</div>
@@ -622,7 +626,8 @@ def city_page(c):
   <h1>Mobile car detailing in {e(n)}, TX</h1>
   <p class="come-h">We come to your home or office.</p>
   <p class="pitch lede" style="font-size:clamp(18px,2vw,21px);max-width:44ch">{e(c['intro'])}</p>
-  <div class="ctas"><a class="btn pri book-link" href="#book">Book in {e(n)}</a><a class="btn ghost" href="#packages">See prices</a></div>
+  <div class="ctas"><a class="btn pri book-link" href="#book">Book online in {e(n)}</a><a class="btn ghost" href="#packages">See prices</a></div>
+  <p class="onlyonline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8.5 14.5l2.5 2.5 4.5-4.5"/></svg><span><b>Bookings are online only.</b> Pick your package and time in about a minute.</span></p>
 </div></header>
 <div class="strip"><div class="wrap"><span>We come to your home or office. Formerly CarPlay Mobile Detailing.</span><span class="sstar"><span class="rstars">{STAR*5}</span><b>700+ five-star reviews</b> &middot; One of Houston's top-rated mobile detailers</span></div></div>
 <section class="band"><div class="wrap twocol">
@@ -642,7 +647,7 @@ def city_page(c):
     city_faq = [(f"Do you come to {n}?", f"Yes. We detail vehicles all over {n}, including {c['near']}. We come to your home, office or apartment."),
                 (f"Is there a travel fee in {n}?", fee_a)] + \
         [f for f in FAQS if f[0] in ("What is the final price of my detail?", "How long does it take?", "Which package is right for me?",
-                                    "Do I pay before or after?", "Do you offer same-day service?", "Do I need to provide water or electricity?", "Do I need to be home during the detail?")]
+                                    "How do I book?", "Do I pay before or after?", "Do you offer same-day service?", "Do I need to provide water or electricity?", "Do I need to be home during the detail?")]
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in city_faq]}
     out += why() + results(4) + packages(f"Detailing prices in {n}") + membership() + steps() + quote() + area(c["slug"]) + faq(city_faq) + email_offer()
