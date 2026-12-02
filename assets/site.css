@@ -293,3 +293,14 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1a1f26;padding-top:18px}
 .offer-r ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px;font-weight:600}
 .offer-r li{padding-left:28px;position:relative}
 .offer-r li::before{content:"";position:absolute;left:0;top:.2em;width:18px;height:18px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230b0d10' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+
+/* service area extras */
+.hoods{margin-top:18px;color:#d6dde5}
+.feenote{margin-top:10px;color:var(--mute-d);font-size:15px}
+.mapfig{margin:0;justify-self:center;width:100%;max-width:440px;display:grid;gap:10px}
+.mapfig .map{max-width:none}
+.mapfig figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:var(--mute-d);font-size:14px;justify-content:center}
+.k{display:inline-block;width:12px;height:12px;border-radius:50%}
+.k1{background:var(--blue)}
+.k2{border:3px solid var(--blue);margin-left:10px}
+.feeline{font-weight:600;color:var(--ink)}

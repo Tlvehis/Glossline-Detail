@@ -86,7 +86,9 @@ FAQS = [
     ("Do I pay before or after?", "After. You pay once the appointment is finished."),
     ("Do you offer multi-car discounts?", "Yes, we do. Let us know how many vehicles when you book."),
     ("Will you come to my location?",
-     "Yes. We service Spring, Tomball, Cypress, Katy, The Woodlands, downtown Houston and the surrounding cities. Our technicians arrive fully equipped."),
+     "Yes. We service Spring, Tomball, Cypress, Houston (including River Oaks, Memorial, the Heights and City Centre), Willowbrook, Cypresswood and Louetta, plus Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland. Our technicians arrive fully equipped."),
+    ("Is there a travel fee?",
+     "Only for Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland, which are outside our main area. It's $50 per visit, and it's waived when you book 2 or more vehicles. Everywhere else, there's no travel fee."),
     ("Do you offer same-day service?", "Yes. For same-day appointments, call ahead and we'll do our best to fit you in."),
     ("How does the membership work?",
      "Choose a monthly visit or a visit every two weeks. Monthly plans start at $109 a month, and every-2-weeks plans at $199 a month, depending on vehicle size. There's a one-time $99 sign-up fee, then we keep the car at a maintained level. Members get priority scheduling and 15% off add-ons. There's a 3-month minimum, then it's month to month. Sign up for the every-2-weeks plan with a 12-month commitment and we'll add a free 5-year ceramic coating and waive the sign-up fee."),
@@ -95,7 +97,7 @@ FAQS = [
 
 CITIES = [
     dict(slug="spring", name="Spring", photo="066",
-         near="Klein, Gleannloch Farms, Spring Creek Oaks and the neighborhoods along FM 2920 and Kuykendahl",
+         near="Klein, Gleannloch Farms, Spring Creek Oaks and the neighborhoods along Louetta, Cypresswood, FM 2920 and Kuykendahl",
          intro="Spring is home base for a lot of our regulars. We pull up to your driveway, office lot or apartment garage and get to work, so your Saturday stays yours.",
          extra="Spring families keep us busy with car-seat crumbs, pet hair and juice-box spills. The Deluxe Detail and its seat and carpet shampoo is made for exactly that."),
     dict(slug="tomball", name="Tomball", photo="047",
@@ -103,22 +105,40 @@ CITIES = [
          intro="From trucks that work all week to the family SUV, we detail vehicles all over Tomball without you having to drive anywhere.",
          extra="Lots of Tomball customers drive trucks. Wheels, wheel wells and door jambs are all part of the Deluxe Detail, and our 3rd-row SUV / truck pricing is listed up front."),
     dict(slug="cypress", name="Cypress", photo="071",
-         near="Bridgeland, Towne Lake, Fairfield, Coles Crossing and the neighborhoods along Highway 290",
+         near="Willowbrook, Bridgeland, Towne Lake, Fairfield, Coles Crossing and the neighborhoods along Highway 290",
          intro="Cypress has a lot of driveways, and we'll come to yours. Book online and a fully equipped Glossline technician shows up ready to work.",
          extra="Selling or trading in? A detail before you list can help your car show at its best and bring in a better offer."),
-    dict(slug="katy", name="Katy", photo="114",
+    dict(slug="katy", name="Katy", photo="114", fee=True,
          near="Cinco Ranch, Cross Creek Ranch, Elyson, Firethorne and the neighborhoods along I-10 and the Grand Parkway",
          intro="We bring the full Glossline detail to Katy, at your home or your office, on your schedule.",
          extra="Commuting on I-10 every day? A bi-weekly membership keeps the car at a maintained level, so it never gets to the point of needing a rescue."),
-    dict(slug="the-woodlands", name="The Woodlands", photo="098",
+    dict(slug="the-woodlands", name="The Woodlands", photo="098", fee=True,
          near="Sterling Ridge, Alden Bridge, Creekside Park, Cochran's Crossing, Panther Creek and the rest of the villages",
          intro="Whatever your village in The Woodlands, we'll come to you. No drop-off, no waiting room, just a detailed car in your driveway.",
          extra="Tree-lined streets mean pollen, sap and leaves. A clay bar treatment and hand wax, both part of the Deluxe Detail, give the paint a slick finish that's easier to keep clean."),
     dict(slug="houston", name="Houston", photo="064",
-         near="downtown, the Heights, Memorial, Garden Oaks and northwest Houston",
+         near="downtown, River Oaks, Memorial, City Centre, the Heights, Garden Oaks and northwest Houston",
          intro="We detail cars across Houston, including downtown. Book a time and we'll come to your home, office or parking garage.",
          extra="Parking in a downtown garage? Let us know when you book, and we'll confirm the details so we're ready to work on site."),
+    dict(slug="magnolia", name="Magnolia", photo="105", fee=True,
+         near="the neighborhoods along FM 1488 and FM 1774",
+         intro="We make the trip up to Magnolia so you don't have to drive anywhere. Your technician arrives fully equipped and details the car in your driveway.",
+         extra="Bigger lots and longer drives mean dusty trucks and SUVs. Wash & Wax keeps the outside sharp, and the Deluxe Detail resets the whole vehicle."),
+    dict(slug="humble", name="Humble", photo="080", fee=True,
+         near="Atascocita and the neighborhoods along FM 1960 and I-69",
+         intro="We detail cars across Humble and Atascocita, at home or at work, on a schedule that suits you.",
+         extra="Got a family hauler that's seen better days? Interior Only with seat shampoo brings the inside back without paying for exterior work you don't need."),
+    dict(slug="sugar-land", name="Sugar Land", photo="003", fee=True,
+         near="First Colony, Telfair, Riverstone and the neighborhoods along US 59 and Highway 6",
+         intro="Glossline comes to Sugar Land. Book online and we'll show up ready to work, so your car gets detailed while you get on with your day.",
+         extra="Want the shine to last? Add a clay bar and hand wax to any package, or ask about the free 5-year ceramic coating with a membership."),
+    dict(slug="pearland", name="Pearland", photo="117", fee=True,
+         near="Shadow Creek Ranch, Silverlake and the neighborhoods along Highway 288",
+         intro="We cover Pearland too. Pick a package, choose a time, and a Glossline technician comes to you fully equipped.",
+         extra="Tired of the same old commute grime? A monthly membership keeps your car at a maintained level, so it never needs a rescue."),
 ]
+NEIGHBORHOODS = ["River Oaks", "Memorial", "the Heights", "City Centre", "Willowbrook", "Cypresswood", "Louetta"]
+FEE_NOTE = "$50 travel fee for Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland. Waived when you book 2 or more vehicles."
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,125,700..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">')
@@ -341,10 +361,12 @@ def steps():
 </div></section>"""
 
 
-MAP_PTS = {  # dot x, y, label x, y, anchor
-    "tomball": (108, 98, 124, 103, "start"), "the-woodlands": (276, 72, 276, 50, "middle"),
-    "spring": (236, 152, 252, 157, "start"), "cypress": (122, 200, 138, 205, "start"),
-    "katy": (66, 296, 82, 301, "start"), "houston": (290, 302, 290, 334, "middle")}
+MAP_PTS = {  # dot x, y, label x, y, anchor (rough geography, north at top)
+    "magnolia": (62, 58, 78, 63, "start"), "tomball": (110, 100, 126, 105, "start"),
+    "the-woodlands": (262, 62, 262, 40, "middle"), "spring": (220, 140, 236, 145, "start"),
+    "humble": (330, 168, 330, 196, "middle"), "cypress": (118, 196, 134, 201, "start"),
+    "houston": (262, 262, 278, 267, "start"), "katy": (54, 288, 70, 293, "start"),
+    "sugar-land": (150, 336, 166, 341, "start"), "pearland": (300, 340, 300, 368, "middle")}
 
 
 def area_map(here=None):
@@ -353,16 +375,17 @@ def area_map(here=None):
         x, y, tx, ty, anc = MAP_PTS[c["slug"]]
         on = c["slug"] == here
         hl = ' fill="#5CC8FF"' if on else ""
-        dots.append(f'<circle cx="{x}" cy="{y}" r="{11 if on else 8}" fill="{"#fff" if on else "#5CC8FF"}"/>'
-                    f'<text x="{tx}" y="{ty}" text-anchor="{anc}"{hl}>{e(c["name"])}</text>')
-    return f"""<svg class="map" viewBox="0 0 400 400" role="img" aria-label="Map of the service area: {', '.join(c['name'] for c in CITIES)}">
+        if c.get("fee") and not on:
+            dot = f'<circle cx="{x}" cy="{y}" r="7" fill="#0b0d10" stroke="#5CC8FF" stroke-width="3"/>'
+        else:
+            dot = f'<circle cx="{x}" cy="{y}" r="{11 if on else 8}" fill="{"#fff" if on else "#5CC8FF"}"/>'
+        dots.append(dot + f'<text x="{tx}" y="{ty}" text-anchor="{anc}"{hl}>{e(c["name"])}</text>')
+    return f"""<figure class="mapfig"><svg class="map" viewBox="0 0 400 400" role="img" aria-label="Map of the service area: {', '.join(c['name'] for c in CITIES)}. Hollow dots have a travel fee.">
   <defs><radialGradient id="mg"><stop offset="0" stop-color="#5CC8FF" stop-opacity=".2"/><stop offset="1" stop-color="#5CC8FF" stop-opacity="0"/></radialGradient></defs>
-  <circle cx="200" cy="200" r="185" fill="none" stroke="#1f2730" stroke-width="2"/>
-  <circle cx="200" cy="200" r="125" fill="none" stroke="#1f2730" stroke-width="2"/>
-  <circle cx="200" cy="200" r="160" fill="url(#mg)"/>
-  <path d="M108 98 L276 72 L236 152 L122 200 L66 296 L290 302" fill="none" stroke="#5CC8FF" stroke-width="2" stroke-dasharray="4 8" opacity=".55"/>
-  <g font-family="Inter,sans-serif" font-weight="600" font-size="16" fill="#fff">{''.join(dots)}</g>
-</svg>"""
+  <circle cx="200" cy="200" r="190" fill="none" stroke="#1f2730" stroke-width="2"/>
+  <circle cx="190" cy="180" r="105" fill="url(#mg)" stroke="#2a3440" stroke-width="2" stroke-dasharray="3 6"/>
+  <g font-family="Inter,sans-serif" font-weight="600" font-size="15" fill="#fff">{''.join(dots)}</g>
+</svg><figcaption><span class="k k1"></span>No travel fee <span class="k k2"></span>$50 travel fee, waived for 2+ vehicles</figcaption></figure>"""
 
 
 def area(here=None):
@@ -370,8 +393,10 @@ def area(here=None):
     return f"""<section class="band dark" id="area"><div class="wrap area">
   <div><span class="eyebrow">Service area</span>
     <h2 style="margin-top:14px">We come to you across greater Houston</h2>
-    <p class="lede" style="margin-top:16px">We service Spring, Tomball, Cypress, Katy, The Woodlands, downtown Houston and the surrounding cities. Nearby and not sure? Ask us. We may still be able to come out.</p>
-    <div class="cities">{chips}</div></div>
+    <p class="lede" style="margin-top:16px">From Magnolia to Pearland, we bring the detail to your driveway. Not sure if you're covered? Ask us. We may still be able to come out.</p>
+    <div class="cities">{chips}</div>
+    <p class="hoods">Also covering {', '.join(NEIGHBORHOODS[:-1])} and {NEIGHBORHOODS[-1]}.</p>
+    <p class="feenote">{e(FEE_NOTE)}</p></div>
   {area_map(here)}
 </div></section>"""
 
@@ -406,7 +431,7 @@ def homepage():
     </div>
     <div class="proof">
       <div><b>700+</b>five-star reviews</div>
-      <div><b>6 areas</b>Spring to Katy to downtown</div>
+      <div><b>10 cities</b>Magnolia to Pearland</div>
       <div><b>Pay after</b>once the job is done</div>
     </div>
   </div>
@@ -444,11 +469,15 @@ def city_page(c):
     <p>Glossline brings the detail to you. We serve {e(c['near'])}, along with the rest of {e(n)}. Your technician arrives fully equipped, looks over the vehicle, confirms the price, and gets to work.</p>
     <p>{e(c['extra'])}</p>
     <p>You pay after the job is finished, and we walk you through the results before we leave.</p>
+    {f'<p class="feeline">{e(n)} has a $50 travel fee per visit. Book 2 or more vehicles and we waive it.</p>' if c.get('fee') else f'<p class="feeline">No travel fee in {e(n)}.</p>'}
   </div>
   <img src="/img/work/{c['photo']}.webp" alt="A vehicle freshly detailed by Glossline" loading="lazy" width="900" height="675">
 </div></section>
 """
-    city_faq = [(f"Do you come to {n}?", f"Yes. We detail vehicles all over {n}, including {c['near']}. We come to your home, office or apartment.")] + \
+    fee_a = (f"Yes, {n} has a $50 travel fee per visit. It's waived when you book 2 or more vehicles." if c.get("fee")
+             else f"No. There's no travel fee in {n}.")
+    city_faq = [(f"Do you come to {n}?", f"Yes. We detail vehicles all over {n}, including {c['near']}. We come to your home, office or apartment."),
+                (f"Is there a travel fee in {n}?", fee_a)] + \
         [f for f in FAQS if f[0] in ("What is the final price of my detail?", "How long does it take?", "Which package is right for me?",
                                     "Do I pay before or after?", "Do you offer same-day service?")]
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
