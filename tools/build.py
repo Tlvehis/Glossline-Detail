@@ -144,7 +144,7 @@ NEIGHBORHOODS = ["River Oaks", "Memorial", "the Heights", "City Centre", "Willow
 FEE_NOTE = "$50 travel fee for Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland. Waived when you book 2 or more vehicles."
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,125,700..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,300..700;1,125,700..800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">')
 
 STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#5CC8FF" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>'
 
@@ -407,16 +407,16 @@ def area_map(here=None):
     for c in CITIES:
         x, y, tx, ty, anc = MAP_PTS[c["slug"]]
         on = c["slug"] == here
-        hl = ' fill="#ffd447"' if on else ""
+        hl = ' fill="#4FB8F5"' if on else ""
         if c.get("fee") and not on:
-            dot = f'<circle cx="{x}" cy="{y}" r="7" fill="none" stroke="#fff" stroke-width="3"/>'
+            dot = f'<circle cx="{x}" cy="{y}" r="7" fill="#0a1a2c" stroke="#4FB8F5" stroke-width="3"/>'
         else:
-            dot = f'<circle cx="{x}" cy="{y}" r="{11 if on else 8}" fill="{"#ffd447" if on else "#fff"}"/>'
+            dot = f'<circle cx="{x}" cy="{y}" r="{11 if on else 8}" fill="{"#fff" if on else "#4FB8F5"}"/>'
         dots.append(dot + f'<text x="{tx}" y="{ty}" text-anchor="{anc}"{hl}>{e(c["name"])}</text>')
     return f"""<figure class="mapfig"><svg class="map" viewBox="0 0 400 400" role="img" aria-label="Map of the service area: {', '.join(c['name'] for c in CITIES)}. Hollow dots have a travel fee.">
-  <defs><radialGradient id="mg"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#5CC8FF" stop-opacity="0"/></radialGradient></defs>
-  <circle cx="200" cy="200" r="190" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
-  <circle cx="190" cy="180" r="105" fill="url(#mg)" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="3 6"/>
+  <defs><radialGradient id="mg"><stop offset="0" stop-color="#4FB8F5" stop-opacity=".16"/><stop offset="1" stop-color="#5CC8FF" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="200" cy="200" r="190" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"/>
+  <circle cx="190" cy="180" r="105" fill="url(#mg)" stroke="rgba(79,184,245,.35)" stroke-width="1.5" stroke-dasharray="3 6"/>
   <g font-family="Inter,sans-serif" font-weight="600" font-size="15" fill="#fff">{''.join(dots)}</g>
 </svg><figcaption><span class="k k1"></span>No travel fee <span class="k k2"></span>$50 travel fee, waived for 2+ vehicles</figcaption></figure>"""
 
