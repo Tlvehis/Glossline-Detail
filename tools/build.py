@@ -143,6 +143,7 @@ CITIES = [
 NEIGHBORHOODS = ["River Oaks", "Memorial", "the Heights", "City Centre", "Willowbrook", "Cypresswood", "Louetta"]
 FEE_NOTE = "$50 travel fee for Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland. Waived when you book 2 or more vehicles."
 
+QUOTE_EMAIL = "info@glosslinetx.com"
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,300..700;1,125,700..800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">')
 
@@ -183,7 +184,7 @@ def head(title, desc, path, extra_ld=None):
 <nav aria-label="Main"><div class="wrap">
   <a class="logo" href="/" aria-label="Glossline home"><span class="wm">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a>
   <div class="links">
-    <a href="/#why">Why us</a><a href="/#results">Results</a><a href="/#packages">Prices</a><a href="/#membership">Membership</a><a href="/#how">Book</a><a href="/#area">Areas</a>
+    <a href="/#why">Why us</a><a href="/#results">Results</a><a href="/#packages">Prices</a><a href="/#membership">Membership</a><a href="/#how">Book</a><a href="/#quote">Quote</a><a href="/#area">Areas</a>
   </div>
   <div class="navcta"><a class="btn ghost" data-phone="tel" href="#">Call</a><a class="btn pri book-link" href="#book">Book now</a></div>
 </div></nav>
@@ -199,7 +200,7 @@ def foot():
   <div class="fl">{city_links}<a data-ig href="#">Instagram</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
   <div class="legal">© <span id="yr">2026</span> Glossline Mobile Detailing. Formerly CarPlay Mobile Detailing.</div>
 </div></footer>
-<div class="mbar"><a class="btn ghost" data-phone="sms" href="#">Text us</a><a class="btn pri book-link" href="#book">Book now</a></div>
+""" + email_popup() + f"""<div class="mbar"><a class="btn ghost" data-phone="sms" href="#">Text us</a><a class="btn pri book-link" href="#book">Book now</a></div>
 <script src="/assets/vehicles.js"></script>
 <script src="/assets/site.js"></script>
 </body>
@@ -382,6 +383,86 @@ def why():
 </div></section>"""
 
 
+def quote():
+    pk = "".join(f'<option>{e(p["name"])}</option>' for p in PACKAGES)
+    return f"""<section class="band dark" id="quote"><div class="wrap qwrap">
+  <div class="qintro">
+    <span class="eyebrow">Custom quote</span>
+    <h2>Get a quote for your vehicle</h2>
+    <p class="lede">Heavy stains, pet hair, more than one vehicle, a fleet or something unusual? Tell us about it and add a few photos. We'll reply with an exact price, usually the same day.</p>
+    <ul class="qlist"><li>Exact price before we arrive</li><li>Photos help us quote accurately</li><li>No obligation to book</li></ul>
+    <p class="qalt">Prefer to text? <a data-phone="sms" href="#">Send photos by text</a></p>
+  </div>
+  <form class="qform" id="qform" action="https://formsubmit.co/{QUOTE_EMAIL}" method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="_subject" value="New quote request from glosslinetx.com">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="{SITE}/?quote=sent#quote">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="qrow">
+      <label>Full name<input name="name" autocomplete="name" required></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+    </div>
+    <div class="qrow">
+      <label>Email<input name="email" type="email" autocomplete="email"></label>
+      <label>ZIP code or city<input name="location" autocomplete="postal-code" required></label>
+    </div>
+    <div class="qrow">
+      <label>Vehicle (year, make, model)<input name="vehicle" placeholder="e.g. 2021 Toyota Highlander" required></label>
+      <label>Number of vehicles<select name="vehicles"><option>1</option><option>2</option><option>3</option><option>4+ / fleet</option></select></label>
+    </div>
+    <div class="qrow">
+      <label>Service you're interested in<select name="service">{pk}<option>Maintenance membership</option><option>5-year ceramic coating</option><option selected>Not sure, recommend one</option></select></label>
+      <label>Preferred date<input name="preferred_date" type="date"></label>
+    </div>
+    <label>Tell us about the condition<textarea name="details" rows="4" placeholder="Stains, pet hair, smells, scratches, anything we should know"></textarea></label>
+    <label class="qfile">Photos (optional, up to 5)<input name="attachment" type="file" accept="image/*" multiple></label>
+    <fieldset class="qpref"><legend>Best way to reach you</legend>
+      <label><input type="radio" name="contact_by" value="Text" checked> Text</label>
+      <label><input type="radio" name="contact_by" value="Call"> Call</label>
+      <label><input type="radio" name="contact_by" value="Email"> Email</label>
+    </fieldset>
+    <button class="btn pri" type="submit">Request my quote</button>
+    <p class="qnote" role="status" aria-live="polite"></p>
+    <p class="qfine">We only use your details to send your quote. No spam.</p>
+  </form>
+</div></section>"""
+
+
+def email_offer():
+    return f"""<section class="band paper" id="offer10"><div class="wrap e10">
+  <div><span class="eyebrow">Members of our list save</span>
+    <h2>10% off your first detail</h2>
+    <p class="lede">Join the Glossline email list and we'll send your 10% off code right away. Occasional offers only, never spam.</p></div>
+  <form class="e10form" data-e10>
+    <input type="hidden" name="_subject" value="New email signup (10% off) from glosslinetx.com">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="sr" for="e10-email">Email address</label>
+    <input id="e10-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
+    <button class="btn pri" type="submit">Get 10% off</button>
+    <p class="e10msg" role="status" aria-live="polite"></p>
+  </form>
+</div></section>"""
+
+
+def email_popup():
+    return """<div class="e10pop" id="e10pop" role="dialog" aria-modal="false" aria-labelledby="e10pop-h" hidden>
+  <button class="e10x" type="button" aria-label="Close">&times;</button>
+  <span class="eyebrow">Welcome offer</span>
+  <p class="e10h" id="e10pop-h">Take 10% off your first detail</p>
+  <p class="e10p">Enter your email and we'll show your code instantly.</p>
+  <form class="e10form" data-e10>
+    <input type="hidden" name="_subject" value="New email signup (10% off) from glosslinetx.com">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="sr" for="e10p-email">Email address</label>
+    <input id="e10p-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
+    <button class="btn pri" type="submit">Get my code</button>
+    <p class="e10msg" role="status" aria-live="polite"></p>
+  </form>
+</div>"""
+
+
 def steps():
     return """<section class="band" id="how"><div class="wrap">
   <div class="head"><span class="eyebrow">How to book</span><h2>Three steps to a clean car</h2></div>
@@ -475,7 +556,7 @@ def homepage():
 </header>
 <div class="strip"><div class="wrap"><span>We come to your home or office. Formerly CarPlay Mobile Detailing.</span><span>One of Houston's top-rated mobile detailers &middot; 700+ five-star reviews</span></div></div>
 """
-    out += why() + results(skip=[h[0] for h in HERO_BA]) + gallery(WORK) + crew() + packages() + membership() + steps() + area() + faq(FAQS) + book() + foot()
+    out += why() + results(skip=[h[0] for h in HERO_BA]) + gallery(WORK) + crew() + packages() + membership() + steps() + quote() + area() + faq(FAQS) + email_offer() + book() + foot()
     return out
 
 
@@ -516,7 +597,7 @@ def city_page(c):
                                     "Do I pay before or after?", "Do you offer same-day service?")]
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in city_faq]}
-    out += why() + results(4) + packages(f"Detailing prices in {n}") + membership() + steps() + area(c["slug"]) + faq(city_faq)
+    out += why() + results(4) + packages(f"Detailing prices in {n}") + membership() + steps() + quote() + area(c["slug"]) + faq(city_faq) + email_offer()
     out += f'<script type="application/ld+json">{json.dumps(faq_ld)}</script>'
     out += book(f"Book a mobile detail in {n} in about a minute. We'll confirm your time and show up ready to work.") + foot()
     return out

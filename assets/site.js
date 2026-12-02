@@ -202,3 +202,65 @@ const INSTAGRAM = "carplayhtx"; // handle without the @
     r.addEventListener("input", set); set();
   }
 })();
+
+/* ---------- custom quote form ---------- */
+(function () {
+  const f = document.getElementById("qform");
+  if (!f) return;
+  const note = f.querySelector(".qnote");
+  if (/[?&]quote=sent/.test(location.search)) {
+    note.textContent = "Thanks! Your quote request was sent. We'll get back to you shortly.";
+    note.classList.add("ok");
+  }
+  const file = f.querySelector('input[type=file]');
+  if (file) file.addEventListener("change", () => {
+    if (file.files.length > 5) { note.textContent = "Please choose up to 5 photos."; file.value = ""; }
+    else if ([...file.files].some(x => x.size > 8 * 1024 * 1024)) { note.textContent = "Each photo must be under 8 MB."; file.value = ""; }
+    else note.textContent = "";
+  });
+})();
+
+/* ---------- 10% off email signup ---------- */
+(function () {
+  const CODE = "GLOSS10";
+  const EMAIL = "info@glosslinetx.com";
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  const showCode = (form) => {
+    const msg = form.querySelector(".e10msg");
+    form.querySelectorAll("input:not([type=hidden]),button").forEach(x => { if (!x.classList.contains("hp")) x.hidden = true; });
+    msg.innerHTML = 'You’re in! Your code: <b class="e10code">' + CODE + '</b><span>Mention it when you book or add it to your booking notes for 10% off your first detail.</span>';
+    msg.classList.add("ok");
+  };
+  document.querySelectorAll("form[data-e10]").forEach(form => {
+    if (store.get("gl_e10") === "1") showCode(form);
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const msg = form.querySelector(".e10msg");
+      const btn = form.querySelector("button");
+      btn.disabled = true; msg.textContent = "Sending…";
+      try {
+        const r = await fetch("https://formsubmit.co/ajax/" + EMAIL, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
+        if (!r.ok) throw new Error("bad");
+        store.set("gl_e10", "1");
+        document.querySelectorAll("form[data-e10]").forEach(showCode);
+      } catch (e) {
+        btn.disabled = false;
+        msg.textContent = "Something went wrong. Please try again, or text us for your code.";
+      }
+    });
+  });
+  const pop = document.getElementById("e10pop");
+  if (!pop || store.get("gl_e10") === "1" || store.get("gl_e10_closed")) return;
+  const close = () => { pop.hidden = true; store.set("gl_e10_closed", "1"); };
+  pop.querySelector(".e10x").addEventListener("click", close);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !pop.hidden) close(); });
+  let shown = false;
+  const show = () => { if (shown) return; shown = true; pop.hidden = false; };
+  setTimeout(show, 15000);
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > document.body.scrollHeight * 0.35) show();
+  }, { passive: true });
+})();
