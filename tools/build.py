@@ -23,7 +23,7 @@ PACKAGES = [
          items=["Premium hand wash", "Spray wax", "Wheels and wheel wells detailed", "Tire shine", "Exterior windows", "Door jambs detailed"]),
     dict(name="Interior Only", what="Everything inside deep cleaned. No exterior work.",
          prices=["169.99", "199.99", "239.99", "279.99"],
-         items=["Panels, dash and console dusted", "Dashboard UV protectant", "Compressed-air blowout of cupholders and crevices",
+         items=["Panels, dash and console dusted", "Compressed-air blowout of cupholders and crevices",
                 "Full interior vacuum", "Leather seats exfoliated", "Floor mats cleaned", "Interior windows"]),
     dict(name="Deluxe Detail", what="Our full makeover inside and out, headliner and sun visors included.",
          prices=["259.99", "299.99", "349.99", "399.99"], feat="Most booked",
