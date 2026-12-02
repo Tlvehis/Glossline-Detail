@@ -467,16 +467,18 @@ def email_popup():
 
 
 def driveway():
-    return """<section class="band" id="onsite"><div class="wrap onsite">
-  <figure class="onsite-fig"><picture>
-    <source media="(max-width:800px)" srcset="/img/work/driveway-800.webp">
-    <img src="/img/work/driveway-1290.webp" alt="A Glossline technician detailing an SUV in a customer's driveway, with the Glossline van and equipment parked beside it" width="1290" height="520" loading="lazy">
-  </picture></figure>
-  <div class="onsite-txt">
-    <span class="eyebrow">Your driveway is our shop</span>
-    <h2>We bring everything to you</h2>
-    <p class="lede">Our van rolls up with its own water, power and professional equipment. You stay home or at work, and your car gets a full detail right where it's parked.</p>
+    return """<section class="band" id="onsite"><div class="wrap">
+  <div class="head split">
+    <div style="display:grid;gap:14px"><span class="eyebrow">Your driveway is our shop</span><h2>We bring everything to you</h2>
+      <p class="lede">Our van rolls up with its own water, power and professional equipment. You stay home or at work, and your car gets a full detail right where it's parked.</p></div>
     <ul class="onsite-l"><li>Own water and power</li><li>Pro extractors and tools</li><li>Contactless available</li></ul>
+  </div>
+  <div class="onsite-pics">
+    <picture>
+      <source media="(max-width:800px)" srcset="/img/work/driveway-800.webp">
+      <img src="/img/work/driveway-1290.webp" alt="A Glossline technician detailing an SUV in a customer's driveway, with the Glossline van and equipment parked beside it" width="1290" height="520" loading="lazy">
+    </picture>
+    <img src="/img/work/tech-windshield.webp" alt="A Glossline technician in gloves hand-drying the windshield of a black truck with a microfiber towel" width="960" height="715" loading="lazy">
   </div>
 </div></section>"""
 
