@@ -166,7 +166,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#5CC8FF" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>'
 
 
-SAME_AS = [GOOGLE_REVIEWS_URL.split("/data=")[0], "https://www.instagram.com/carplayhtx/"]
+SAME_AS = [GOOGLE_REVIEWS_URL.split("/data=")[0], "https://www.instagram.com/glosslinetx/", "https://www.tiktok.com/@glosslinetx", "https://www.facebook.com/glosslinetx"]
 WEBSITE_LD = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "name": "Glossline Mobile Detailing",
               "alternateName": ["Glossline", "CarPlay Mobile Detailing"], "url": SITE + "/", "publisher": {"@id": SITE + "/#business"}}
 
@@ -253,8 +253,8 @@ def foot():
     city_links = "".join(f'<a href="/{c["slug"]}/">{e(c["name"])}</a>' for c in CITIES)
     return f"""</main>
 <footer><div class="wrap">
-  <a class="logo" href="/" aria-label="Glossline home"><span class="wm">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a>
-  <div class="fl">{city_links}<a data-ig href="#">Instagram</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
+  <div class="fbrand"><a class="logo" href="/" aria-label="Glossline home"><span class="wm">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a><div class="social"><a href="https://www.instagram.com/glosslinetx/" target="_blank" rel="noopener" aria-label="Glossline on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.8v3.1c-1.5 0-2.9-.4-4-1.2v6.1c0 3.3-2.6 5.7-5.8 5.7S5 18.1 5 15s2.6-5.6 5.8-5.6c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 0 0-.9-.2c-1.4 0-2.6 1.1-2.6 2.5s1.2 2.5 2.6 2.5 2.6-1.1 2.6-2.6V3z"/></svg></a><a href="https://www.facebook.com/glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg></a></div></div>
+  <div class="fl">{city_links}<a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
   <div class="legal">© <span id="yr">2026</span> Glossline Mobile Detailing. Formerly CarPlay Mobile Detailing.</div>
 </div></footer>
 """ + email_popup() + f"""<div class="mbar"><a class="btn pri book-link" href="#book">Book online now</a></div>
@@ -465,6 +465,7 @@ def quote():
   <form class="qform" id="qform" action="https://formsubmit.co/{QUOTE_EMAIL}" method="POST" enctype="multipart/form-data">
     <input type="hidden" name="_subject" value="New quote request from glosslinetx.com">
     <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="came_from" data-src>
     <input type="hidden" name="_next" value="{SITE}/?quote=sent#quote">
     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="qrow">
@@ -505,6 +506,7 @@ def email_offer():
   <form class="e10form" data-e10>
     <input type="hidden" name="_subject" value="New email signup (10% off) from glosslinetx.com">
     <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="came_from" data-src>
     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label class="sr" for="e10-email">Email address</label>
     <input id="e10-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
@@ -523,6 +525,7 @@ def email_popup():
   <form class="e10form" data-e10>
     <input type="hidden" name="_subject" value="New email signup (10% off) from glosslinetx.com">
     <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="came_from" data-src>
     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label class="sr" for="e10p-email">Email address</label>
     <input id="e10p-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
@@ -729,6 +732,7 @@ def llms_txt():
          "- Email: info@glosslinetx.com",
          f"- Booking: online only at {SITE}/#book",
          f"- Custom quotes: {SITE}/#quote",
+         "- Instagram, TikTok and Facebook: @glosslinetx",
          "- Payment: after the job is finished",
          "- Reviews: 5.0 stars, 700+ five-star Google reviews",
          "",

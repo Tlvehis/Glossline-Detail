@@ -1,7 +1,7 @@
 /* ===== Edit these three lines ===== */
 const BOOK_URL = "https://app.urable.com/virtual-shop/HjsLaeZbSEwOreS89EKc"; // Glossline booking page on Urable
 const PHONE = "7133025350"; // digits only
-const INSTAGRAM = "carplayhtx"; // handle without the @
+const INSTAGRAM = "glosslinetx"; // handle without the @
 /* ================================== */
 
 (() => {
@@ -287,4 +287,20 @@ const INSTAGRAM = "carplayhtx"; // handle without the @
   ["mouseenter", "focusin", "touchstart"].forEach(ev => sec.addEventListener(ev, () => paused = true, { passive: true }));
   ["mouseleave", "focusout"].forEach(ev => sec.addEventListener(ev, () => paused = false));
   setInterval(() => { if (!paused && !document.hidden) go(idx() + 1); }, 6000);
+})();
+
+/* ---------- where visitors came from (shown in quote + signup emails) ---------- */
+(function () {
+  let src = null;
+  try {
+    const q = new URLSearchParams(location.search);
+    const u = q.get("utm_source");
+    if (u) src = u + (q.get("utm_medium") ? " / " + q.get("utm_medium") : "") + (q.get("utm_campaign") ? " / " + q.get("utm_campaign") : "");
+    else if (document.referrer && !document.referrer.includes(location.hostname)) {
+      const h = new URL(document.referrer).hostname.replace(/^www\./, "");
+      src = /instagram/.test(h) ? "instagram" : /tiktok/.test(h) ? "tiktok" : /facebook|fb\./.test(h) ? "facebook" : /google/.test(h) ? "google" : /bing/.test(h) ? "bing" : /chatgpt|openai/.test(h) ? "chatgpt" : /perplexity/.test(h) ? "perplexity" : h;
+    }
+    if (src) localStorage.setItem("gl_src", src); else src = localStorage.getItem("gl_src");
+  } catch (e) {}
+  document.querySelectorAll("input[data-src]").forEach(i => { i.value = src || "direct / unknown"; });
 })();

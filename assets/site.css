@@ -463,3 +463,10 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1a1f26;padding-top:18px}
 .ptadds{padding:16px 20px 4px;margin:0}
 .ptaddl{margin:0;padding:0 20px 20px 40px;columns:2;color:var(--mute);font-size:15px}
 @media(max-width:560px){.ptaddl{columns:1}}
+
+/* footer social */
+.fbrand{display:grid;gap:16px;align-content:start}
+.social{display:flex;gap:10px}
+.social a{width:44px;height:44px;border-radius:50%;border:1px solid #262e38;display:grid;place-items:center;color:#d6dde5}
+.social a:hover{border-color:var(--blue);color:var(--blue)}
+.social svg{width:20px;height:20px}
