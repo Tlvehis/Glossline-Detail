@@ -183,6 +183,53 @@ HOODS = [
          near="the neighborhoods along Louetta Road, Klein and the streets off Kuykendahl",
          intro="We're in the Louetta area most days, so it's easy to get a spot on the schedule.",
          why="School runs and daily commutes add up fast. Every-2-weeks visits keep the car clean, and the free coating protects the paint for 5 years."),
+    # Tomball / Cypress neighborhoods (Dec 2026)
+    dict(slug="lakes-at-northpointe", name="Lakes at Northpointe", city="Tomball", photo="039",
+         near="the gated streets off Spring Cypress Road between Highway 249 and Grant Road",
+         intro="Lakeside homes, gated streets and busy families. We detail right in your driveway.",
+         why="Lake breezes, pollen and Texas sun are hard on paint. A ceramic coating protects it, and every-2-weeks visits keep the inside fresh."),
+    dict(slug="lakewood-grove", name="Lakewood Grove", city="Tomball", photo="049",
+         near="the Lakewood Grove streets in the Northpointe and Lakewood area of Tomball",
+         intro="We're in the Lakewood area most days, so getting a spot on the schedule is easy.",
+         why="Tree-lined streets mean sap and pollen on the paint. The free ceramic coating sheds them, and regular visits keep the car looking new."),
+    dict(slug="lakewood-glen", name="Lakewood Glen", city="Cypress", photo="062",
+         near="the neighborhood off Grant Road and Louetta Road",
+         intro="Your car gets detailed at home while you get on with your day.",
+         why="Big oak trees and daily commutes add up. A membership keeps the car clean on a schedule, and the coating protects the paint for 5 years."),
+    dict(slug="heatherwood-village", name="Heatherwood Village", city="Tomball", photo="073",
+         near="the streets off Louetta Road and Grant Road, near the Faulkey Gully trail",
+         intro="Mature trees, shady streets and plenty of family cars. We bring the detail to your driveway.",
+         why="Shade trees drop sap and leaves on the paint. A ceramic coating keeps them from sticking, and every-2-weeks visits keep the family car under control."),
+    dict(slug="lakewood-forest", name="Lakewood Forest", city="Tomball", photo="081",
+         near="the Lakewood Forest sections on both sides of the Tomball and Cypress line, off Louetta and Grant",
+         intro="Lakewood Forest is right in our home area. We're nearby most days.",
+         why="Pollen, leaves and long drives on 249 wear down paint and interiors. The coating protects the outside, and a membership keeps the inside clean."),
+    dict(slug="mill-ridge-north", name="Mill Ridge North", city="Cypress", photo="096",
+         near="Mill Ridge Drive, Millvan Drive and the streets around the community pool and park",
+         intro="We detail at your home with our own water and power. No hose or outlet needed.",
+         why="Daily driving and Texas weather take a toll. Every-2-weeks visits keep the car clean, and the free coating keeps the paint glossy."),
+    dict(slug="cypress-creek-estates", name="Cypress Creek Estates", city="Cypress", photo="099",
+         near="the Cypress Creek Estates streets in north Cypress (77429)",
+         intro="Bigger homes and bigger vehicles. We detail them right where they're parked.",
+         why="Trucks and SUVs collect dust, bugs and road film fast. A ceramic coating makes them easier to keep clean, and regular visits keep them sharp."),
+    dict(slug="timberlake-estates", name="Timberlake Estates", city="Cypress", photo="117",
+         near="Timberlake Drive, Park Forest Drive and Lake Forest Drive",
+         intro="Big lots and long driveways mean plenty of room for us to work. We come to you.",
+         why="Wooded lots mean sap, leaves and pollen on the paint. The free ceramic coating protects it, and every-2-weeks visits keep it looking new."),
+    dict(slug="towne-lake", name="Towne Lake", city="Cypress", photo="045",
+         near="the Towne Lake neighborhoods off Barker Cypress Road and Highway 290, near The Boardwalk",
+         intro="Lake life, boat days and busy weekends. We keep your car clean without you leaving home.",
+         why="Lake trips, sun and sprinklers leave water spots and grime. A ceramic coating repels them, and every-2-weeks visits keep the car ready."),
+    dict(slug="bridgeland", name="Bridgeland", city="Cypress", photo="003",
+         near="the Bridgeland villages off Bridgeland Creek Parkway, Fry Road and the Grand Parkway",
+         intro="New homes, new cars. Protect them from day one, detailed right in your driveway.",
+         why="Wide-open sun and Grand Parkway commutes wear down new paint fast. Lock in a free 5-year ceramic coating while the car still looks new."),
+    dict(slug="tomball-apartments", name="Tomball apartments", title="Tomball Apartments", h1="Car detailing at your Tomball apartment.", city="Tomball", photo="114",
+         near="apartment communities all over Tomball",
+         intro="Live in an apartment? We detail your car in your parking lot or garage. No hose or outlet needed.",
+         why="No driveway, no problem. We bring our own water and power, and a membership keeps your car clean without you ever finding a car wash.",
+         apts=["Stone Loch", "Camden Northpointe", "Bridgewater", "Marymont", "Rudel Crossing", "Oak Bend", "Augusta Meadows",
+               "Willow Creek", "The Tennyson at Tomball", "Haven at Treeline", "Everlee", "Lakewood Apartments"]),
 ]
 FEE_NOTE = "$50 travel fee for Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland. Waived when you book 2 or more vehicles."
 
@@ -766,11 +813,13 @@ def city_page(c):
 
 def hood_page(h):
     n = h["name"]; t = h.get("title", n); path = f"/{h['slug']}/"
+    apts_html = (f'<p><b>We come to communities like</b> {e(", ".join(h["apts"][:-1]))} and {e(h["apts"][-1])}. Check your community\'s rules on car care in the lot.</p>') if h.get("apts") else ""
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": f"Mobile detailing in {t}", "item": SITE + path}]}
     lo_m = min(m for _, m, _, _ in PLANS); lo_w = min(w for _, _, w, _ in PLANS)
-    hfaq = [(f"Do you come to {t}?", f"Yes. We detail cars all over {n}, including {h['near']}. No travel fee."),
+    hfaq = [(("Do you detail cars at Tomball apartments?", "Yes. We detail in apartment parking lots and garages all over Tomball, with our own water and power. No travel fee.")
+             if h.get("apts") else (f"Do you come to {t}?", f"Yes. We detail cars all over {n}, including {h['near']}. No travel fee.")),
             (f"How does the free ceramic coating work?",
              "Join the every-2-weeks membership with a 12-month commitment, billed monthly, and we ceramic coat your vehicle for free (a $999 to $1,500 value). No sign-up fee. Cancel before 12 months and you pay the unused part of the coating value, prorated by month. One vehicle per plan."),
             ] + [f for f in FAQS if f[0] in ("How does the membership work?", "What is the final price of my detail?", "Do I need to be home during the detail?", "Do I pay before or after?")]
@@ -780,7 +829,7 @@ def hood_page(h):
     out = head(f"Mobile Detailing in {t}, {h['city']} | Free Ceramic Coating with Membership | Glossline",
                f"Mobile car detailing in {t}, {h['city']}, TX. Join the every-2-weeks membership and get a free 5-year ceramic coating. Monthly plans from ${lo_m}. 5.0 stars, 700+ reviews.",
                path, [crumbs, faq_ld(hfaq), svc])
-    out += hero(f"Mobile detailing in {t}", f"Free ceramic coating for {t} members.",
+    out += hero(f"Mobile detailing in {t}", h.get("h1", f"Free ceramic coating for {t} members."),
                 f"Join the every-2-weeks membership and we coat your car for free. From ${lo_w} a month for 2 visits.", n,
                 f'<a href="/">Home</a> / <a href="/{h["city"].lower()}/">{e(h["city"])}</a> / {e(t)}', ("See membership plans", "#membership"))
     out += coat_banner(t)
@@ -790,6 +839,7 @@ def hood_page(h):
     <h2>Why {e(t)} drivers go member</h2>
     <p>{e(h['intro'])}</p>
     <p>{e(h['why'])}</p>
+    {apts_html}
     <ul class="mlist"><li><b>Free 5-year ceramic coating</b> on the every-2-weeks plan</li><li><b>From ${lo_w}/month</b> for 2 visits a month</li><li><b>15% off add-ons</b> and first pick of times</li><li><b>No travel fee</b> in {e(t)}</li></ul>
     <div class="ctas"><a class="btn pri" href="#membership">Pick my plan</a><a class="btn line book-link" href="#book">Book a one-time detail</a></div>
   </div>
