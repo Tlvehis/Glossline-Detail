@@ -1,0 +1,397 @@
+#!/usr/bin/env python3
+"""Builds index.html and the city pages from the data below.
+
+Edit prices, packages, FAQs or cities here, then run:  python3 tools/build.py
+Booking link, phone and Instagram live in assets/site.js.
+"""
+from html import escape as e
+from pathlib import Path
+import json
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://www.glosslinetx.com"
+
+SIZES = ["Small car", "Mid-size SUV", "3rd-row SUV / truck", "Minivan"]
+
+DETAILS = [
+    dict(name="The Cheapskate", what="A quick refresh for a car that's already in good shape.",
+         prices=None,
+         items=["Quick dusting", "Vacuum (trunk not included)", "Hand wash", "Tire shine", "Windows inside and out"]),
+    dict(name="Middle Class Detail", what="A real detail inside and out for a car that's overdue.",
+         prices=["199.99", "239.99", "289.99", "339.99"],
+         items=["Panels, dash and console dusted", "Dashboard UV protectant", "Compressed-air blowout of cupholders and crevices",
+                "Full interior vacuum", "Leather seats exfoliated", "Leather and plastics conditioned", "Floor mats cleaned",
+                "Windows inside and out", "Premium hand wash and spray wax", "Wheels and wheel wells detailed",
+                "Tire shine", "Door jambs detailed"]),
+    dict(name="Upper Class Detail", what="Our full makeover. Seats and carpets shampooed, paint clayed and hand waxed.",
+         prices=["259.99", "299.99", "349.99", "399.99"], feat="Most booked",
+         items=["Everything in the Middle Class Detail", "Seat and carpet shampoo", "Headliner and sun visors cleaned",
+                "Leather and plastics exfoliated and conditioned", "Clay bar treatment", "Hand wax for a longer-lasting shine",
+                "Bug and grime removal"]),
+]
+SINGLES = [
+    dict(name="Wash & Wax", what="Exterior only. A premium hand wash finished with wax, wheels and tires included.",
+         prices=["159.99", "199.99", "249.99", "299.99"], items=[]),
+    dict(name="Full Interior Cleaning", what="Interior only. Every surface inside cleaned, from the headliner to the floor mats.",
+         prices=["199.99", "249.99", "299.99", "349.99"], items=[]),
+]
+ADDONS = [("Pet hair removal", "$30"), ("My car is a hot mess", "$40")]
+PLANS = [("Cars & small SUVs", 300, False), ("Tahoes & trucks", 350, True), ("Minivans", 400, False)]
+
+BA = [  # (file stem, caption)
+    ("seat-tan", "Cloth seat, stain removal"), ("console", "Center console"),
+    ("stained-bench", "Rear bench shampoo"), ("pet-hair", "Pet hair removal"),
+    ("cupholders", "Cupholders and storage"), ("cloth-seat", "Water stains lifted"),
+    ("rear-bench", "Back seat shampoo"), ("leather-bench", "Leather and carpet"),
+]
+WORK = [("045", "Green BMW M4 after a wash and wax"), ("066", "Blue Corvette Stingray, freshly detailed"),
+        ("071", "White Mercedes G-Wagon after a full detail"), ("098", "Black Rolls-Royce Ghost, detailed"),
+        ("049", "Lime green Lamborghini Huracan, detailed"), ("099", "Black Mercedes G-Wagon after a detail"),
+        ("062", "Blue McLaren 720S with doors up"), ("096", "Black Lamborghini Urus, detailed"),
+        ("114", "Silver BMW 8 Series after a wash"), ("003", "White BMW X7 after a full detail"),
+        ("039", "White Jaguar F-Type, detailed"), ("080", "Red Ford Explorer after a wash and wax")]
+FAQS = [
+    ("What is the final price of my detail?",
+     "It depends on the size and condition of your vehicle. When our technician arrives they'll look over the whole vehicle and confirm the final price before any work starts. Want an accurate number ahead of time? Send us photos of the interior and exterior."),
+    ("How long does it take?",
+     "Most full details take 2 to 3 hours. A vehicle in rough shape can take 4 to 5. We'll tell you the expected time after we inspect it, before we start cleaning."),
+    ("Which package is right for me?",
+     "If your car is fairly new and just needs a refresh, The Cheapskate is enough. If it's dirty and hasn't been cleaned in a while, go with the Middle Class Detail. If there are kids, pets or stains involved, or you're selling, trading in or giving it as a gift, the Upper Class Detail is the one. The main difference: Upper Class adds seat and carpet shampoo, plus a clay bar treatment and hand wax for a longer-lasting shine."),
+    ("Why does it cost more than a car wash?",
+     "We take as long as the car needs. If it can be cleaned, we clean it, getting into every crack and crevice, which is also why our details last. If you're after a quick 30-minute, $50 clean, we're probably not the right fit. If you want your car looking new again, you're in the right place."),
+    ("Can a detail help when I sell or trade in my car?",
+     "Yes. A car detailed to showroom condition shows fewer flaws, which can help you get a better offer from a buyer or dealership."),
+    ("Do I pay before or after?", "After. You pay once the appointment is finished."),
+    ("Do you offer multi-car discounts?", "Yes, we do. Let us know how many vehicles when you book."),
+    ("Will you come to my location?",
+     "Yes. We service Spring, Tomball, Cypress, Katy, The Woodlands, downtown Houston and the surrounding cities. Our technicians arrive fully equipped."),
+    ("Do you offer same-day service?", "Yes. For same-day appointments, call ahead and we'll do our best to fit you in."),
+    ("How does the membership work?",
+     "We come every two weeks to keep your vehicle at a maintained level. Pricing depends on vehicle size and is billed monthly."),
+    ("Is this still CarPlay Mobile Detailing?", "Yes. CarPlay Mobile Detailing is now Glossline. Same owner, same team, same standards."),
+]
+
+CITIES = [
+    dict(slug="spring", name="Spring", photo="066",
+         near="Klein, Gleannloch Farms, Spring Creek Oaks and the neighborhoods along FM 2920 and Kuykendahl",
+         intro="Spring is home base for a lot of our regulars. We pull up to your driveway, office lot or apartment garage and get to work, so your Saturday stays yours.",
+         extra="Spring families keep us busy with car-seat crumbs, pet hair and juice-box spills. The Upper Class Detail and its seat and carpet shampoo is made for exactly that."),
+    dict(slug="tomball", name="Tomball", photo="047",
+         near="Old Town Tomball, Rosehill, Northpointe and the homes off Highway 249 and FM 2920",
+         intro="From trucks that work all week to the family SUV, we detail vehicles all over Tomball without you having to drive anywhere.",
+         extra="Lots of Tomball customers drive trucks. Wheels, wheel wells and door jambs are part of every Middle Class and Upper Class Detail, and our 3rd-row SUV / truck pricing is listed up front."),
+    dict(slug="cypress", name="Cypress", photo="071",
+         near="Bridgeland, Towne Lake, Fairfield, Coles Crossing and the neighborhoods along Highway 290",
+         intro="Cypress has a lot of driveways, and we'll come to yours. Book online and a fully equipped Glossline technician shows up ready to work.",
+         extra="Selling or trading in? A detail before you list can help your car show at its best and bring in a better offer."),
+    dict(slug="katy", name="Katy", photo="114",
+         near="Cinco Ranch, Cross Creek Ranch, Elyson, Firethorne and the neighborhoods along I-10 and the Grand Parkway",
+         intro="We bring the full Glossline detail to Katy, at your home or your office, on your schedule.",
+         extra="Commuting on I-10 every day? A bi-weekly membership keeps the car at a maintained level, so it never gets to the point of needing a rescue."),
+    dict(slug="the-woodlands", name="The Woodlands", photo="098",
+         near="Sterling Ridge, Alden Bridge, Creekside Park, Cochran's Crossing, Panther Creek and the rest of the villages",
+         intro="Whatever your village in The Woodlands, we'll come to you. No drop-off, no waiting room, just a detailed car in your driveway.",
+         extra="Tree-lined streets mean pollen, sap and leaves. A clay bar treatment and hand wax, both part of the Upper Class Detail, give the paint a slick finish that's easier to keep clean."),
+    dict(slug="houston", name="Houston", photo="064",
+         near="downtown, the Heights, Memorial, Garden Oaks and northwest Houston",
+         intro="We detail cars across Houston, including downtown. Book a time and we'll come to your home, office or parking garage.",
+         extra="Parking in a downtown garage? Let us know when you book, and we'll confirm the details so we're ready to work on site."),
+]
+
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,125,700..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">')
+
+STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#5CC8FF" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>'
+
+
+def head(title, desc, path, extra_ld=None):
+    url = SITE + path
+    ld = {
+        "@context": "https://schema.org", "@type": "AutoWash", "name": "Glossline Mobile Detailing",
+        "alternateName": "CarPlay Mobile Detailing", "url": SITE + "/", "image": SITE + "/img/og.jpg",
+        "description": "Mobile car detailing that comes to you in Spring, Tomball, Cypress, Katy, The Woodlands and Houston, TX.",
+        "priceRange": "$$$", "paymentAccepted": "Payment after service",
+        "areaServed": [{"@type": "City", "name": c["name"] + ", TX"} for c in CITIES],
+    }
+    lds = [ld] + (extra_ld or [])
+    ldtxt = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in lds)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Glossline Mobile Detailing">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{FONTS}
+<link rel="stylesheet" href="/assets/site.css">
+{ldtxt}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="/" aria-label="Glossline home"><span class="wm">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a>
+  <div class="links">
+    <a href="/#packages">Packages</a><a href="/#membership">Membership</a><a href="/#results">Results</a><a href="/#area">Service area</a><a href="/#faq">FAQ</a>
+  </div>
+  <div class="navcta"><a class="btn ghost" data-phone="tel" href="#">Call</a><a class="btn pri book-link" href="#book">Book now</a></div>
+</div></nav>
+<main id="main">
+"""
+
+
+def foot():
+    city_links = "".join(f'<a href="/{c["slug"]}/">{e(c["name"])}</a>' for c in CITIES)
+    return f"""</main>
+<footer><div class="wrap">
+  <a class="logo" href="/" aria-label="Glossline home"><span class="wm" style="color:#fff">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a>
+  <div class="fl">{city_links}<a data-ig href="#">Instagram</a><a data-phone="tel" href="#"><span class="num"></span></a></div>
+  <div class="legal">© <span id="yr">2026</span> Glossline Mobile Detailing. Formerly CarPlay Mobile Detailing.</div>
+</div></footer>
+<div class="mbar"><a class="btn ghost" data-phone="sms" href="#">Text us</a><a class="btn pri book-link" href="#book">Book now</a></div>
+<script src="/assets/site.js"></script>
+</body>
+</html>
+"""
+
+
+def pkg_card(p):
+    feat = p.get("feat")
+    if p["prices"]:
+        price = (f'<div class="price"><small>From</small><span data-prices="{"|".join(p["prices"])}">${p["prices"][0]}</span></div>')
+    else:
+        price = '<div class="price ask"><small>Price</small>Ask us</div>'
+    items = "".join(f"<li>{e(i)}</li>" for i in p["items"])
+    return f"""<article class="pkg{' feat' if feat else ''}">{f'<span class="badge">{e(feat)}</span>' if feat else ''}
+  <h3>{e(p['name'])}</h3><p class="what">{e(p['what'])}</p>{price}
+  {f'<ul>{items}</ul>' if items else ''}<span class="sp"></span>
+  <a class="btn {'pri' if feat else 'ink'} book-link" href="#book">Book {e(p['name'].replace(' Detail',''))}</a>
+</article>"""
+
+
+def packages(heading="Packages and prices"):
+    sizes = "".join(f'<button type="button" aria-pressed="{str(i == 0).lower()}">{e(s)}</button>' for i, s in enumerate(SIZES))
+    return f"""<section class="band" id="packages"><div class="wrap">
+  <div class="head split">
+    <div style="display:grid;gap:14px"><span class="eyebrow">Detail packages</span><h2>{e(heading)}</h2>
+      <p class="lede">Pick your vehicle size to see prices. Every package is done on site by a Glossline technician.</p></div>
+    <div class="sizes" role="group" aria-label="Vehicle size">{sizes}</div>
+  </div>
+  <div class="pkgs">{''.join(pkg_card(p) for p in DETAILS)}</div>
+  <h3 style="margin:48px 0 18px">Just the outside, or just the inside</h3>
+  <div class="pkgs">{''.join(pkg_card(p) for p in SINGLES)}</div>
+  <div class="addons" aria-label="Add-ons">{''.join(f'<div>{e(n)}<span>{e(v)}</span></div>' for n, v in ADDONS)}</div>
+  <p class="note">Prices are starting prices. Your technician confirms the final price after looking over the size and condition of your vehicle, before any work starts. Send us photos for an accurate quote. You pay after the job is done.</p>
+</div></section>"""
+
+
+def membership():
+    plans = "".join(f"""<article class="plan{' feat' if f else ''}"><span class="veh">{e(v)}</span>
+  <div class="price">${p}<span>/month</span></div><span>2 visits a month</span>
+  <a class="btn {'pri' if f else 'ink'} book-link" href="#book">Join the membership</a></article>""" for v, p, f in PLANS)
+    return f"""<section class="band paper" id="membership"><div class="wrap">
+  <div class="head"><span class="eyebrow">Membership</span><h2>Bi-weekly maintenance membership</h2>
+    <p class="lede">Keep it looking freshly detailed all year. We come every two weeks, on a schedule that works for you.</p></div>
+  <div class="plans">{plans}</div>
+</div></section>"""
+
+
+def ba_fig(stem, cap):
+    return f"""<figure class="ba"><div class="ba-frame">
+  <img src="/img/ba/{stem}-before.webp" alt="{e(cap)}, before" loading="lazy" width="800" height="1000">
+  <img class="after" src="/img/ba/{stem}-after.webp" alt="{e(cap)}, after" loading="lazy" width="800" height="1000">
+  <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after: {e(cap)}">
+  <span class="ba-handle"></span><span class="ba-tag b">Before</span><span class="ba-tag a">After</span>
+</div><figcaption>{e(cap)}</figcaption></figure>"""
+
+
+def results(n=8, dark=True):
+    return f"""<section class="band{' dark' if dark else ''}" id="results"><div class="wrap">
+  <div class="head"><span class="eyebrow">Real results</span><h2>Before and after</h2>
+    <p class="lede">Drag the slider on any photo. These are real cars from real appointments, no filters.</p></div>
+  <div class="bas">{''.join(ba_fig(s, c) for s, c in BA[:n])}</div>
+</div></section>"""
+
+
+def gallery(items):
+    figs = "".join(f'<img src="/img/work/{f}.webp" alt="{e(a)}" loading="lazy" width="900" height="675">' for f, a in items)
+    return f"""<section class="band" id="gallery"><div class="wrap">
+  <div class="head"><span class="eyebrow">The finish</span><h2>From daily drivers to supercars</h2>
+    <p class="lede">Every one of these was detailed on site, in a driveway or parking lot.</p></div>
+  <div class="gal">{figs}</div>
+</div></section>"""
+
+
+def crew():
+    stars = STAR * 5
+    happy = "".join(f'<img src="/img/crew/c{n}.webp" alt="Glossline technicians with a happy customer and their detailed car" loading="lazy" width="700" height="875">'
+                    for n in ("095", "106", "118", "120"))
+    return f"""<section class="band dark" id="reviews"><div class="wrap">
+  <div class="crew">
+    <div style="display:grid;gap:16px">
+      <span class="eyebrow">Trusted locally</span>
+      <div class="big">700+</div>
+      <div class="stars" aria-label="5 stars">{stars}</div>
+      <h2>five-star reviews and counting</h2>
+      <p class="lede">Our technicians go over and beyond to make you fall in love with your vehicle again. Most of our clients tell us they've never seen their car look like this.</p>
+      <div class="ctas" style="margin-top:8px"><a class="btn pri book-link" href="#book">Book your detail</a></div>
+    </div>
+    <div class="crew-pics">
+      <img src="/img/crew/072.webp" alt="Glossline technician hand drying a windshield" loading="lazy" width="900" height="675">
+      <img src="/img/crew/085.webp" alt="Technician foaming a black Lexus" loading="lazy" width="900" height="675">
+      <img src="/img/crew/119.webp" alt="Technician rinsing a vehicle with a pressure washer" loading="lazy" width="900" height="675">
+    </div>
+  </div>
+  <div class="happy">{happy}</div>
+</div></section>"""
+
+
+def steps():
+    return """<section class="band" id="how"><div class="wrap">
+  <div class="head"><span class="eyebrow">How it works</span><h2>Three steps to a clean car</h2></div>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><h3>Book online</h3><p>Pick your package, vehicle size and a time. Want an exact quote first? Send us a few photos.</p></div>
+    <div class="step"><span class="n">2</span><h3>We arrive fully equipped</h3><p>Your technician looks over the vehicle and confirms the price and timing before starting.</p></div>
+    <div class="step"><span class="n">3</span><h3>Pay when it's done</h3><p>We walk you through the results before we leave. You pay after the job is finished.</p></div>
+  </div>
+</div></section>"""
+
+
+MAP_PTS = {  # dot x, y, label x, y, anchor
+    "tomball": (108, 98, 124, 103, "start"), "the-woodlands": (276, 72, 276, 50, "middle"),
+    "spring": (236, 152, 252, 157, "start"), "cypress": (122, 200, 138, 205, "start"),
+    "katy": (66, 296, 82, 301, "start"), "houston": (290, 302, 290, 334, "middle")}
+
+
+def area_map(here=None):
+    dots = []
+    for c in CITIES:
+        x, y, tx, ty, anc = MAP_PTS[c["slug"]]
+        on = c["slug"] == here
+        hl = ' fill="#5CC8FF"' if on else ""
+        dots.append(f'<circle cx="{x}" cy="{y}" r="{11 if on else 8}" fill="{"#fff" if on else "#5CC8FF"}"/>'
+                    f'<text x="{tx}" y="{ty}" text-anchor="{anc}"{hl}>{e(c["name"])}</text>')
+    return f"""<svg class="map" viewBox="0 0 400 400" role="img" aria-label="Map of the service area: {', '.join(c['name'] for c in CITIES)}">
+  <defs><radialGradient id="mg"><stop offset="0" stop-color="#5CC8FF" stop-opacity=".2"/><stop offset="1" stop-color="#5CC8FF" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="200" cy="200" r="185" fill="none" stroke="#1f2730" stroke-width="2"/>
+  <circle cx="200" cy="200" r="125" fill="none" stroke="#1f2730" stroke-width="2"/>
+  <circle cx="200" cy="200" r="160" fill="url(#mg)"/>
+  <path d="M108 98 L276 72 L236 152 L122 200 L66 296 L290 302" fill="none" stroke="#5CC8FF" stroke-width="2" stroke-dasharray="4 8" opacity=".55"/>
+  <g font-family="Inter,sans-serif" font-weight="600" font-size="16" fill="#fff">{''.join(dots)}</g>
+</svg>"""
+
+
+def area(here=None):
+    chips = "".join(f'<a href="/{c["slug"]}/"{" class=\"here\" aria-current=\"page\"" if c["slug"] == here else ""}>{e(c["name"])}</a>' for c in CITIES)
+    return f"""<section class="band dark" id="area"><div class="wrap area">
+  <div><span class="eyebrow">Service area</span>
+    <h2 style="margin-top:14px">We come to you across greater Houston</h2>
+    <p class="lede" style="margin-top:16px">We service Spring, Tomball, Cypress, Katy, The Woodlands, downtown Houston and the surrounding cities. Nearby and not sure? Ask us. We may still be able to come out.</p>
+    <div class="cities">{chips}</div></div>
+  {area_map(here)}
+</div></section>"""
+
+
+def faq(items):
+    qs = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in items)
+    return f"""<section class="band paper" id="faq"><div class="wrap">
+  <div class="head"><span class="eyebrow">FAQ</span><h2>Questions</h2></div>
+  <div class="faq">{qs}</div>
+</div></section>"""
+
+
+def book(line="Book in about a minute. We'll confirm your time and show up ready to work."):
+    return f"""<section class="band dark" id="book"><div class="wrap book">
+  <div class="wm">Ready for the shine?</div><div class="ul"></div>
+  <p class="lede">{e(line)}</p>
+  <div class="ctas" style="justify-content:center"><a class="btn pri book-link" href="#book" style="min-width:220px">Book your detail</a>
+  <a class="btn ghost" data-phone="sms" href="#">Text us photos for a quote</a></div>
+</div></section>"""
+
+
+def homepage():
+    out = head("Glossline Mobile Detailing | Mobile Car Detailing in Spring, Cypress & Houston",
+               "Mobile car detailing at your home or office in Spring, Tomball, Cypress, Katy, The Woodlands and Houston. 700+ five-star reviews. Formerly CarPlay Mobile Detailing.",
+               "/")
+    out += """<header class="band dark hero" id="top">
+  <div class="wrap">
+    <div><h1 class="wm">GLOSSLINE</h1><div class="ul"></div><div class="tag">MOBILE DETAILING</div></div>
+    <div class="row">
+      <p class="pitch">Showroom-level detailing, done in your driveway. We arrive fully equipped, so you never have to leave home.</p>
+      <div class="ctas"><a class="btn pri book-link" href="#book">Book a detail</a><a class="btn ghost" href="#packages">See prices</a></div>
+    </div>
+    <div class="proof">
+      <div><b>700+</b>five-star reviews</div>
+      <div><b>6 areas</b>Spring to Katy to downtown</div>
+      <div><b>Pay after</b>once the job is done</div>
+    </div>
+  </div>
+  <div class="shot"><picture>
+    <source media="(max-width:900px)" srcset="/img/hero-1024.webp">
+    <img src="/img/hero-2048.webp" alt="A black BMW M4 with a deep, glossy finish after a Glossline detail" width="2048" height="1166" fetchpriority="high">
+  </picture></div>
+</header>
+<div class="strip"><div class="wrap"><span>Formerly CarPlay Mobile Detailing. Same team, same standards, new name.</span><span>700+ five-star reviews and counting</span></div></div>
+"""
+    out += packages() + membership() + results() + gallery(WORK) + crew() + steps() + area() + faq(FAQS) + book() + foot()
+    return out
+
+
+def city_page(c):
+    n = c["name"]
+    path = f"/{c['slug']}/"
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": f"Mobile detailing in {n}", "item": SITE + path}]}
+    out = head(f"Mobile Car Detailing in {n}, TX | Glossline Mobile Detailing",
+               f"Mobile car detailing in {n}, TX. We come to your home or office. See packages and prices, before and after photos, and book online. 700+ five-star reviews.",
+               path, [crumbs])
+    out += f"""<header class="band dark phero" id="top"><div class="wrap">
+  <div class="crumbs"><a href="/">Home</a> / {e(n)}</div>
+  <h1>Mobile car detailing in {e(n)}, TX</h1>
+  <p class="pitch lede" style="font-size:clamp(18px,2vw,21px);color:#e6ebf0;max-width:44ch">{e(c['intro'])}</p>
+  <div class="ctas"><a class="btn pri book-link" href="#book">Book in {e(n)}</a><a class="btn ghost" href="#packages">See prices</a></div>
+</div></header>
+<div class="strip"><div class="wrap"><span>Formerly CarPlay Mobile Detailing. Same team, same standards, new name.</span><span>700+ five-star reviews</span></div></div>
+<section class="band"><div class="wrap twocol">
+  <div class="prose">
+    <span class="eyebrow">Serving {e(n)}</span>
+    <h2>A full detail without leaving home</h2>
+    <p>Glossline brings the detail to you. We serve {e(c['near'])}, along with the rest of {e(n)}. Your technician arrives fully equipped, looks over the vehicle, confirms the price, and gets to work.</p>
+    <p>{e(c['extra'])}</p>
+    <p>You pay after the job is finished, and we walk you through the results before we leave.</p>
+  </div>
+  <img src="/img/work/{c['photo']}.webp" alt="A vehicle freshly detailed by Glossline" loading="lazy" width="900" height="675">
+</div></section>
+"""
+    city_faq = [(f"Do you come to {n}?", f"Yes. We detail vehicles all over {n}, including {c['near']}. We come to your home, office or apartment.")] + \
+        [f for f in FAQS if f[0] in ("What is the final price of my detail?", "How long does it take?", "Which package is right for me?",
+                                    "Do I pay before or after?", "Do you offer same-day service?")]
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in city_faq]}
+    out += packages(f"Detailing prices in {n}") + results(4) + membership() + area(c["slug"]) + faq(city_faq)
+    out += f'<script type="application/ld+json">{json.dumps(faq_ld)}</script>'
+    out += book(f"Book a mobile detail in {n} in about a minute. We'll confirm your time and show up ready to work.") + foot()
+    return out
+
+
+def main():
+    (ROOT / "index.html").write_text(homepage())
+    for c in CITIES:
+        d = ROOT / c["slug"]; d.mkdir(exist_ok=True)
+        (d / "index.html").write_text(city_page(c))
+    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES]
+    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                      + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    print("built", len(urls), "pages")
+
+
+if __name__ == "__main__":
+    main()
