@@ -89,7 +89,7 @@ FAQS = [
      "Yes. We service Spring, Tomball, Cypress, Katy, The Woodlands, downtown Houston and the surrounding cities. Our technicians arrive fully equipped."),
     ("Do you offer same-day service?", "Yes. For same-day appointments, call ahead and we'll do our best to fit you in."),
     ("How does the membership work?",
-     "Choose a monthly visit or a visit every two weeks. Monthly plans start at $109 a month, and every-2-weeks plans at $199 a month, depending on vehicle size. Your first visit is a full detail at the regular price, then we keep the car at a maintained level. Members get priority scheduling and 15% off add-ons. There's a 3-month minimum, then it's month to month."),
+     "Choose a monthly visit or a visit every two weeks. Monthly plans start at $109 a month, and every-2-weeks plans at $199 a month, depending on vehicle size. Your first visit is a full detail at the regular price, then we keep the car at a maintained level. Members get priority scheduling and 15% off add-ons. There's a 3-month minimum, then it's month to month. Sign up for the every-2-weeks plan with a 12-month commitment and we'll add a free 5-year ceramic coating."),
     ("Is this still CarPlay Mobile Detailing?", "Yes. CarPlay Mobile Detailing is now Glossline. Same owner, same team, same standards."),
 ]
 
@@ -241,6 +241,26 @@ def packages(heading="Packages and prices"):
 </div></section>"""
 
 
+COATING_INCLUDES = ["Hand wash", "Wheels cleaned", "Clay bar treatment", "5-year ceramic coating", "Tire shine"]
+
+
+def coating_offer():
+    inc = "".join(f"<li>{e(i)}</li>" for i in COATING_INCLUDES)
+    return f"""<aside class="offer" aria-label="Coating and membership offer">
+    <div class="offer-l">
+      <span class="badge-o">Member offer</span>
+      <h3>Free 5-year ceramic coating</h3>
+      <p>Join the <b>Every 2 weeks</b> plan with a 12-month commitment, billed monthly, and we'll ceramic coat your vehicle for free.</p>
+      <p class="fine">Cancel before 12 months and you pay the unused part of the coating's value, prorated by month. One vehicle per plan. The coating has no cash value.</p>
+    </div>
+    <div class="offer-r">
+      <span class="eyebrow">Coating includes</span>
+      <ul>{inc}</ul>
+      <a class="btn pri book-link" href="#book">Claim the offer</a>
+    </div>
+  </aside>"""
+
+
 def membership():
     plans = "".join(f"""<article class="plan{' feat' if f else ''}"><span class="veh">{e(v)}</span>
   <div class="price">$<b class="pn" data-plan="{m}|{w}">{m}</b><span>/month</span></div>
@@ -255,6 +275,7 @@ def membership():
     <div class="sizes freq" role="group" aria-label="How often"><button type="button" aria-pressed="true">Monthly</button><button type="button" aria-pressed="false">Every 2 weeks</button></div>
   </div>
   <div class="plans">{plans}</div>
+  {coating_offer()}
   <div class="incl">{perks}</div>
 </div></section>"""
 

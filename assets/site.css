@@ -278,3 +278,18 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1a1f26;padding-top:18px}
 .incl b{color:var(--ink)}
 .plan .price b{font:inherit}
 .incl div{align-content:start}
+
+/* coating + membership offer */
+.offer{margin-top:22px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;background:var(--blk);color:var(--wht);border-radius:20px;padding:clamp(24px,3.5vw,40px);position:relative;overflow:hidden}
+.offer::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--blue),rgba(92,200,255,0))}
+@media(max-width:820px){.offer{grid-template-columns:minmax(0,1fr)}}
+.offer-l{display:grid;gap:12px;align-content:start}
+.offer h3{font-size:clamp(26px,3.2vw,38px)}
+.offer p{color:#d6dde5;font-size:17px;max-width:52ch}
+.offer p b{color:var(--blue)}
+.offer .fine{font-size:14px;color:var(--mute-d)}
+.badge-o{justify-self:start;background:var(--blue);color:var(--blk);font:700 12px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+.offer-r{display:grid;gap:12px;align-content:start}
+.offer-r ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px;font-weight:600}
+.offer-r li{padding-left:28px;position:relative}
+.offer-r li::before{content:"";position:absolute;left:0;top:.2em;width:18px;height:18px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230b0d10' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
