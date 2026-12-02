@@ -552,3 +552,5 @@ nav .logo small{color:var(--mute)}
 .g10:hover{background:#dff1ff}
 .extlink{margin:18px 0 0;padding:14px 18px;border-radius:12px;background:#eef4ff;font-size:16px}
 .extlink a{color:#0b5cd5;text-decoration:none}
+.glic{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:14px;color:var(--ink)}
+.glic svg{width:16px;height:16px;color:#1a7fb8;flex:0 0 auto}

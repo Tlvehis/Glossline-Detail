@@ -85,6 +85,8 @@ REVIEWS = [  # real Google reviews (excerpts), CarPlay Mobile Detailing listing
 ]
 GOOGLE_REVIEWS_URL = "https://www.google.com/maps/place/CarPlay+Mobile+Detailing/@30.0136356,-95.5983078,17z/data=!4m8!3m7!1s0x8640d3f2c222a123:0x294eb048f10cd3d!8m2!3d30.0136356!4d-95.5983078!9m1!1b1"
 FAQS = [
+    ("Are you licensed and insured?",
+     "Yes. Glossline is licensed and insured, so your vehicle is covered while we work on it."),
     ("What is the final price of my detail?",
      "It depends on size and condition. We confirm it on site before we start. Send photos for an exact quote ahead of time."),
     ("How long does it take?",
@@ -431,6 +433,7 @@ def finder(place="Houston", go=("See my price", "#packages")):
     <p id="vresult" class="vresult" role="status" hidden></p>
     <div class="gctas"><a class="btn pri nofocus" href="{go[1]}">{e(go[0])}</a><a class="btn line book-link" href="#book">Book online</a></div>
     <p class="grate"><span class="rstars">{STAR*5}</span><b>5.0</b> from 700+ Google reviews · You pay after</p>
+    <p class="glic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>Licensed &amp; insured</b></p>
     <a class="g10" href="#offer10"><span class="g10t">New customer?</span> <b>Get 10% off</b> your first detail &rarr;</a>
   </div>"""
 
