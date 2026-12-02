@@ -1,6 +1,6 @@
 /* ===== Edit these three lines ===== */
-const BOOK_URL = "https://www.carplaydetail.com"; // swap for the Glossline / Urable booking link
-const PHONE = "";        // e.g. "8325551234" (digits only). Call and Text buttons stay hidden until this is filled in.
+const BOOK_URL = "https://app.urable.com/virtual-shop/HjsLaeZbSEwOreS89EKc"; // Glossline booking page on Urable
+const PHONE = "7133025350"; // digits only
 const INSTAGRAM = "carplayhtx"; // handle without the @
 /* ================================== */
 

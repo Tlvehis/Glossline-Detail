@@ -132,7 +132,7 @@ def head(title, desc, path, extra_ld=None):
         "@context": "https://schema.org", "@type": "AutoWash", "name": "Glossline Mobile Detailing",
         "alternateName": "CarPlay Mobile Detailing", "url": SITE + "/", "image": SITE + "/img/og.jpg",
         "description": "Mobile car detailing that comes to you in Spring, Tomball, Cypress, Katy, The Woodlands and Houston, TX.",
-        "priceRange": "$$$", "paymentAccepted": "Payment after service",
+        "telephone": "+1-713-302-5350", "priceRange": "$$$", "paymentAccepted": "Payment after service",
         "areaServed": [{"@type": "City", "name": c["name"] + ", TX"} for c in CITIES],
     }
     lds = [ld] + (extra_ld or [])
