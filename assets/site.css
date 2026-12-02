@@ -311,3 +311,88 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1a1f26;padding-top:18px}
 .why-i{width:46px;height:46px;border-radius:12px;background:var(--blk);color:var(--blue);display:grid;place-items:center}
 .why-i svg{width:24px;height:24px}
 .why-c p{color:var(--mute);font-size:15px}
+
+/* ===== Bright theme =====
+   Light sky-blue sections instead of black, white nav and footer,
+   deep-blue feature cards. Overrides the dark rules above. */
+:root{--sky:#eaf6ff;--sky2:#f6fbff;--deep:#0b6aa8;--deep2:#1690d6;--on-deep:#d9f0ff;--line-deep:rgba(255,255,255,.22)}
+.dark{background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 100%);color:var(--ink)}
+.dark .lede{color:var(--mute)}
+.dark .eyebrow{color:var(--blue-d)}
+.paper{background:#f3f9fe}
+
+/* nav */
+nav{background:rgba(255,255,255,.95);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 2px 14px rgba(11,106,168,.06)}
+.logo small{color:var(--mute)}
+.logo .ul{background:linear-gradient(90deg,var(--deep2),rgba(92,200,255,0))}
+.links a{color:#3a4553}
+.links a:hover{color:var(--ink);background:var(--sky)}
+.btn.ghost{border-color:#b7cddd;color:var(--ink);background:var(--wht)}
+.btn.ghost:hover{border-color:var(--deep2)}
+.btn.pri{box-shadow:0 6px 18px rgba(22,144,214,.28)}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#dff2ff 0%,var(--sky2) 70%)}
+.hero .wm{color:var(--ink)}
+.hero .ul{background:linear-gradient(90deg,var(--deep2) 0%,var(--blue) 45%,rgba(92,200,255,0) 100%)}
+.hero .tag{color:var(--mute)}
+.hero .pitch{color:#2d343d}
+.proof{color:var(--mute)}
+.proof b{color:var(--ink)}
+.shot{border-radius:0}
+.shot::before{background:linear-gradient(var(--sky2),rgba(246,251,255,0))}
+.phero{background:linear-gradient(180deg,#dff2ff 0%,var(--sky2) 100%)}
+.crumbs{color:var(--mute)}
+.crumbs a{color:var(--deep)}
+
+/* sections on sky */
+.ba figcaption{color:var(--mute)}
+.big{color:var(--deep2)}
+.cities a,.cities span{border-color:#bcd6e8;background:var(--wht)}
+.cities a:hover{border-color:var(--deep2);color:var(--deep)}
+.hoods{color:#3a4553}
+.feenote,.mapfig figcaption{color:var(--mute)}
+.k1{background:#1a9ee0}
+.k2{border-color:#1a9ee0}
+.step .n{-webkit-text-stroke-color:var(--deep2)}
+
+/* deep-blue feature cards */
+.pkg.feat,.plan.feat,.sum,.vfind,.offer{background:linear-gradient(150deg,var(--deep) 0%,var(--deep2) 100%);color:var(--wht);border-color:var(--deep)}
+.pkg.feat{box-shadow:0 18px 40px rgba(11,106,168,.25)}
+.pkg.feat .what,.pkg.feat .price small,.plan.feat .veh,.plan.feat .price span,.plan.feat .per,.vhint,.sum-veh,.sum-note,.vor>span,.offer .fine{color:var(--on-deep)}
+.pkg.feat ul,.sum-lines{color:#eaf6ff}
+.pkg.feat li::before{background:linear-gradient(90deg,#fff,rgba(255,255,255,.3))}
+.pkg.feat .badge{background:#ffd447;color:var(--ink)}
+.pkg.feat .btn.pri,.plan.feat .btn.pri,.sum .btn.pri,.offer .btn.pri{background:var(--wht);color:var(--deep);box-shadow:none}
+.pkg.feat .btn.pri:hover,.plan.feat .btn.pri:hover,.sum .btn.pri:hover,.offer .btn.pri:hover{background:#eaf6ff}
+.pkg.feat .btn.ghost,.plan.feat .btn.ghost,.offer .btn.ghost{background:transparent;color:var(--wht);border-color:rgba(255,255,255,.55)}
+.sum-tot{border-top-color:var(--line-deep)}
+.sum-tot b,.vresult b{color:var(--wht)}
+.vresult{color:#eaf6ff;border-left-color:var(--wht)}
+.vor{border-top-color:var(--line-deep)}
+.vfind .sizes{background:rgba(255,255,255,.12);border-color:var(--line-deep)}
+.vfind .sizes button{color:var(--wht)}
+.vfind .sizes button[aria-pressed=true]{background:var(--wht);color:var(--deep)}
+.offer::before{background:linear-gradient(90deg,#ffd447,rgba(255,212,71,0))}
+.offer p{color:#eaf6ff}
+.offer p b{color:#ffe68a}
+.badge-o{background:#ffd447;color:var(--ink)}
+.offer-r li::before{background-color:var(--wht)}
+.plan.feat.yours .veh::after{color:#ffe68a}
+.sizes button[aria-pressed=true]{background:var(--deep2);color:var(--wht)}
+.add input:checked~.tick{background:var(--deep2);border-color:var(--deep2)}
+.add input:checked~.tick::after{border-color:var(--wht)}
+.add:has(input:checked){border-color:var(--deep2);background:#f0f8ff}
+.why-i{background:var(--sky);color:var(--deep2)}
+.addons div,.incl div{border-top-color:var(--deep2)}
+
+/* footer + mobile bar */
+footer{background:#f1f6fa;color:var(--mute);border-top:1px solid var(--line)}
+footer a{color:#2d343d}
+footer a:hover{color:var(--deep)}
+footer .legal{border-top-color:var(--line)}
+footer .logo .wm{color:var(--ink)}
+@media(max-width:720px){.mbar{background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(11,106,168,.08)}}
+.btn.ink{background:var(--deep);color:var(--wht)}
+.btn.ink:hover{background:var(--deep2)}
+.pkg.feat .pick[aria-pressed=true]{background:#ffd447;color:var(--ink)}

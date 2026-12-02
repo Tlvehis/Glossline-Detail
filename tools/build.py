@@ -193,7 +193,7 @@ def foot():
     city_links = "".join(f'<a href="/{c["slug"]}/">{e(c["name"])}</a>' for c in CITIES)
     return f"""</main>
 <footer><div class="wrap">
-  <a class="logo" href="/" aria-label="Glossline home"><span class="wm" style="color:#fff">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a>
+  <a class="logo" href="/" aria-label="Glossline home"><span class="wm">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a>
   <div class="fl">{city_links}<a data-ig href="#">Instagram</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
   <div class="legal">© <span id="yr">2026</span> Glossline Mobile Detailing. Formerly CarPlay Mobile Detailing.</div>
 </div></footer>
@@ -404,17 +404,17 @@ def area_map(here=None):
     for c in CITIES:
         x, y, tx, ty, anc = MAP_PTS[c["slug"]]
         on = c["slug"] == here
-        hl = ' fill="#5CC8FF"' if on else ""
+        hl = ' fill="#1a7fb8"' if on else ""
         if c.get("fee") and not on:
-            dot = f'<circle cx="{x}" cy="{y}" r="7" fill="#0b0d10" stroke="#5CC8FF" stroke-width="3"/>'
+            dot = f'<circle cx="{x}" cy="{y}" r="7" fill="#fff" stroke="#1a9ee0" stroke-width="3"/>'
         else:
-            dot = f'<circle cx="{x}" cy="{y}" r="{11 if on else 8}" fill="{"#fff" if on else "#5CC8FF"}"/>'
+            dot = f'<circle cx="{x}" cy="{y}" r="{11 if on else 8}" fill="{"#0b6aa8" if on else "#1a9ee0"}"/>'
         dots.append(dot + f'<text x="{tx}" y="{ty}" text-anchor="{anc}"{hl}>{e(c["name"])}</text>')
     return f"""<figure class="mapfig"><svg class="map" viewBox="0 0 400 400" role="img" aria-label="Map of the service area: {', '.join(c['name'] for c in CITIES)}. Hollow dots have a travel fee.">
   <defs><radialGradient id="mg"><stop offset="0" stop-color="#5CC8FF" stop-opacity=".2"/><stop offset="1" stop-color="#5CC8FF" stop-opacity="0"/></radialGradient></defs>
-  <circle cx="200" cy="200" r="190" fill="none" stroke="#1f2730" stroke-width="2"/>
-  <circle cx="190" cy="180" r="105" fill="url(#mg)" stroke="#2a3440" stroke-width="2" stroke-dasharray="3 6"/>
-  <g font-family="Inter,sans-serif" font-weight="600" font-size="15" fill="#fff">{''.join(dots)}</g>
+  <circle cx="200" cy="200" r="190" fill="none" stroke="#cfe3f1" stroke-width="2"/>
+  <circle cx="190" cy="180" r="105" fill="url(#mg)" stroke="#9fcfee" stroke-width="2" stroke-dasharray="3 6"/>
+  <g font-family="Inter,sans-serif" font-weight="600" font-size="15" fill="#0b0d10">{''.join(dots)}</g>
 </svg><figcaption><span class="k k1"></span>No travel fee <span class="k k2"></span>$50 travel fee, waived for 2+ vehicles</figcaption></figure>"""
 
 
@@ -488,7 +488,7 @@ def city_page(c):
     out += f"""<header class="band dark phero" id="top"><div class="wrap">
   <div class="crumbs"><a href="/">Home</a> / {e(n)}</div>
   <h1>Mobile car detailing in {e(n)}, TX</h1>
-  <p class="pitch lede" style="font-size:clamp(18px,2vw,21px);color:#e6ebf0;max-width:44ch">{e(c['intro'])}</p>
+  <p class="pitch lede" style="font-size:clamp(18px,2vw,21px);color:#2d343d;max-width:44ch">{e(c['intro'])}</p>
   <div class="ctas"><a class="btn pri book-link" href="#book">Book in {e(n)}</a><a class="btn ghost" href="#packages">See prices</a></div>
 </div></header>
 <div class="strip"><div class="wrap"><span>Formerly CarPlay Mobile Detailing. Same team, same standards, new name.</span><span>700+ five-star reviews</span></div></div>
