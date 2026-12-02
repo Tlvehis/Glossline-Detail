@@ -407,17 +407,17 @@ def area_map(here=None):
     for c in CITIES:
         x, y, tx, ty, anc = MAP_PTS[c["slug"]]
         on = c["slug"] == here
-        hl = ' fill="#1a7fb8"' if on else ""
+        hl = ' fill="#ffd447"' if on else ""
         if c.get("fee") and not on:
-            dot = f'<circle cx="{x}" cy="{y}" r="7" fill="#fff" stroke="#1a9ee0" stroke-width="3"/>'
+            dot = f'<circle cx="{x}" cy="{y}" r="7" fill="none" stroke="#fff" stroke-width="3"/>'
         else:
-            dot = f'<circle cx="{x}" cy="{y}" r="{11 if on else 8}" fill="{"#0b6aa8" if on else "#1a9ee0"}"/>'
+            dot = f'<circle cx="{x}" cy="{y}" r="{11 if on else 8}" fill="{"#ffd447" if on else "#fff"}"/>'
         dots.append(dot + f'<text x="{tx}" y="{ty}" text-anchor="{anc}"{hl}>{e(c["name"])}</text>')
     return f"""<figure class="mapfig"><svg class="map" viewBox="0 0 400 400" role="img" aria-label="Map of the service area: {', '.join(c['name'] for c in CITIES)}. Hollow dots have a travel fee.">
-  <defs><radialGradient id="mg"><stop offset="0" stop-color="#5CC8FF" stop-opacity=".2"/><stop offset="1" stop-color="#5CC8FF" stop-opacity="0"/></radialGradient></defs>
-  <circle cx="200" cy="200" r="190" fill="none" stroke="#cfe3f1" stroke-width="2"/>
-  <circle cx="190" cy="180" r="105" fill="url(#mg)" stroke="#9fcfee" stroke-width="2" stroke-dasharray="3 6"/>
-  <g font-family="Inter,sans-serif" font-weight="600" font-size="15" fill="#0b0d10">{''.join(dots)}</g>
+  <defs><radialGradient id="mg"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#5CC8FF" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="200" cy="200" r="190" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+  <circle cx="190" cy="180" r="105" fill="url(#mg)" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="3 6"/>
+  <g font-family="Inter,sans-serif" font-weight="600" font-size="15" fill="#fff">{''.join(dots)}</g>
 </svg><figcaption><span class="k k1"></span>No travel fee <span class="k k2"></span>$50 travel fee, waived for 2+ vehicles</figcaption></figure>"""
 
 
@@ -492,7 +492,7 @@ def city_page(c):
   <div class="crumbs"><a href="/">Home</a> / {e(n)}</div>
   <h1>Mobile car detailing in {e(n)}, TX</h1>
   <p class="come-h">We come to your home or office.</p>
-  <p class="pitch lede" style="font-size:clamp(18px,2vw,21px);color:#2d343d;max-width:44ch">{e(c['intro'])}</p>
+  <p class="pitch lede" style="font-size:clamp(18px,2vw,21px);max-width:44ch">{e(c['intro'])}</p>
   <div class="ctas"><a class="btn pri book-link" href="#book">Book in {e(n)}</a><a class="btn ghost" href="#packages">See prices</a></div>
 </div></header>
 <div class="strip"><div class="wrap"><span>We come to your home or office. Formerly CarPlay Mobile Detailing.</span><span>One of Houston's top-rated mobile detailers &middot; 700+ five-star reviews</span></div></div>

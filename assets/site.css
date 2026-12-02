@@ -413,3 +413,60 @@ footer .logo .wm{color:var(--ink)}
 .come-l li{display:inline-flex;align-items:center;gap:8px;background:var(--wht);border:1px solid #bcd6e8;border-radius:999px;padding:9px 14px;font-weight:700;font-size:15px;color:var(--ink);box-shadow:0 4px 12px rgba(11,106,168,.08)}
 .come-l svg{width:20px;height:20px;color:var(--deep2);flex:none}
 .hero .pitch{font-size:clamp(17px,1.7vw,19px)}
+
+/* ===== More blue =====
+   Blue bands for hero, results, reviews, area and booking; light-blue page;
+   blue nav and footer. */
+:root{--b1:#0a5f9e;--b2:#1489d4;--b3:#2aa6ee;--pale:#e6f4ff;--pale2:#d6ecfd}
+body{background:var(--pale)}
+.band:not(.dark):not(.paper){background:var(--pale)}
+.paper{background:var(--pale2)}
+.dark,.hero,.phero{background:linear-gradient(160deg,var(--b1) 0%,var(--b2) 55%,var(--b3) 100%);color:var(--wht)}
+.dark .lede,.dark .pitch,.dark .vhint{color:#e3f3ff}
+.dark .eyebrow{color:#bfe8ff}
+.dark h1,.dark h2,.dark .wm,.hero .wm{color:var(--wht)}
+.hero .ul,.book .ul{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.5) 45%,rgba(255,255,255,0) 100%)}
+.hero .tag{color:#d4ecff}
+.hero .pitch{color:#eef8ff}
+.hero .pitch .claim{color:#ffe68a}
+.come-h{color:var(--b1)}
+.dark .come-h{color:var(--wht)}
+.come-l li{border-color:transparent;color:var(--b1)}
+.come-l svg{color:var(--b2)}
+.proof{color:#d4ecff}.proof b{color:var(--wht)}
+.dark .btn.pri{background:var(--wht);color:var(--b1);box-shadow:0 8px 22px rgba(4,40,70,.25)}
+.dark .btn.pri:hover{background:#eaf6ff}
+.dark .btn.ghost{background:transparent;color:var(--wht);border-color:rgba(255,255,255,.6)}
+.dark .btn.ghost:hover{border-color:var(--wht);background:rgba(255,255,255,.1)}
+.hero-ba .ba-frame{box-shadow:0 16px 36px rgba(4,40,70,.35)}
+.dark .ba figcaption,.hero-ba .ba figcaption{color:#e3f3ff}
+.crumbs{color:#d4ecff}.crumbs a{color:var(--wht)}
+.dark .big{color:var(--wht)}
+.dark .cities a,.dark .cities span{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:var(--wht)}
+.dark .cities a:hover{background:var(--wht);color:var(--b1)}
+.dark .cities .here{background:#ffd447;color:var(--ink);border-color:#ffd447}
+.dark .hoods{color:#eef8ff}
+.dark .feenote,.dark .mapfig figcaption{color:#d4ecff}
+.dark .k1{background:var(--wht)}.dark .k2{border-color:var(--wht)}
+.dark .feeline{color:var(--wht)}
+
+/* strip, nav, footer */
+.strip{background:#083f6b;color:var(--wht)}
+nav{background:rgba(8,63,107,.97);color:var(--wht);border-bottom:1px solid rgba(255,255,255,.12);box-shadow:none}
+nav .logo .wm{color:var(--wht)}
+.logo small{color:#bfe0f7}
+.logo .ul{background:linear-gradient(90deg,var(--blue),rgba(92,200,255,0))}
+.links a{color:#dbeefc}
+.links a:hover{color:var(--wht);background:rgba(255,255,255,.12)}
+nav .btn.ghost{background:transparent;color:var(--wht);border-color:rgba(255,255,255,.5)}
+nav .btn.pri{background:var(--blue);color:var(--ink)}
+footer{background:#083f6b;color:#bfe0f7;border-top:0}
+footer a{color:var(--wht)}
+footer a:hover{color:var(--blue)}
+footer .legal{border-top-color:rgba(255,255,255,.15)}
+footer .logo .wm{color:var(--wht)}
+@media(max-width:720px){.mbar{background:rgba(8,63,107,.97);border-top:1px solid rgba(255,255,255,.12)}.mbar .btn.ghost{background:transparent;color:var(--wht);border-color:rgba(255,255,255,.5)}}
+
+/* cards on light-blue page */
+.pkg,.plan,.why-c,.add,details{border-color:#c6e0f4}
+.why-i{background:var(--pale2);color:var(--b1)}
