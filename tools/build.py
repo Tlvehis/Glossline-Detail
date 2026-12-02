@@ -156,22 +156,58 @@ NEIGHBORHOODS = ["River Oaks", "Memorial", "the Heights", "City Centre", "Willow
 FEE_NOTE = "$50 travel fee for Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland. Waived when you book 2 or more vehicles."
 
 QUOTE_EMAIL = "info@glosslinetx.com"
+import datetime
+TODAY = datetime.date.today().isoformat()
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,125,700..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">')
 
 STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#5CC8FF" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>'
 
 
+SAME_AS = [GOOGLE_REVIEWS_URL.split("/data=")[0], "https://www.instagram.com/carplayhtx/"]
+WEBSITE_LD = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "name": "Glossline Mobile Detailing",
+              "alternateName": ["Glossline", "CarPlay Mobile Detailing"], "url": SITE + "/", "publisher": {"@id": SITE + "/#business"}}
+
+
+def faq_ld(items):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+
+
+def business_ld():
+    lo = min(float(p["prices"][0]) for p in PACKAGES); hi = max(float(p["prices"][-1]) for p in PACKAGES)
+    offers = [{"@type": "Offer", "name": p["name"], "description": p["what"],
+               "itemOffered": {"@type": "Service", "name": p["name"] + " (mobile car detailing)"},
+               "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "USD",
+                                      "minPrice": float(p["prices"][0]), "maxPrice": float(p["prices"][-1])}} for p in PACKAGES]
+    offers += [{"@type": "Offer", "name": a["name"] + " add-on", "price": a["price"], "priceCurrency": "USD",
+                "itemOffered": {"@type": "Service", "name": a["name"]}} for a in ADDONS]
+    return {
+        "@context": "https://schema.org", "@type": ["AutoWash", "LocalBusiness"], "@id": SITE + "/#business",
+        "name": "Glossline Mobile Detailing", "alternateName": ["Glossline", "CarPlay Mobile Detailing"],
+        "url": SITE + "/", "logo": SITE + "/apple-touch-icon.png", "image": SITE + "/img/og.jpg",
+        "description": ("Glossline Mobile Detailing (formerly CarPlay Mobile Detailing) is a mobile car detailing company in the Houston area. "
+                        "Technicians come to the customer's home or office with their own water and power. Contactless detailing is available. "
+                        "Bookings are made online. One of Houston's top-rated mobile detailers with 700+ five-star Google reviews."),
+        "slogan": "We come to you.",
+        "founder": {"@type": "Person", "name": "Ehis Aigberadion"},
+        "telephone": "+1-713-302-5350", "email": "info@glosslinetx.com",
+        "priceRange": f"${lo:.2f}–${hi:.2f}", "currenciesAccepted": "USD", "paymentAccepted": "Payment after service",
+        "geo": {"@type": "GeoCoordinates", "latitude": 30.0136, "longitude": -95.5983},
+        "areaServed": [{"@type": "City", "name": c["name"] + ", TX"} for c in CITIES] +
+                      [{"@type": "Place", "name": n + ", Houston, TX"} for n in ("River Oaks", "Memorial", "The Heights", "City Centre", "Willowbrook", "Cypresswood", "Louetta")],
+        "knowsAbout": ["mobile car detailing", "interior detailing", "seat shampoo and stain removal", "pet hair removal",
+                       "hand wash and wax", "clay bar treatment", "ceramic coating", "fleet detailing"],
+        "potentialAction": {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": SITE + "/#book"}},
+        "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Mobile detailing packages and add-ons", "itemListElement": offers},
+        "sameAs": SAME_AS,
+    }
+
+
 def head(title, desc, path, extra_ld=None):
     url = SITE + path
-    ld = {
-        "@context": "https://schema.org", "@type": "AutoWash", "name": "Glossline Mobile Detailing",
-        "alternateName": "CarPlay Mobile Detailing", "url": SITE + "/", "image": SITE + "/img/og.jpg",
-        "description": "Mobile car detailing that comes to you in Spring, Tomball, Cypress, Katy, The Woodlands and Houston, TX.",
-        "telephone": "+1-713-302-5350", "email": "info@glosslinetx.com", "priceRange": "$$$", "paymentAccepted": "Payment after service",
-        "areaServed": [{"@type": "City", "name": c["name"] + ", TX"} for c in CITIES],
-    }
-    lds = [ld] + (extra_ld or [])
+    ld = business_ld()
+    lds = [ld, WEBSITE_LD] + (extra_ld or [])
     ldtxt = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in lds)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -185,6 +221,11 @@ def head(title, desc, path, extra_ld=None):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{SITE}/img/og.jpg">
+<meta property="og:locale" content="en_US"><meta property="og:image:alt" content="Glossline Mobile Detailing">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="geo.region" content="US-TX"><meta name="geo.placename" content="Houston">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0b0d10">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {FONTS}
@@ -274,8 +315,20 @@ def packages(heading="Packages and prices"):
   </div>
   <div class="pkgs four">{''.join(pkg_card(p) for p in PACKAGES)}</div>
   {builder()}
+  {price_table()}
   <p class="note">Prices are starting prices. Your technician confirms the final price after looking over the size and condition of your vehicle, before any work starts. Send us photos for an accurate quote. You pay after the job is done.</p>
 </div></section>"""
+
+
+def price_table():
+    head = "".join(f"<th scope=\"col\">{e(z)}</th>" for z in SIZES)
+    rows = "".join(f"<tr><th scope=\"row\">{e(p['name'])}</th>" + "".join(f"<td>${pr}</td>" for pr in p["prices"]) + "</tr>" for p in PACKAGES)
+    adds = "".join(f"<li>{e(a['name'])}: ${a['price']}</li>" for a in ADDONS)
+    return f"""<details class="ptable"><summary>See every price by vehicle size</summary>
+    <div class="ptwrap"><table><caption>Glossline mobile detailing prices (starting prices, USD)</caption>
+    <thead><tr><th scope="col">Package</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>
+    <p class="ptadds"><b>Add-ons:</b></p><ul class="ptaddl">{adds}</ul>
+  </details>"""
 
 
 COATING_INCLUDES = ["Hand wash", "Wheels cleaned", "Clay bar treatment", "5-year ceramic coating", "Tire shine"]
@@ -582,16 +635,16 @@ def book(line="Join 700+ five-star customers. All bookings are made online, and 
 
 
 def homepage():
-    out = head("Glossline Mobile Detailing | Mobile Car Detailing in Spring, Cypress & Houston",
-               "Mobile car detailing at your home or office in Spring, Tomball, Cypress, Katy, The Woodlands and Houston. One of Houston's top-rated mobile detailers, with 700+ five-star reviews. Formerly CarPlay Mobile Detailing.",
-               "/")
+    out = head("Mobile Car Detailing Houston, TX | We Come to You | Glossline",
+               "Mobile car detailing at your home or office in Houston, Spring, Cypress, Tomball and Katy. We bring water and power. From $99.99. 700+ five-star reviews.",
+               "/", [faq_ld(FAQS)])
     hero_bas = "".join(ba_fig(st, cp, eager=True) for st, cp in HERO_BA)
     out += f"""<header class="band dark hero" id="top">
   <div class="wrap">
-    <div><h1 class="wm">GLOSSLINE</h1><div class="ul"></div><div class="tag">MOBILE DETAILING</div></div>
+    <div><p class="wm" aria-label="Glossline">GLOSSLINE</p><div class="ul"></div><div class="tag">MOBILE DETAILING</div></div>
     <div class="rbadge" aria-label="Rated 5 stars by 700+ customers"><span class="rstars">{STAR*5}</span><span><b>700+ five-star reviews</b><span class="rfrom"> from Houston drivers</span></span></div>
     <div class="row">
-      <div class="pitchwrap"><div class="come"><p class="come-h">We come to you.</p>
+      <div class="pitchwrap"><div class="come"><h1 class="come-h"><span class="h1k">Mobile car detailing in Houston, TX</span>We come to you.</h1>
       <ul class="come-l"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>At your home</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M11 21v-3h2v3"/></svg>At your office</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg>We bring water</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>We bring power</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4 10-10"/></svg>Contactless available</li></ul></div>
       <p class="pitch"><b class="claim">One of Houston's top-rated mobile detailers.</b> Showroom-level detailing at your home or office. We bring our own water and power, and contactless detailing is available, so you don't even have to be home.</p></div>
       <div class="ctawrap"><div class="ctas"><a class="btn pri book-link" href="#book">Book online</a><a class="btn ghost" href="#packages">Find my price</a></div>
@@ -617,8 +670,8 @@ def city_page(c):
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": f"Mobile detailing in {n}", "item": SITE + path}]}
-    out = head(f"Mobile Car Detailing in {n}, TX | Glossline Mobile Detailing",
-               f"Mobile car detailing in {n}, TX. We come to your home or office. See packages and prices, before and after photos, and book online. 700+ five-star reviews.",
+    out = head(f"Mobile Car Detailing in {n}, TX | Glossline",
+               f"Mobile car detailing in {n}, TX at your home or office. We bring water and power. Packages from $99.99, see prices and book online. 700+ five-star reviews.",
                path, [crumbs])
     out += f"""<header class="band dark phero" id="top"><div class="wrap">
   <div class="crumbs"><a href="/">Home</a> / {e(n)}</div>
@@ -648,12 +701,51 @@ def city_page(c):
                 (f"Is there a travel fee in {n}?", fee_a)] + \
         [f for f in FAQS if f[0] in ("What is the final price of my detail?", "How long does it take?", "Which package is right for me?",
                                     "How do I book?", "Do I pay before or after?", "Do you offer same-day service?", "Do I need to provide water or electricity?", "Do I need to be home during the detail?")]
-    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in city_faq]}
+    city_ld = faq_ld(city_faq)
+    svc_ld = {"@context": "https://schema.org", "@type": "Service", "serviceType": "Mobile car detailing",
+              "name": f"Mobile car detailing in {n}, TX", "provider": {"@id": SITE + "/#business"},
+              "areaServed": {"@type": "City", "name": f"{n}, TX"},
+              "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": min(float(p["prices"][0]) for p in PACKAGES),
+                         "highPrice": max(float(p["prices"][-1]) for p in PACKAGES), "offerCount": len(PACKAGES)}}
     out += why() + results(4) + packages(f"Detailing prices in {n}") + membership() + steps() + quote() + area(c["slug"]) + faq(city_faq) + email_offer()
-    out += f'<script type="application/ld+json">{json.dumps(faq_ld)}</script>'
+    out += f'<script type="application/ld+json">{json.dumps(city_ld)}</script><script type="application/ld+json">{json.dumps(svc_ld)}</script>'
     out += book(f"Book a mobile detail in {n} in about a minute. We'll confirm your time and show up ready to work.") + foot()
     return out
+
+
+def llms_txt():
+    L = ["# Glossline Mobile Detailing", "",
+         "> Mobile car detailing in the Houston, Texas area. Formerly CarPlay Mobile Detailing. Technicians come to the customer's home or office "
+         "with their own water and power; contactless detailing is available. Bookings are made online only. "
+         "Rated 5.0 on Google with 700+ five-star reviews.", "",
+         "## Key facts",
+         "- Name: Glossline Mobile Detailing (formerly CarPlay Mobile Detailing; same owner and team)",
+         "- Owner: Ehis Aigberadion",
+         f"- Website: {SITE}/",
+         "- Phone: (713) 302-5350",
+         "- Email: info@glosslinetx.com",
+         f"- Booking: online only at {SITE}/#book",
+         f"- Custom quotes: {SITE}/#quote",
+         "- Payment: after the job is finished",
+         "- Reviews: 5.0 stars, 700+ five-star Google reviews",
+         "",
+         "## Service area",
+         "- " + ", ".join(c["name"] for c in CITIES) + ", Texas",
+         "- Houston neighborhoods: River Oaks, Memorial, the Heights, City Centre, Willowbrook, Cypresswood, Louetta",
+         "- $50 travel fee for Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland, waived for 2+ vehicles",
+         "",
+         "## Packages (starting prices: " + " / ".join(SIZES) + ")"]
+    for p in PACKAGES:
+        L.append(f"- {p['name']}: " + " / ".join("$" + x for x in p["prices"]) + f". {p['what']} Includes: " + ", ".join(p["items"]) + ".")
+    L += ["", "## Add-ons"] + [f"- {a['name']}: ${a['price']}. {a['what']}" for a in ADDONS]
+    L += ["", "## Maintenance membership",
+          "- Monthly (1 visit/month): " + " / ".join(f"${m} ({v})" for v, m, w, f in PLANS),
+          "- Every 2 weeks (2 visits/month): " + " / ".join(f"${w} ({v})" for v, m, w, f in PLANS),
+          "- $99 one-time sign-up fee, priority scheduling, 15% off add-ons, 3-month minimum",
+          "- Free 5-year ceramic coating with the every-2-weeks plan on a 12-month commitment (sign-up fee waived)",
+          "", "## Pages", f"- Home: {SITE}/"] + [f"- Mobile car detailing in {c['name']}, TX: {SITE}/{c['slug']}/" for c in CITIES]
+    L += ["", "## FAQ"] + [f"- Q: {q}\n  A: {a}" for q, a in FAQS]
+    return "\n".join(L) + "\n"
 
 
 def main():
@@ -663,8 +755,11 @@ def main():
         (d / "index.html").write_text(city_page(c))
     urls = ["/"] + [f"/{c['slug']}/" for c in CITIES]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                      + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+                                      + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+            "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended", "DuckAssistBot", "Meta-ExternalAgent"]
+    (ROOT / "robots.txt").write_text("".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    (ROOT / "llms.txt").write_text(llms_txt())
     print("built", len(urls), "pages")
 
 
