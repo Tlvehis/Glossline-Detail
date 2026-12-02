@@ -466,6 +466,21 @@ def email_popup():
 </div>"""
 
 
+def driveway():
+    return """<section class="band" id="onsite"><div class="wrap onsite">
+  <figure class="onsite-fig"><picture>
+    <source media="(max-width:800px)" srcset="/img/work/driveway-800.webp">
+    <img src="/img/work/driveway-1290.webp" alt="A Glossline technician detailing an SUV in a customer's driveway, with the Glossline van and equipment parked beside it" width="1290" height="520" loading="lazy">
+  </picture></figure>
+  <div class="onsite-txt">
+    <span class="eyebrow">Your driveway is our shop</span>
+    <h2>We bring everything to you</h2>
+    <p class="lede">Our van rolls up with its own water, power and professional equipment. You stay home or at work, and your car gets a full detail right where it's parked.</p>
+    <ul class="onsite-l"><li>Own water and power</li><li>Pro extractors and tools</li><li>Contactless available</li></ul>
+  </div>
+</div></section>"""
+
+
 def steps():
     return """<section class="band" id="how"><div class="wrap">
   <div class="head"><span class="eyebrow">How to book</span><h2>Three steps to a clean car</h2></div>
@@ -560,7 +575,7 @@ def homepage():
 </header>
 <div class="strip"><div class="wrap"><span>We come to your home or office. Formerly CarPlay Mobile Detailing.</span><span class="sstar"><span class="rstars">{STAR*5}</span><b>700+ five-star reviews</b> &middot; One of Houston's top-rated mobile detailers</span></div></div>
 """
-    out += why() + results(skip=[h[0] for h in HERO_BA]) + gallery(WORK) + crew() + packages() + membership() + steps() + quote() + area() + faq(FAQS) + email_offer() + book() + foot()
+    out += why() + driveway() + results(skip=[h[0] for h in HERO_BA]) + gallery(WORK) + crew() + packages() + membership() + steps() + quote() + area() + faq(FAQS) + email_offer() + book() + foot()
     return out
 
 
