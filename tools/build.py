@@ -86,6 +86,8 @@ FAQS = [
      "We take as long as the car needs. If it can be cleaned, we clean it, getting into every crack and crevice, which is also why our details last. If you're after a quick 30-minute, $50 clean, we're probably not the right fit. If you want your car looking new again, you're in the right place."),
     ("Can a detail help when I sell or trade in my car?",
      "Yes. A car detailed to showroom condition shows fewer flaws, which can help you get a better offer from a buyer or dealership."),
+    ("Do I need to provide water or electricity?", "No. We bring our own water and power, so all we need is access to the vehicle."),
+    ("Do I need to be home during the detail?", "No. Contactless detailing is available. Just tell us how we'll get to the vehicle when you book, and we'll let you know when it's done."),
     ("Do I pay before or after?", "After. You pay once the appointment is finished."),
     ("Do you offer multi-car discounts?", "Yes, we do. Let us know how many vehicles when you book."),
     ("Will you come to my location?",
@@ -357,7 +359,7 @@ def crew():
 
 
 WHY = [
-    ("pin", "We come to your home or office", "Driveway, office parking lot or apartment complex. Your technician arrives fully equipped, so you keep your day and we bring the detail."),
+    ("pin", "We come to your home or office", "Driveway, office parking lot or apartment complex. We bring our own water and power, and contactless detailing is available, so you keep your day and we bring the detail."),
     ("star", "Top-rated in Houston", "700+ five-star reviews. Hundreds of drivers across greater Houston trust us with their cars, and they keep coming back."),
     ("detail", "If it can be cleaned, we clean it", "Cracks, crevices, cupholders, seat rails, door jambs. We take the time a real detail needs."),
     ("tag", "Upfront, honest pricing", "Prices are listed by vehicle size. Your technician confirms the price before any work starts. No surprises."),
@@ -469,7 +471,7 @@ def steps():
   <div class="head"><span class="eyebrow">How to book</span><h2>Three steps to a clean car</h2></div>
   <div class="steps">
     <div class="step"><span class="n">1</span><h3>Book online</h3><p>Pick your package, vehicle size and a time. Want an exact quote first? Send us a few photos.</p></div>
-    <div class="step"><span class="n">2</span><h3>We arrive fully equipped</h3><p>Your technician looks over the vehicle and confirms the price and timing before starting.</p></div>
+    <div class="step"><span class="n">2</span><h3>We arrive with water and power</h3><p>No hose or outlet needed. Your technician confirms the price before starting, or we can go contactless if you're away.</p></div>
     <div class="step"><span class="n">3</span><h3>Pay when it's done</h3><p>We walk you through the results before we leave. You pay after the job is finished.</p></div>
   </div>
   <div class="ctas" style="margin-top:36px"><a class="btn pri book-link" href="#book">Book online</a><a class="btn line" data-phone="tel" href="#">Call <span class="num"></span></a><a class="btn line" data-phone="sms" href="#">Text us</a></div>
@@ -544,8 +546,8 @@ def homepage():
     <div class="rbadge" aria-label="Rated 5 stars by 700+ customers"><span class="rstars">{STAR*5}</span><span><b>700+ five-star reviews</b><span class="rfrom"> from Houston drivers</span></span></div>
     <div class="row">
       <div class="pitchwrap"><div class="come"><p class="come-h">We come to you.</p>
-      <ul class="come-l"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>At your home</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M11 21v-3h2v3"/></svg>At your office</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16V7a1 1 0 0 1 1-1h11l4 4h3a1 1 0 0 1 1 1v5h-2"/><path d="M8 16h7"/><circle cx="6" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg>Fully equipped</li></ul></div>
-      <p class="pitch"><b class="claim">One of Houston's top-rated mobile detailers.</b> Showroom-level detailing at your home or office. We arrive fully equipped, so you never have to drop off your car or wait at a shop.</p></div>
+      <ul class="come-l"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>At your home</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M11 21v-3h2v3"/></svg>At your office</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg>We bring water</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>We bring power</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4 10-10"/></svg>Contactless available</li></ul></div>
+      <p class="pitch"><b class="claim">One of Houston's top-rated mobile detailers.</b> Showroom-level detailing at your home or office. We bring our own water and power, and contactless detailing is available, so you don't even have to be home.</p></div>
       <div class="ctas"><a class="btn pri book-link" href="#book">Book a detail</a><a class="btn ghost" href="#packages">Find my price</a></div>
     </div>
     <div class="proof">
@@ -584,7 +586,7 @@ def city_page(c):
   <div class="prose">
     <span class="eyebrow">Serving {e(n)}</span>
     <h2>A full detail without leaving home</h2>
-    <p>Glossline brings the detail to you. We serve {e(c['near'])}, along with the rest of {e(n)}. Your technician arrives fully equipped, looks over the vehicle, confirms the price, and gets to work.</p>
+    <p>Glossline brings the detail to you. We serve {e(c['near'])}, along with the rest of {e(n)}. Your technician brings their own water and power, looks over the vehicle, confirms the price, and gets to work. Contactless detailing is available too.</p>
     <p>{e(c['extra'])}</p>
     <p>You pay after the job is finished, and we walk you through the results before we leave.</p>
     {f'<p class="feeline">{e(n)} has a $50 travel fee per visit. Book 2 or more vehicles and we waive it.</p>' if c.get('fee') else f'<p class="feeline">No travel fee in {e(n)}.</p>'}
@@ -597,7 +599,7 @@ def city_page(c):
     city_faq = [(f"Do you come to {n}?", f"Yes. We detail vehicles all over {n}, including {c['near']}. We come to your home, office or apartment."),
                 (f"Is there a travel fee in {n}?", fee_a)] + \
         [f for f in FAQS if f[0] in ("What is the final price of my detail?", "How long does it take?", "Which package is right for me?",
-                                    "Do I pay before or after?", "Do you offer same-day service?")]
+                                    "Do I pay before or after?", "Do you offer same-day service?", "Do I need to provide water or electricity?", "Do I need to be home during the detail?")]
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in city_faq]}
     out += why() + results(4) + packages(f"Detailing prices in {n}") + membership() + steps() + quote() + area(c["slug"]) + faq(city_faq) + email_offer()
