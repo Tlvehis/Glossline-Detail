@@ -32,7 +32,9 @@ const INSTAGRAM = "carplayhtx"; // handle without the @
   const recall = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
 
   const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  let curSize = 0, curLabel = null;
   const applySize = (i, label) => {
+    curSize = i; curLabel = label ?? null;
     btns.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
     for (const p of document.querySelectorAll("[data-prices]")) p.textContent = "$" + p.dataset.prices.split("|")[i];
     document.querySelectorAll(".plan").forEach((pl, j) => pl.classList.toggle("yours", label != null && PLAN_FOR_SIZE[i] === j));
@@ -43,6 +45,7 @@ const INSTAGRAM = "carplayhtx"; // handle without the @
         : `Showing prices for a <b>${SIZE_NAMES[i]}</b>.`;
     }
     store("gl-size", i); store("gl-vehicle", label ?? null);
+    updateSum();
   };
   btns.forEach((b, i) => b.addEventListener("click", () => applySize(i, null)));
 
@@ -118,6 +121,57 @@ const INSTAGRAM = "carplayhtx"; // handle without the @
       a.addEventListener("click", () => setTimeout(() => input.focus({ preventScroll: true }), 450));
     }
   }
+
+  // ---- package + add-on builder ----
+  const cards = [...document.querySelectorAll(".pkg")];
+  const adds = [...document.querySelectorAll(".add")];
+  let curPkg = null;
+  const money = n => "$" + n.toFixed(2).replace(/\.00$/, "");
+  function updateSum() {
+    const sumPkg = document.getElementById("sumPkg");
+    if (!sumPkg) return;
+    let total = 0; const lines = [];
+    if (curPkg) {
+      const card = cards.find(c => c.querySelector(".pick").dataset.pkg === curPkg);
+      const base = parseFloat(card.querySelector("[data-prices]").dataset.prices.split("|")[curSize]);
+      total += base; sumPkg.textContent = curPkg;
+      lines.push([curPkg, base]);
+    } else sumPkg.textContent = "No package chosen yet";
+    for (const a of adds) {
+      const no = a.dataset.no.split("|"), inc = a.dataset.inc.split("|");
+      const box = a.querySelector("input"), state = a.querySelector(".astate");
+      const blocked = curPkg && no.includes(curPkg), included = curPkg && inc.includes(curPkg);
+      box.disabled = !curPkg || blocked || included;
+      if (box.disabled) box.checked = false;
+      a.classList.toggle("off", box.disabled);
+      state.textContent = !curPkg ? "" : included ? "Already included in " + curPkg : blocked ? "Not available with " + curPkg : "";
+      if (box.checked) { const pr = +a.dataset.price; total += pr; lines.push([a.querySelector("b").textContent, pr]); }
+    }
+    document.getElementById("sumVeh").textContent = (curLabel ? curLabel + " · " : "") + SIZE_NAMES[curSize] + " pricing";
+    document.getElementById("sumLines").innerHTML = lines.slice(1).map(([n, pr]) => `<li><span>+ ${esc(n)}</span><span>${money(pr)}</span></li>`).join("");
+    document.getElementById("sumTot").textContent = money(total);
+    const book = document.getElementById("sumBook");
+    book.classList.toggle("dim", !curPkg);
+    const mb = document.querySelector(".mbar .book-link");
+    if (mb) mb.textContent = curPkg ? `Book · ${money(total)}` : "Book now";
+    const txt = document.getElementById("sumText");
+    if (PHONE && txt) {
+      const body = curPkg ? `Hi Glossline! I'd like a quote: ${lines.map(l => l[0]).join(" + ")} for my ${curLabel || SIZE_NAMES[curSize]}. Starting total ${money(total)}.` : "Hi Glossline! I'd like a quote.";
+      txt.href = "sms:+1" + PHONE + "?&body=" + encodeURIComponent(body);
+    }
+  }
+  for (const c of cards) {
+    const b = c.querySelector(".pick");
+    b.addEventListener("click", () => {
+      curPkg = b.dataset.pkg;
+      cards.forEach(x => { const on = x === c; x.classList.toggle("chosen", on); x.querySelector(".pick").setAttribute("aria-pressed", String(on));
+        x.querySelector(".pick").textContent = on ? "✓ Chosen" : "Choose " + x.querySelector(".pick").dataset.pkg.replace(" Detail", ""); });
+      updateSum();
+      document.getElementById("addons").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    });
+  }
+  adds.forEach(a => a.querySelector("input").addEventListener("change", updateSum));
+  updateSum();
 
   // remember the customer's vehicle across pages
   const savedSize = recall("gl-size"), savedVeh = recall("gl-vehicle");

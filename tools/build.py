@@ -15,7 +15,7 @@ SIZES = ["Small car", "Mid-size SUV", "3rd-row SUV / truck", "Minivan"]
 
 DETAILS = [
     dict(name="The Cheapskate", what="A quick refresh for a car that's already in good shape.",
-         prices=None,
+         prices=["99.99", "119.99", "139.99", "159.99"],
          items=["Quick dusting", "Vacuum (trunk not included)", "Hand wash", "Tire shine", "Windows inside and out"]),
     dict(name="Middle Class Detail", what="A real detail inside and out for a car that's overdue.",
          prices=["199.99", "239.99", "289.99", "339.99"],
@@ -31,11 +31,25 @@ DETAILS = [
 ]
 SINGLES = [
     dict(name="Wash & Wax", what="Exterior only. A premium hand wash finished with wax, wheels and tires included.",
-         prices=["159.99", "199.99", "249.99", "299.99"], items=[]),
+         prices=["119.99", "139.99", "169.99", "189.99"], items=[]),
     dict(name="Full Interior Cleaning", what="Interior only. Every surface inside cleaned, from the headliner to the floor mats.",
-         prices=["199.99", "249.99", "299.99", "349.99"], items=[]),
+         prices=["169.99", "199.99", "239.99", "279.99"], items=[]),
 ]
-ADDONS = [("Pet hair removal", "$30"), ("My car is a hot mess", "$40")]
+# Add-ons. "no": packages it can't be added to. "inc": packages that already include it.
+ADDONS = [
+    dict(id="pet", name="Pet hair removal", price=30, what="Fur worked out of carpets, seats and mats.",
+         no=["Wash & Wax"]),
+    dict(id="mess", name="My car is a hot mess", price=40, what="Extra time for heavy trash, crumbs, sand or clutter.",
+         no=["Wash & Wax"]),
+    dict(id="shampoo", name="Seat and carpet shampoo", price=60, what="Deep extraction of seats, carpets and mats to lift stains.",
+         no=["Wash & Wax"], inc=["Upper Class Detail"]),
+    dict(id="headliner", name="Headliner stain removal", price=40, what="Spots and stains carefully lifted from the roof liner.",
+         no=["Wash & Wax"], inc=["Upper Class Detail"]),
+    dict(id="vomit", name="Vomit cleanup", price=75, what="Full cleanup and sanitizing after a sick passenger.",
+         no=["Wash & Wax"]),
+    dict(id="polish", name="1-step polish", price=199, what="Machine polish that removes light swirls and brings back gloss.",
+         no=["Full Interior Cleaning"]),
+]
 PLANS = [("Cars & small SUVs", 300, False), ("Tahoes & trucks", 350, True), ("Minivans", 400, False)]
 
 BA = [  # (file stem, caption)
@@ -164,16 +178,38 @@ def foot():
 
 def pkg_card(p):
     feat = p.get("feat")
-    if p["prices"]:
-        price = (f'<div class="price"><small>From</small><span data-prices="{"|".join(p["prices"])}">${p["prices"][0]}</span></div>')
-    else:
-        price = '<div class="price ask"><small>Price</small>Ask us</div>'
+    price = (f'<div class="price"><small>From</small><span data-prices="{"|".join(p["prices"])}">${p["prices"][0]}</span></div>')
     items = "".join(f"<li>{e(i)}</li>" for i in p["items"])
     return f"""<article class="pkg{' feat' if feat else ''}">{f'<span class="badge">{e(feat)}</span>' if feat else ''}
   <h3>{e(p['name'])}</h3><p class="what">{e(p['what'])}</p>{price}
   {f'<ul>{items}</ul>' if items else ''}<span class="sp"></span>
-  <a class="btn {'pri' if feat else 'ink'} book-link" href="#book">Book {e(p['name'].replace(' Detail',''))}</a>
+  <button type="button" class="btn {'pri' if feat else 'ink'} pick" data-pkg="{e(p['name'])}" aria-pressed="false">Choose {e(p['name'].replace(' Detail',''))}</button>
 </article>"""
+
+
+def builder():
+    adds = "".join(f"""<label class="add" data-add="{a['id']}" data-price="{a['price']}" data-no="{e('|'.join(a.get('no', [])))}" data-inc="{e('|'.join(a.get('inc', [])))}">
+      <input type="checkbox" value="{a['id']}"><span class="tick" aria-hidden="true"></span>
+      <span class="atxt"><b>{e(a['name'])}</b><small>{e(a['what'])}</small><em class="astate"></em></span>
+      <span class="aprice">+${a['price']}</span></label>""" for a in ADDONS)
+    return f"""<div class="build" id="addons">
+    <div class="build-l">
+      <span class="eyebrow">Add-ons</span>
+      <h3 class="bh">Add extras to your package</h3>
+      <p class="vhint2">Choose a package above, then tick anything you'd like added.</p>
+      <div class="adds">{adds}</div>
+    </div>
+    <aside class="sum" aria-live="polite">
+      <span class="eyebrow">Your detail</span>
+      <div class="sum-pkg" id="sumPkg">No package chosen yet</div>
+      <div class="sum-veh" id="sumVeh">Small car pricing</div>
+      <ul class="sum-lines" id="sumLines"></ul>
+      <div class="sum-tot"><span>Starting total</span><b id="sumTot">$0</b></div>
+      <a class="btn pri book-link" href="#book" id="sumBook">Book this detail</a>
+      <a class="btn ghost sum-txt" data-phone="sms" href="#" id="sumText">Text us this quote</a>
+      <p class="sum-note">When you book, pick the same package and add-ons. Final price is confirmed on site after we see the vehicle.</p>
+    </aside>
+  </div>"""
 
 
 def packages(heading="Packages and prices"):
@@ -194,7 +230,7 @@ def packages(heading="Packages and prices"):
   <div class="pkgs">{''.join(pkg_card(p) for p in DETAILS)}</div>
   <h3 style="margin:48px 0 18px">Just the outside, or just the inside</h3>
   <div class="pkgs">{''.join(pkg_card(p) for p in SINGLES)}</div>
-  <div class="addons" aria-label="Add-ons">{''.join(f'<div>{e(n)}<span>{e(v)}</span></div>' for n, v in ADDONS)}</div>
+  {builder()}
   <p class="note">Prices are starting prices. Your technician confirms the final price after looking over the size and condition of your vehicle, before any work starts. Send us photos for an accurate quote. You pay after the job is done.</p>
 </div></section>"""
 
