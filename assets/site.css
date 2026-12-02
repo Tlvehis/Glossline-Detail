@@ -304,3 +304,10 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1a1f26;padding-top:18px}
 .k1{background:var(--blue)}
 .k2{border:3px solid var(--blue);margin-left:10px}
 .feeline{font-weight:600;color:var(--ink)}
+
+/* why glossline */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.why-c{border:1px solid var(--line);border-radius:18px;padding:26px 24px;display:grid;gap:10px;align-content:start;background:var(--wht)}
+.why-i{width:46px;height:46px;border-radius:12px;background:var(--blk);color:var(--blue);display:grid;place-items:center}
+.why-i svg{width:24px;height:24px}
+.why-c p{color:var(--mute);font-size:15px}

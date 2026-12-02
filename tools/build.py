@@ -180,7 +180,7 @@ def head(title, desc, path, extra_ld=None):
 <nav aria-label="Main"><div class="wrap">
   <a class="logo" href="/" aria-label="Glossline home"><span class="wm">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a>
   <div class="links">
-    <a href="/#packages">Packages</a><a href="/#membership">Membership</a><a href="/#results">Results</a><a href="/#area">Service area</a><a href="/#faq">FAQ</a>
+    <a href="/#why">Why us</a><a href="/#results">Results</a><a href="/#packages">Prices</a><a href="/#membership">Membership</a><a href="/#how">Book</a><a href="/#area">Areas</a>
   </div>
   <div class="navcta"><a class="btn ghost" data-phone="tel" href="#">Call</a><a class="btn pri book-link" href="#book">Book now</a></div>
 </div></nav>
@@ -350,14 +350,43 @@ def crew():
 </div></section>"""
 
 
+WHY = [
+    ("star", "700+ five-star reviews", "Hundreds of drivers across greater Houston trust us with their cars, and they keep coming back."),
+    ("pin", "We come to you", "Home, office or apartment. Your technician arrives fully equipped, so you never leave your driveway."),
+    ("detail", "If it can be cleaned, we clean it", "Cracks, crevices, cupholders, seat rails, door jambs. We take the time a real detail needs."),
+    ("tag", "Upfront, honest pricing", "Prices are listed by vehicle size. Your technician confirms the price before any work starts. No surprises."),
+    ("card", "Pay after it's done", "We walk you through the results before we leave. You only pay once the job is finished."),
+    ("clock", "Results that last", "Because we get into every corner, your car stays cleaner for longer between visits."),
+]
+ICONS = {
+    "star": '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
+    "pin": '<path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>',
+    "detail": '<path d="M4 20l7-7M14 4l6 6-6 2-2 6-6-6 6-2z"/>',
+    "tag": '<path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/>',
+    "card": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/>',
+    "clock": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+}
+
+
+def why():
+    cards = "".join(f"""<div class="why-c"><span class="why-i"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICONS[i]}</svg></span>
+      <h3>{e(t)}</h3><p>{e(d)}</p></div>""" for i, t, d in WHY)
+    return f"""<section class="band" id="why"><div class="wrap">
+  <div class="head"><span class="eyebrow">Why Glossline</span><h2>A detail done right, without leaving home</h2>
+    <p class="lede">Formerly CarPlay Mobile Detailing, the same team behind 700+ five-star reviews. Here's what you get when you book with us.</p></div>
+  <div class="why">{cards}</div>
+</div></section>"""
+
+
 def steps():
     return """<section class="band" id="how"><div class="wrap">
-  <div class="head"><span class="eyebrow">How it works</span><h2>Three steps to a clean car</h2></div>
+  <div class="head"><span class="eyebrow">How to book</span><h2>Three steps to a clean car</h2></div>
   <div class="steps">
     <div class="step"><span class="n">1</span><h3>Book online</h3><p>Pick your package, vehicle size and a time. Want an exact quote first? Send us a few photos.</p></div>
     <div class="step"><span class="n">2</span><h3>We arrive fully equipped</h3><p>Your technician looks over the vehicle and confirms the price and timing before starting.</p></div>
     <div class="step"><span class="n">3</span><h3>Pay when it's done</h3><p>We walk you through the results before we leave. You pay after the job is finished.</p></div>
   </div>
+  <div class="ctas" style="margin-top:36px"><a class="btn pri book-link" href="#book">Book online</a><a class="btn line" data-phone="tel" href="#">Call <span class="num"></span></a><a class="btn line" data-phone="sms" href="#">Text us</a></div>
 </div></section>"""
 
 
@@ -442,7 +471,7 @@ def homepage():
 </header>
 <div class="strip"><div class="wrap"><span>Formerly CarPlay Mobile Detailing. Same team, same standards, new name.</span><span>700+ five-star reviews and counting</span></div></div>
 """
-    out += packages() + membership() + results() + gallery(WORK) + crew() + steps() + area() + faq(FAQS) + book() + foot()
+    out += why() + results() + gallery(WORK) + crew() + packages() + membership() + steps() + area() + faq(FAQS) + book() + foot()
     return out
 
 
@@ -482,7 +511,7 @@ def city_page(c):
                                     "Do I pay before or after?", "Do you offer same-day service?")]
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in city_faq]}
-    out += packages(f"Detailing prices in {n}") + results(4) + membership() + area(c["slug"]) + faq(city_faq)
+    out += why() + results(4) + packages(f"Detailing prices in {n}") + membership() + steps() + area(c["slug"]) + faq(city_faq)
     out += f'<script type="application/ld+json">{json.dumps(faq_ld)}</script>'
     out += book(f"Book a mobile detail in {n} in about a minute. We'll confirm your time and show up ready to work.") + foot()
     return out
