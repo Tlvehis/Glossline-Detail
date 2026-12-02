@@ -70,7 +70,7 @@ BA = [  # (file stem, caption)
     ("rear-bench", "Back seat shampoo"), ("leather-bench", "Leather and carpet"),
 ]
 HERO_BA = [("stained-bench", "Rear bench shampoo"), ("pet-hair", "Pet hair removal"), ("seat-tan", "Cloth seat, stain removal")]
-WORK = [("045", "Green BMW M4 after a wash and wax"), ("066", "Blue Corvette Stingray, freshly detailed"),
+WORK = [("lambo-interior", "Glossline technician detailing the orange and black interior of a Lamborghini Huracan"), ("045", "Green BMW M4 after a wash and wax"), ("066", "Blue Corvette Stingray, freshly detailed"),
         ("071", "White Mercedes G-Wagon after a full detail"), ("098", "Black Rolls-Royce Ghost, detailed"),
         ("049", "Lime green Lamborghini Huracan, detailed"), ("099", "Black Mercedes G-Wagon after a detail"),
         ("062", "Blue McLaren 720S with doors up"), ("096", "Black Lamborghini Urus, detailed"),
