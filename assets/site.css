@@ -546,3 +546,4 @@ nav .logo small{color:var(--mute)}
 .why{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:980px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.why{grid-template-columns:minmax(0,1fr)}.sh-r{display:none}.grate{font-size:13px}}
+.sh-r img{height:auto;aspect-ratio:16/10}
