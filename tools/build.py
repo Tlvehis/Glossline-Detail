@@ -132,7 +132,7 @@ def head(title, desc, path, extra_ld=None):
         "@context": "https://schema.org", "@type": "AutoWash", "name": "Glossline Mobile Detailing",
         "alternateName": "CarPlay Mobile Detailing", "url": SITE + "/", "image": SITE + "/img/og.jpg",
         "description": "Mobile car detailing that comes to you in Spring, Tomball, Cypress, Katy, The Woodlands and Houston, TX.",
-        "telephone": "+1-713-302-5350", "priceRange": "$$$", "paymentAccepted": "Payment after service",
+        "telephone": "+1-713-302-5350", "email": "info@glosslinetx.com", "priceRange": "$$$", "paymentAccepted": "Payment after service",
         "areaServed": [{"@type": "City", "name": c["name"] + ", TX"} for c in CITIES],
     }
     lds = [ld] + (extra_ld or [])
@@ -173,7 +173,7 @@ def foot():
     return f"""</main>
 <footer><div class="wrap">
   <a class="logo" href="/" aria-label="Glossline home"><span class="wm" style="color:#fff">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a>
-  <div class="fl">{city_links}<a data-ig href="#">Instagram</a><a data-phone="tel" href="#"><span class="num"></span></a></div>
+  <div class="fl">{city_links}<a data-ig href="#">Instagram</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
   <div class="legal">© <span id="yr">2026</span> Glossline Mobile Detailing. Formerly CarPlay Mobile Detailing.</div>
 </div></footer>
 <div class="mbar"><a class="btn ghost" data-phone="sms" href="#">Text us</a><a class="btn pri book-link" href="#book">Book now</a></div>
