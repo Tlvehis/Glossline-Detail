@@ -403,3 +403,4 @@ footer .logo .wm{color:var(--ink)}
 .hero-ba .ba-frame{box-shadow:0 14px 34px rgba(11,106,168,.18)}
 .hero-ba .ba figcaption{text-align:center}
 @media(max-width:760px){.hero .wrap.hero-ba{grid-template-columns:minmax(0,1fr)}.hero-ba .ba:nth-child(n+2){display:none}.hero-ba .ba-frame{aspect-ratio:1/1}}
+.hero .pitch .claim{display:block;color:var(--deep);font-weight:800;margin-bottom:6px}

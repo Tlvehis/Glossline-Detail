@@ -336,7 +336,7 @@ def crew():
     return f"""<section class="band dark" id="reviews"><div class="wrap">
   <div class="crew">
     <div style="display:grid;gap:16px">
-      <span class="eyebrow">Trusted locally</span>
+      <span class="eyebrow">Houston's highest-rated mobile detailing</span>
       <div class="big">700+</div>
       <div class="stars" aria-label="5 stars">{stars}</div>
       <h2>five-star reviews and counting</h2>
@@ -354,7 +354,7 @@ def crew():
 
 
 WHY = [
-    ("star", "700+ five-star reviews", "Hundreds of drivers across greater Houston trust us with their cars, and they keep coming back."),
+    ("star", "Houston's highest rated", "700+ five-star reviews. Hundreds of drivers across greater Houston trust us with their cars, and they keep coming back."),
     ("pin", "We come to you", "Home, office or apartment. Your technician arrives fully equipped, so you never leave your driveway."),
     ("detail", "If it can be cleaned, we clean it", "Cracks, crevices, cupholders, seat rails, door jambs. We take the time a real detail needs."),
     ("tag", "Upfront, honest pricing", "Prices are listed by vehicle size. Your technician confirms the price before any work starts. No surprises."),
@@ -452,14 +452,14 @@ def book(line="Book in about a minute. We'll confirm your time and show up ready
 
 def homepage():
     out = head("Glossline Mobile Detailing | Mobile Car Detailing in Spring, Cypress & Houston",
-               "Mobile car detailing at your home or office in Spring, Tomball, Cypress, Katy, The Woodlands and Houston. 700+ five-star reviews. Formerly CarPlay Mobile Detailing.",
+               "Mobile car detailing at your home or office in Spring, Tomball, Cypress, Katy, The Woodlands and Houston. Houston's highest-rated mobile detailing, with 700+ five-star reviews. Formerly CarPlay Mobile Detailing.",
                "/")
     hero_bas = "".join(ba_fig(st, cp, eager=True) for st, cp in HERO_BA)
     out += f"""<header class="band dark hero" id="top">
   <div class="wrap">
     <div><h1 class="wm">GLOSSLINE</h1><div class="ul"></div><div class="tag">MOBILE DETAILING</div></div>
     <div class="row">
-      <p class="pitch">Showroom-level detailing, done in your driveway. We arrive fully equipped, so you never have to leave home.</p>
+      <p class="pitch"><b class="claim">Houston's highest-rated mobile detailing.</b> Showroom-level detailing, done in your driveway. We arrive fully equipped, so you never have to leave home.</p>
       <div class="ctas"><a class="btn pri book-link" href="#book">Book a detail</a><a class="btn ghost" href="#packages">Find my price</a></div>
     </div>
     <div class="proof">
@@ -470,7 +470,7 @@ def homepage():
   </div>
   <div class="wrap hero-ba">{hero_bas}</div>
 </header>
-<div class="strip"><div class="wrap"><span>Formerly CarPlay Mobile Detailing. Same team, same standards, new name.</span><span>700+ five-star reviews and counting</span></div></div>
+<div class="strip"><div class="wrap"><span>Formerly CarPlay Mobile Detailing. Same team, same standards, new name.</span><span>Houston's highest-rated mobile detailing &middot; 700+ five-star reviews</span></div></div>
 """
     out += why() + results(skip=[h[0] for h in HERO_BA]) + gallery(WORK) + crew() + packages() + membership() + steps() + area() + faq(FAQS) + book() + foot()
     return out
@@ -491,7 +491,7 @@ def city_page(c):
   <p class="pitch lede" style="font-size:clamp(18px,2vw,21px);color:#2d343d;max-width:44ch">{e(c['intro'])}</p>
   <div class="ctas"><a class="btn pri book-link" href="#book">Book in {e(n)}</a><a class="btn ghost" href="#packages">See prices</a></div>
 </div></header>
-<div class="strip"><div class="wrap"><span>Formerly CarPlay Mobile Detailing. Same team, same standards, new name.</span><span>700+ five-star reviews</span></div></div>
+<div class="strip"><div class="wrap"><span>Formerly CarPlay Mobile Detailing. Same team, same standards, new name.</span><span>Houston's highest-rated mobile detailing &middot; 700+ five-star reviews</span></div></div>
 <section class="band"><div class="wrap twocol">
   <div class="prose">
     <span class="eyebrow">Serving {e(n)}</span>
