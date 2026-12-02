@@ -372,7 +372,7 @@ def foot():
     return f"""</main>
 <footer><div class="wrap">
   <div class="fbrand"><a class="logo" href="/" aria-label="Glossline home"><span class="wm">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a><div class="social"><a href="https://www.instagram.com/glosslinetx/" target="_blank" rel="noopener" aria-label="Glossline on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.8v3.1c-1.5 0-2.9-.4-4-1.2v6.1c0 3.3-2.6 5.7-5.8 5.7S5 18.1 5 15s2.6-5.6 5.8-5.6c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 0 0-.9-.2c-1.4 0-2.6 1.1-2.6 2.5s1.2 2.5 2.6 2.5 2.6-1.1 2.6-2.6V3z"/></svg></a><a href="https://www.facebook.com/glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg></a></div></div>
-  <div class="fl">{city_links}<a href="/exterior-wash/">$59 Driveway Wash</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
+  <div class="fl">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for v in SERVICES)}{city_links}<a href="/exterior-wash/">$59 Driveway Wash</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
   <div class="legal">© <span id="yr">2026</span> Glossline Mobile Detailing. Formerly CarPlay Mobile Detailing. <a href="/terms/">Terms of Service</a> · <a href="/privacy/">Privacy Policy</a></div>
 </div></footer>
 """ + email_popup() + f"""<div class="mbar"><a class="btn pri book-link" href="#book">Book online now</a></div>
@@ -899,6 +899,119 @@ def hood_page(h):
     out += book(f"Book in {t} in about a minute. We come to you.") + foot()
     return out
 
+SERVICES = [
+    dict(slug="ceramic-coating", name="Ceramic coating", kicker="Mobile ceramic coating",
+         title="Mobile Ceramic Coating in Houston, Tomball & Cypress | 5-Year Coating | Glossline",
+         desc="5-year ceramic coating applied at your home in Houston, Tomball, Spring and Cypress. From $999, or free with the every-2-weeks membership. 700+ five-star reviews.",
+         h1="5-year ceramic coating at your home.", sub="Long-lasting gloss and protection. From $999, or free with the every-2-weeks membership.",
+         go=("See coating prices", "#svc"), photo="066", alt="Blue Corvette Stingray with a glossy ceramic-coated finish",
+         lead="Ceramic coating bonds to your paint and protects it for years. Water beads off, dirt rinses away easier and the shine lasts. We do the full prep and coating in your driveway.",
+         items=["Hand wash", "Iron and clay bar decontamination", "Single-stage paint correction", "Prep wipe", "Hand-applied 5-year ceramic coating", "Tire shine"],
+         price="From $999", prices="$999 small car · $1,149 mid-size SUV · $1,299 truck · $1,349 minivan · $1,500 3rd-row SUV",
+         extra="Free when you join the every-2-weeks membership for 12 months. No sign-up fee.",
+         cta=("Book a coating", "#book"),
+         faq=[("How long does the ceramic coating last?", "Our coating is rated for 5 years with regular washes. It's the only coating we offer."),
+              ("How much does ceramic coating cost?", "$999 for a small car, $1,149 for a mid-size SUV, $1,299 for a truck, $1,349 for a minivan and $1,500 for a 3rd-row SUV."),
+              ("Can I get the ceramic coating for free?", "Yes. Join the every-2-weeks membership on a 12-month commitment, billed monthly, and the coating is free. No sign-up fee."),
+              ("Do you correct the paint first?", "Yes. Every coating includes decontamination and a single-stage paint correction before the coating goes on."),
+              ("Can you coat my car at home?", "Yes. We bring water and power and do the whole job in your driveway or garage.")]),
+    dict(slug="interior-detailing", name="Interior detailing", kicker="Mobile interior detailing",
+         title="Mobile Interior Car Detailing in Houston, Tomball & Spring | Glossline",
+         desc="Mobile interior car detailing at your home or office: full vacuum, dash and console, leather, mats and windows. From $169.99. Seat shampoo $50. 700+ five-star reviews.",
+         h1="Interior detailing that feels new again.", sub="Every surface inside, deep cleaned at your home or office. From $169.99.",
+         go=("See interior prices", "#svc"), photo="lambo-interior", alt="Glossline technician detailing a car interior",
+         lead="Crumbs, dust, stains and smells, gone. We clean every surface inside your car without you leaving home.",
+         items=["Panels, dash and console dusted", "Compressed-air blowout of cupholders and crevices", "Full interior vacuum", "Leather seats exfoliated", "Floor mats cleaned", "Interior windows"],
+         price="From $169.99", prices="$169.99 small car · $199.99 mid-size SUV · $239.99 3rd-row SUV / truck · $279.99 minivan",
+         extra="Add seat shampoo ($50), leather conditioner ($50) or pet hair removal (from $35). Want the outside too? The Deluxe Detail does both.",
+         cta=("Book interior detailing", "#book"), ba=[("seat-tan", "Cloth seat, stain removal"), ("console-glossy", "Console and cupholders"), ("rear-bench", "Back seat shampoo")],
+         faq=[("How much is an interior detail?", "Interior Only starts at $169.99 for a small car, $199.99 for a mid-size SUV, $239.99 for a 3rd-row SUV or truck and $279.99 for a minivan."),
+              ("Can you get stains out of my seats?", "Yes. Add seat shampoo ($50) for deep extraction of cloth seats. Most stains and odors lift out."),
+              ("Do you clean leather?", "Yes. Leather seats are exfoliated in every interior detail. Add leather conditioner ($50) to keep them soft."),
+              ("How long does an interior detail take?", "Most take 2 to 3 hours, depending on size and condition."),
+              ("Do I need to be home?", "No. Leave the car unlocked or leave the keys where we agree, and we'll text you when it's done.")]),
+    dict(slug="pet-hair-removal", name="Pet hair removal", kicker="Pet hair removal",
+         title="Car Pet Hair Removal in Houston, Tomball & Cypress | Mobile | Glossline",
+         desc="Dog and cat hair removed from your car's seats and carpet at your home. Light pet hair $35, heavy $75. Add to any interior detail. 700+ five-star reviews.",
+         h1="Dog hair out. For good.", sub="Fur pulled out of seats and carpet at your home. From $35.",
+         go=("See pet hair prices", "#svc"), photo="003", alt="Clean SUV after a full Glossline detail",
+         lead="Dog and cat hair weaves into carpet and cloth seats, so a vacuum alone won't get it. We use rubber tools, brushes and a lot of patience to pull it out.",
+         items=["Seats and carpets", "Cargo area and trunk", "Floor mats", "Seat seams and crevices"],
+         price="From $35", prices="Light pet hair $35 · Heavy, woven-in fur $75",
+         extra="Pet hair removal is an add-on to Interior Only, Express Detail or Deluxe Detail.",
+         cta=("Book pet hair removal", "#book"), ba=[("pet-hair", "Pet hair removal"), ("stained-bench", "Rear bench shampoo"), ("cloth-seat", "Water stains lifted")],
+         faq=[("How much does pet hair removal cost?", "Light pet hair is $35. Heavy fur that's woven deep into carpet and seats is $75. It's added to an interior package."),
+              ("Which package should I pair it with?", "Interior Only if the outside is fine, or the Deluxe Detail for inside and out."),
+              ("Can you remove all the hair?", "We get out nearly all of it. Very old, deeply woven fur can take extra time, which is what the heavy option covers."),
+              ("Do you also remove pet smells?", "Add seat shampoo ($50) to lift odors from cloth seats along with the hair.")]),
+    dict(slug="fleet-detailing", name="Fleet detailing", kicker="Fleet and multi-car detailing",
+         title="Mobile Fleet Detailing in Houston | Company Vehicles & Dealer Lots | Glossline",
+         desc="Mobile fleet detailing for company cars, trucks and vans in Houston, Tomball, Spring and Cypress. We detail on site with our own water and power. Get a custom quote.",
+         h1="Fleet detailing on your lot.", sub="Company cars, work trucks and vans, cleaned on site. Custom quotes, usually same day.",
+         go=("Get a fleet quote", "#quote"), photo="tesla-lot", alt="Cars lined up in a lot for on-site detailing",
+         lead="Clean vehicles make your company look good. We come to your office, yard or lot with our own water and power, so your vehicles never leave.",
+         items=["Company cars, work trucks and vans", "Exterior washes and full details", "Weekly, every-2-weeks or monthly schedules", "One invoice for the whole fleet"],
+         price="Custom quote", prices="Pricing depends on the number of vehicles, their size and how often we come.",
+         extra="Tell us how many vehicles you have and how often you want them done, and we'll send a quote.",
+         cta=("Get a fleet quote", "#quote"),
+         faq=[("Do you detail company vehicles on site?", "Yes. We bring our own water and power and work at your office, yard or lot."),
+              ("How much does fleet detailing cost?", "It depends on the number of vehicles, their size and how often we come. Send a quote request and we'll reply, usually the same day."),
+              ("Can you set up a regular schedule?", "Yes. Weekly, every 2 weeks or monthly, whatever keeps your fleet clean."),
+              ("Do you detail dealer and rental lots?", "Yes. Send us the number of vehicles and what they need.")]),
+]
+
+
+def svc_links(cur=None):
+    return '<p class="nearby"><b>Other services:</b> ' + ", ".join(f'<a href="/{x["slug"]}/">{e(x["name"])}</a>' for x in SERVICES if x["slug"] != cur) + ', <a href="/exterior-wash/">Driveway Wash</a></p>'
+
+
+def service_page(v):
+    path = f"/{v['slug']}/"
+    inc = "".join(f"<li><b>{e(i)}</b></li>" for i in v["items"])
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": v["name"], "item": SITE + path}]}
+    svc = {"@context": "https://schema.org", "@type": "Service", "serviceType": v["name"], "name": f"Mobile {v['name'].lower()}",
+           "provider": {"@id": SITE + "/#business"}, "description": v["lead"],
+           "areaServed": [{"@type": "City", "name": c["name"] + ", TX"} for c in CITIES]}
+    out = head(v["title"], v["desc"], path, [crumbs, faq_ld(v["faq"]), svc])
+    out += hero(v["kicker"], v["h1"], v["sub"], "Houston", f'<a href="/">Home</a> / {e(v["name"])}', v["go"])
+    if v["slug"] == "ceramic-coating":
+        out += coat_banner()
+    cta = f'<a class="btn pri{" book-link" if v["cta"][1] == "#book" else ""}" href="{v["cta"][1]}">{e(v["cta"][0])}</a>'
+    out += f"""<section class="band" id="svc"><div class="wrap twocol">
+  <div class="prose">
+    <span class="eyebrow">{e(v['name'])}</span>
+    <h2>{e(v['price'])}</h2>
+    <p>{e(v['lead'])}</p>
+    <ul class="mlist">{inc}</ul>
+    <p class="feeline">{e(v['prices'])}</p>
+    <p>{e(v['extra'])}</p>
+    <div class="ctas">{cta}<a class="btn line" href="/#packages">See all packages</a></div>
+    {svc_links(v['slug'])}
+  </div>
+  <img src="/img/work/{v['photo']}.webp" alt="{e(v['alt'])}" loading="lazy" width="900" height="675">
+</div></section>
+"""
+    if v.get("ba"):
+        out += f"""<section class="band" id="results"><div class="wrap">
+  <div class="head"><span class="eyebrow">Real results</span><h2>Before and after</h2><p class="lede">Drag the slider. Real cars, no filters.</p></div>
+  <div class="bas three">{''.join(ba_fig(st, cp) for st, cp in v['ba'])}</div>
+</div></section>"""
+    out += review_cards(offset=[x["slug"] for x in SERVICES].index(v["slug"]) + 1)
+    if v["slug"] == "ceramic-coating":
+        out += membership("Get the coating free", "Join every 2 weeks for 12 months and we coat your car for free.")
+    elif v["slug"] == "fleet-detailing":
+        out += quote()
+    else:
+        out += packages(f"{v['name']} prices")
+    out += why() + steps() + area() + faq(v["faq"]) + email_offer()
+    if v["slug"] != "fleet-detailing" and v["slug"] != "ceramic-coating":
+        pass
+    out += book(f"Book {v['name'].lower()} in about a minute. We come to you.") + foot()
+    return out
+
+
 EXT = dict(price=59, bug=10, radius=5, addr="11424 Spring Cypress Rd, Unit A3, Tomball, TX 77377",
            items=["Hand wash", "Spray wax", "Wheels cleaned", "Tire shine", "Exterior windows"])
 EXT_FAQ = [
@@ -970,6 +1083,7 @@ def llms_txt():
     for p in PACKAGES:
         L.append(f"- {p['name']}: " + " / ".join("$" + x for x in p["prices"]) + f". {p['what']} Includes: " + ", ".join(p["items"]) + ".")
     L.append("- Driveway Wash (only within 5 miles of our shop at 11424 Spring Cypress Rd, Unit A3, Tomball, TX 77377): $59 any size. Hand wash, spray wax, wheels cleaned, tire shine, exterior windows. Bug removal +$10. " + SITE + "/exterior-wash/")
+    L += ["", "## Service pages"] + [f"- {v['name']}: {SITE}/{v['slug']}/ ({v['prices']})" for v in SERVICES]
     L += ["", "## Add-ons"] + [f"- {a['name']}: ${a['price']}. {a['what']}" for a in ADDONS]
     L += ["", "## Maintenance membership",
           "- Monthly (1 visit/month): " + " / ".join(f"${m} ({v})" for v, m, w, f in PLANS),
@@ -1039,6 +1153,8 @@ def main():
     for h in HOODS:
         d = ROOT / h["slug"]; d.mkdir(exist_ok=True)
         (d / "index.html").write_text(hood_page(h))
+    for v in SERVICES:
+        (ROOT / v["slug"]).mkdir(exist_ok=True); (ROOT / v["slug"] / "index.html").write_text(service_page(v))
     (ROOT / "exterior-wash").mkdir(exist_ok=True); (ROOT / "exterior-wash" / "index.html").write_text(exterior_page())
     # Short link for yard signs / QR codes: /book/ forwards to the Urable booking page.
     BOOK_URL = "https://app.urable.com/virtual-shop/HjsLaeZbSEwOreS89EKc"
@@ -1052,7 +1168,7 @@ def main():
     for slug, t, d, secs in (("terms", "Terms of Service", "Terms of service for Glossline Mobile Detailing: booking, pricing, payment, travel fee, cancellations, membership and ceramic coating offer.", TERMS),
                              ("privacy", "Privacy Policy", "How Glossline Mobile Detailing collects, uses and protects your information.", PRIVACY)):
         (ROOT / slug).mkdir(exist_ok=True); (ROOT / slug / "index.html").write_text(legal_page(slug, t, d, secs))
-    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES] + [f"/{h['slug']}/" for h in HOODS] + ["/exterior-wash/", "/terms/", "/privacy/"]
+    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES] + [f"/{h['slug']}/" for h in HOODS] + [f"/{v['slug']}/" for v in SERVICES] + ["/exterior-wash/", "/terms/", "/privacy/"]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
