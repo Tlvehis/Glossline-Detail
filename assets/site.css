@@ -396,3 +396,10 @@ footer .logo .wm{color:var(--ink)}
 .btn.ink{background:var(--deep);color:var(--wht)}
 .btn.ink:hover{background:var(--deep2)}
 .pkg.feat .pick[aria-pressed=true]{background:#ffd447;color:var(--ink)}
+
+/* hero before/after photos */
+.hero{padding-bottom:clamp(40px,5vw,72px)}
+.hero .wrap.hero-ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,44px)}
+.hero-ba .ba-frame{box-shadow:0 14px 34px rgba(11,106,168,.18)}
+.hero-ba .ba figcaption{text-align:center}
+@media(max-width:760px){.hero .wrap.hero-ba{grid-template-columns:minmax(0,1fr)}.hero-ba .ba:nth-child(n+2){display:none}.hero-ba .ba-frame{aspect-ratio:1/1}}

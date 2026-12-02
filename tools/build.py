@@ -67,6 +67,7 @@ BA = [  # (file stem, caption)
     ("cupholders", "Cupholders and storage"), ("cloth-seat", "Water stains lifted"),
     ("rear-bench", "Back seat shampoo"), ("leather-bench", "Leather and carpet"),
 ]
+HERO_BA = [("stained-bench", "Rear bench shampoo"), ("pet-hair", "Pet hair removal"), ("seat-tan", "Cloth seat, stain removal")]
 WORK = [("045", "Green BMW M4 after a wash and wax"), ("066", "Blue Corvette Stingray, freshly detailed"),
         ("071", "White Mercedes G-Wagon after a full detail"), ("098", "Black Rolls-Royce Ghost, detailed"),
         ("049", "Lime green Lamborghini Huracan, detailed"), ("099", "Black Mercedes G-Wagon after a detail"),
@@ -301,20 +302,21 @@ def membership():
 </div></section>"""
 
 
-def ba_fig(stem, cap):
+def ba_fig(stem, cap, eager=False):
+    ld = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return f"""<figure class="ba"><div class="ba-frame">
-  <img src="/img/ba/{stem}-before.webp" alt="{e(cap)}, before" loading="lazy" width="800" height="1000">
-  <img class="after" src="/img/ba/{stem}-after.webp" alt="{e(cap)}, after" loading="lazy" width="800" height="1000">
+  <img src="/img/ba/{stem}-before.webp" alt="{e(cap)}, before" {ld} width="800" height="1000">
+  <img class="after" src="/img/ba/{stem}-after.webp" alt="{e(cap)}, after" {ld} width="800" height="1000">
   <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after: {e(cap)}">
   <span class="ba-handle"></span><span class="ba-tag b">Before</span><span class="ba-tag a">After</span>
 </div><figcaption>{e(cap)}</figcaption></figure>"""
 
 
-def results(n=8, dark=True):
+def results(n=8, dark=True, skip=()):
     return f"""<section class="band{' dark' if dark else ''}" id="results"><div class="wrap">
   <div class="head"><span class="eyebrow">Real results</span><h2>Before and after</h2>
     <p class="lede">Drag the slider on any photo. These are real cars from real appointments, no filters.</p></div>
-  <div class="bas">{''.join(ba_fig(s, c) for s, c in BA[:n])}</div>
+  <div class="bas">{''.join(ba_fig(s, c) for s, c in [b for b in BA if b[0] not in skip][:n])}</div>
 </div></section>"""
 
 
@@ -452,7 +454,8 @@ def homepage():
     out = head("Glossline Mobile Detailing | Mobile Car Detailing in Spring, Cypress & Houston",
                "Mobile car detailing at your home or office in Spring, Tomball, Cypress, Katy, The Woodlands and Houston. 700+ five-star reviews. Formerly CarPlay Mobile Detailing.",
                "/")
-    out += """<header class="band dark hero" id="top">
+    hero_bas = "".join(ba_fig(st, cp, eager=True) for st, cp in HERO_BA)
+    out += f"""<header class="band dark hero" id="top">
   <div class="wrap">
     <div><h1 class="wm">GLOSSLINE</h1><div class="ul"></div><div class="tag">MOBILE DETAILING</div></div>
     <div class="row">
@@ -465,14 +468,11 @@ def homepage():
       <div><b>Pay after</b>once the job is done</div>
     </div>
   </div>
-  <div class="shot"><picture>
-    <source media="(max-width:900px)" srcset="/img/hero-1024.webp">
-    <img src="/img/hero-2048.webp" alt="A black BMW M4 with a deep, glossy finish after a Glossline detail" width="2048" height="1166" fetchpriority="high">
-  </picture></div>
+  <div class="wrap hero-ba">{hero_bas}</div>
 </header>
 <div class="strip"><div class="wrap"><span>Formerly CarPlay Mobile Detailing. Same team, same standards, new name.</span><span>700+ five-star reviews and counting</span></div></div>
 """
-    out += why() + results() + gallery(WORK) + crew() + packages() + membership() + steps() + area() + faq(FAQS) + book() + foot()
+    out += why() + results(skip=[h[0] for h in HERO_BA]) + gallery(WORK) + crew() + packages() + membership() + steps() + area() + faq(FAQS) + book() + foot()
     return out
 
 
