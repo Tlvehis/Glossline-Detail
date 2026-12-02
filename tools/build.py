@@ -158,6 +158,8 @@ FEE_NOTE = "$50 travel fee for Magnolia, The Woodlands, Katy, Humble, Sugar Land
 QUOTE_EMAIL = "info@glosslinetx.com"
 import datetime
 TODAY = datetime.date.today().isoformat()
+import hashlib as _h
+ASSET_V = _h.md5(b"".join((ROOT / f).read_bytes() for f in ("assets/site.css", "assets/site.js", "assets/vehicles.js"))).hexdigest()[:8]
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,125,700..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">')
 
@@ -229,7 +231,7 @@ def head(title, desc, path, extra_ld=None):
 <meta name="theme-color" content="#0b0d10">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {FONTS}
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
 {ldtxt}
 </head>
 <body>
@@ -255,8 +257,8 @@ def foot():
   <div class="legal">© <span id="yr">2026</span> Glossline Mobile Detailing. Formerly CarPlay Mobile Detailing.</div>
 </div></footer>
 """ + email_popup() + f"""<div class="mbar"><a class="btn pri book-link" href="#book">Book online now</a></div>
-<script src="/assets/vehicles.js"></script>
-<script src="/assets/site.js"></script>
+<script src="/assets/vehicles.js?v={ASSET_V}"></script>
+<script src="/assets/site.js?v={ASSET_V}"></script>
 </body>
 </html>
 """
@@ -572,7 +574,7 @@ def steps():
     <div class="step"><span class="n">3</span><h3>Pay when it's done</h3><p>We walk you through the results before we leave. You pay after the job is finished.</p></div>
   </div>
   <div class="ctas" style="margin-top:36px"><a class="btn pri book-link" href="#book">Book online</a><a class="btn line" href="#quote">Get a custom quote</a></div>
-  <p class="onlyonline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8.5 14.5l2.5 2.5 4.5-4.5"/></svg><span><b>Bookings are online only.</b> Pick your package and time in about a minute.</span></p>
+  <p class="onlyonline"><span><b>Bookings are online only.</b> Pick your package and time in about a minute.</span></p>
 </div></section>"""
 
 
@@ -630,7 +632,7 @@ def book(line="Join 700+ five-star customers. All bookings are made online, and 
   <p class="lede">{e(line)}</p>
   <div class="ctas" style="justify-content:center"><a class="btn pri book-link" href="#book" style="min-width:240px">Book online now</a>
   <a class="btn ghost" href="#quote">Get a custom quote</a></div>
-  <p class="onlyonline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8.5 14.5l2.5 2.5 4.5-4.5"/></svg><span><b>Bookings are online only.</b> Pick your package and time in about a minute.</span></p>
+  <p class="onlyonline"><span><b>Bookings are online only.</b> Pick your package and time in about a minute.</span></p>
 </div></section>"""
 
 
@@ -648,7 +650,7 @@ def homepage():
       <ul class="come-l"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>At your home</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M11 21v-3h2v3"/></svg>At your office</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg>We bring water</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>We bring power</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4 10-10"/></svg>Contactless available</li></ul></div>
       <p class="pitch"><b class="claim">One of Houston's top-rated mobile detailers.</b> Showroom-level detailing at your home or office. We bring our own water and power, and contactless detailing is available, so you don't even have to be home.</p></div>
       <div class="ctawrap"><div class="ctas"><a class="btn pri book-link" href="#book">Book online</a><a class="btn ghost" href="#packages">Find my price</a></div>
-      <p class="onlyonline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8.5 14.5l2.5 2.5 4.5-4.5"/></svg><span><b>Bookings are online only.</b> Pick your package and time in about a minute.</span></p></div>
+      <p class="onlyonline"><span><b>Bookings are online only.</b> Pick your package and time in about a minute.</span></p></div>
     </div>
     <div class="proof">
       <div class="p700"><b>700+</b>five-star reviews</div>
@@ -680,7 +682,7 @@ def city_page(c):
   <p class="come-h">We come to your home or office.</p>
   <p class="pitch lede" style="font-size:clamp(18px,2vw,21px);max-width:44ch">{e(c['intro'])}</p>
   <div class="ctas"><a class="btn pri book-link" href="#book">Book online in {e(n)}</a><a class="btn ghost" href="#packages">See prices</a></div>
-  <p class="onlyonline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8.5 14.5l2.5 2.5 4.5-4.5"/></svg><span><b>Bookings are online only.</b> Pick your package and time in about a minute.</span></p>
+  <p class="onlyonline"><span><b>Bookings are online only.</b> Pick your package and time in about a minute.</span></p>
 </div></header>
 <div class="strip"><div class="wrap"><span>We come to your home or office. Formerly CarPlay Mobile Detailing.</span><span class="sstar"><span class="rstars">{STAR*5}</span><b>700+ five-star reviews</b> &middot; One of Houston's top-rated mobile detailers</span></div></div>
 <section class="band"><div class="wrap twocol">
