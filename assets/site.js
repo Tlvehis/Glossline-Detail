@@ -117,7 +117,7 @@ const INSTAGRAM = "glosslinetx"; // handle without the @
       ev.preventDefault(); choose(hits[+li.id.slice(4)]);
     });
     input.addEventListener("blur", () => setTimeout(close, 120));
-    for (const a of document.querySelectorAll('a[href$="#packages"]')) {
+    for (const a of document.querySelectorAll('a[href$="#packages"]:not(.nofocus)')) {
       a.addEventListener("click", () => setTimeout(() => input.focus({ preventScroll: true }), 450));
     }
   }

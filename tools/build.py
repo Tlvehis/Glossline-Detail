@@ -58,9 +58,9 @@ ADDONS = [
 # Membership: (vehicle group, monthly plan price, every-2-weeks plan price, featured)
 PLANS = [("Cars & small SUVs", 109, 199, False), ("Tahoes & trucks", 129, 229, True), ("Minivans", 149, 259, False)]
 MEMBER_PERKS = [("Priority scheduling", "Members get first pick of times."),
-                ("15% off add-ons", "Pet hair, shampoo, clay bar and more at member pricing."),
-                ("$99 sign-up fee", "One time, when you join. It covers the extra work of getting your car to a maintained level on the first visit. Waived with the free coating offer."),
-                ("3-month minimum", "Then month to month. Cancel any time after that.")]
+                ("15% off add-ons", "Every add-on, every visit."),
+                ("$99 sign-up fee", "One time, for the deeper first clean. Waived with the free coating offer."),
+                ("3-month minimum", "Then cancel any time.")]
 
 BA = [  # (file stem, caption)
     ("console-glossy", "Console and cupholders"),
@@ -86,27 +86,27 @@ REVIEWS = [  # real Google reviews (excerpts), CarPlay Mobile Detailing listing
 GOOGLE_REVIEWS_URL = "https://www.google.com/maps/place/CarPlay+Mobile+Detailing/@30.0136356,-95.5983078,17z/data=!4m8!3m7!1s0x8640d3f2c222a123:0x294eb048f10cd3d!8m2!3d30.0136356!4d-95.5983078!9m1!1b1"
 FAQS = [
     ("What is the final price of my detail?",
-     "It depends on the size and condition of your vehicle. When our technician arrives they'll look over the whole vehicle and confirm the final price before any work starts. Want an accurate number ahead of time? Send us photos of the interior and exterior."),
+     "It depends on size and condition. We confirm it on site before we start. Send photos for an exact quote ahead of time."),
     ("How long does it take?",
-     "Most full details take 2 to 3 hours. A vehicle in rough shape can take 4 to 5. We'll tell you the expected time after we inspect it, before we start cleaning."),
+     "Usually 2 to 3 hours. A car in rough shape can take 4 to 5."),
     ("Which package is right for me?",
-     "If your car is fairly new and just needs a refresh, the Express Detail is enough. If only the outside or the inside needs work, choose Wash & Wax or Interior Only. If there are kids, pets or stains involved, or you're selling, trading in or giving it as a gift, the Deluxe Detail is the one. It covers the whole vehicle inside and out, including the headliner and sun visors. Need a little extra? Add seat shampoo, leather conditioner, pet hair removal, a clay bar or hand wax to your package."),
+     "Quick refresh: Express. Outside only: Wash & Wax. Inside only: Interior Only. Kids, pets, stains or selling the car: Deluxe."),
     ("Why does it cost more than a car wash?",
-     "We take as long as the car needs. If it can be cleaned, we clean it, getting into every crack and crevice, which is also why our details last. If you're after a quick 30-minute, $50 clean, we're probably not the right fit. If you want your car looking new again, you're in the right place."),
+     "We take as long as the car needs and clean every crevice, so it lasts. If you want a quick 30-minute wash, we're not the right fit."),
     ("Can a detail help when I sell or trade in my car?",
-     "Yes. A car detailed to showroom condition shows fewer flaws, which can help you get a better offer from a buyer or dealership."),
-    ("Do I need to provide water or electricity?", "No. We bring our own water and power, so all we need is access to the vehicle."),
-    ("Do I need to be home during the detail?", "No. Contactless detailing is available. Just tell us how we'll get to the vehicle when you book, and we'll let you know when it's done."),
-    ("How do I book?", "All bookings are made online. Choose your package, vehicle size, add-ons and a time, and you'll get a confirmation right away. Need a price first? Use the custom quote form."),
+     "Yes. A clean car usually gets a better offer."),
+    ("Do I need to provide water or electricity?", "No. We bring our own water and power."),
+    ("Do I need to be home during the detail?", "No. Tell us how to reach the car when you book, and we'll let you know when it's done."),
+    ("How do I book?", "Online only. Pick a package and a time and you're confirmed right away."),
     ("Do I pay before or after?", "After. You pay once the appointment is finished."),
     ("Do you offer multi-car discounts?", "Yes, we do. Let us know how many vehicles when you book."),
     ("Will you come to my location?",
-     "Yes. We service Spring, Tomball, Cypress, Houston (including River Oaks, Memorial, the Heights and City Centre), Willowbrook, Cypresswood and Louetta, plus Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland. Our technicians arrive fully equipped."),
+     "Yes. We cover Spring, Tomball, Cypress, Houston (including River Oaks, Memorial, the Heights and City Centre), Willowbrook, Cypresswood and Louetta, plus Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland."),
     ("Is there a travel fee?",
-     "Only for Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland, which are outside our main area. It's $50 per visit, and it's waived when you book 2 or more vehicles. Everywhere else, there's no travel fee."),
-    ("Do you offer same-day service?", "Yes. Same-day detailing is a $30 add-on. Book online and add same-day detailing, and we'll fit you in the same day when a spot is open."),
+     "$50 per visit for Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland, waived for 2+ vehicles. Nowhere else."),
+    ("Do you offer same-day service?", "Yes, as a $30 add-on when a spot is open."),
     ("How does the membership work?",
-     "Choose a monthly visit or a visit every two weeks. Monthly plans start at $109 a month, and every-2-weeks plans at $199 a month, depending on vehicle size. There's a one-time $99 sign-up fee, then we keep the car at a maintained level. Members get priority scheduling and 15% off add-ons. There's a 3-month minimum, then it's month to month. Sign up for the every-2-weeks plan with a 12-month commitment and we'll add a free 5-year ceramic coating and waive the sign-up fee."),
+     "Monthly from $109, every 2 weeks from $199, by vehicle size. $99 one-time sign-up fee, 3-month minimum, then month to month. Members get priority scheduling and 15% off add-ons. Every 2 weeks with a 12-month commitment adds a free 5-year ceramic coating and waives the sign-up fee."),
     ("Is this still CarPlay Mobile Detailing?", "Yes. CarPlay Mobile Detailing is now Glossline. Same owner, same team, same standards."),
 ]
 
@@ -153,6 +153,37 @@ CITIES = [
          extra="Tired of the same old commute grime? A monthly membership keeps your car at a maintained level, so it never needs a rescue."),
 ]
 NEIGHBORHOODS = ["River Oaks", "Memorial", "the Heights", "City Centre", "Willowbrook", "Cypresswood", "Louetta"]
+# Neighborhood landing pages. Every one leads with the membership and the free ceramic coating offer. None has a travel fee.
+HOODS = [
+    dict(slug="river-oaks", name="River Oaks", city="Houston", photo="098",
+         near="River Oaks Boulevard, Highland Village and the streets off Westheimer and Kirby",
+         intro="Keep the daily driver and the weekend car looking showroom-new, without leaving the house.",
+         why="Nice cars deserve protected paint. The free 5-year ceramic coating keeps the gloss deep and makes every visit after that faster and cleaner."),
+    dict(slug="memorial", name="Memorial", city="Houston", photo="003",
+         near="the Memorial Villages, Bunker Hill and the homes along Memorial Drive and I-10",
+         intro="Big trees, busy families and long commutes. We keep your cars clean right in your driveway.",
+         why="Pollen, sap and leaves stick to bare paint. A ceramic coating sheds them, and a visit every two weeks keeps the inside family-ready."),
+    dict(slug="the-heights", name="the Heights", title="The Heights", city="Houston", photo="066",
+         near="Heights Boulevard, 19th Street, Woodland Heights and Norhill",
+         intro="Street parking or a bungalow driveway, we come to you with our own water and power.",
+         why="Cars parked outside take a beating from sun and rain. The coating protects the paint, and regular visits keep it looking new."),
+    dict(slug="city-centre", name="City Centre", city="Houston", photo="114",
+         near="CityCentre, Town & Country and the Memorial City area off I-10 and Beltway 8",
+         intro="Detailed at your office lot or apartment garage while you work. No hose or outlet needed.",
+         why="Garage parking, gym runs, takeout in the car. A membership keeps it clean without you ever scheduling a full rescue."),
+    dict(slug="willowbrook", name="Willowbrook", city="Houston", photo="045",
+         near="the Willowbrook area, Champions and the neighborhoods along FM 1960 and Highway 249",
+         intro="Your car gets detailed at home or at work while you get on with your day.",
+         why="Highway 249 traffic means bugs, brake dust and road film. A ceramic coating keeps them from sticking, and every-2-weeks visits keep the car fresh."),
+    dict(slug="cypresswood", name="Cypresswood", city="Spring", photo="071",
+         near="the neighborhoods along Cypresswood Drive, including Champion Forest and the streets between I-45 and Highway 249",
+         intro="Cypresswood is right in our home area. We're nearby most days, so getting a spot is easy.",
+         why="Kids, pets and sports gear take over the back seat. A membership keeps it under control, and the coating keeps the outside glossy."),
+    dict(slug="louetta", name="Louetta", city="Spring", photo="080",
+         near="the neighborhoods along Louetta Road, Klein and the streets off Kuykendahl",
+         intro="We're in the Louetta area most days, so it's easy to get a spot on the schedule.",
+         why="School runs and daily commutes add up fast. Every-2-weeks visits keep the car clean, and the free coating protects the paint for 5 years."),
+]
 FEE_NOTE = "$50 travel fee for Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland. Waived when you book 2 or more vehicles."
 
 QUOTE_EMAIL = "info@glosslinetx.com"
@@ -229,7 +260,7 @@ def head(title, desc, path, extra_ld=None):
 <meta name="google-site-verification" content="pll3iEJZPs_nvGFNrBr5sP9dqqwJ-Jh_Axbp_lybuw0">
 <meta name="geo.region" content="US-TX"><meta name="geo.placename" content="Houston">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0b0d10">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {FONTS}
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
@@ -239,9 +270,8 @@ def head(title, desc, path, extra_ld=None):
 <a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Main"><div class="wrap">
   <a class="logo" href="/" aria-label="Glossline home"><span class="wm">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a>
-  <a class="navrev" href="/#reviews"><span class="rstars">{STAR*5}</span>700+ reviews</a>
   <div class="links">
-    <a href="/#why">Why us</a><a href="/#results">Results</a><a href="/#packages">Prices</a><a href="/#membership">Membership</a><a href="/#how">Book</a><a href="/#quote">Quote</a><a href="/#area">Areas</a>
+    <a href="/#packages">Prices</a><a href="/#membership">Membership</a><a href="/#reviews">Reviews</a><a href="/#area">Areas</a><a href="/#quote">Quote</a>
   </div>
   <div class="navcta"><a class="btn pri book-link" href="#book">Book online</a></div>
 </div></nav>
@@ -250,7 +280,7 @@ def head(title, desc, path, extra_ld=None):
 
 
 def foot():
-    city_links = "".join(f'<a href="/{c["slug"]}/">{e(c["name"])}</a>' for c in CITIES)
+    city_links = "".join(f'<a href="/{c["slug"]}/">{e(c["name"])}</a>' for c in CITIES) + "".join(f'<a href="/{h["slug"]}/">{e(h.get("title", h["name"]))}</a>' for h in HOODS)
     return f"""</main>
 <footer><div class="wrap">
   <div class="fbrand"><a class="logo" href="/" aria-label="Glossline home"><span class="wm">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a><div class="social"><a href="https://www.instagram.com/glosslinetx/" target="_blank" rel="noopener" aria-label="Glossline on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.8v3.1c-1.5 0-2.9-.4-4-1.2v6.1c0 3.3-2.6 5.7-5.8 5.7S5 18.1 5 15s2.6-5.6 5.8-5.6c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 0 0-.9-.2c-1.4 0-2.6 1.1-2.6 2.5s1.2 2.5 2.6 2.5 2.6-1.1 2.6-2.6V3z"/></svg></a><a href="https://www.facebook.com/glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg></a></div></div>
@@ -285,7 +315,7 @@ def builder():
     <div class="build-l">
       <span class="eyebrow">Add-ons</span>
       <h3 class="bh">Add extras to your package</h3>
-      <p class="vhint2">Choose a package above, then tick anything you'd like added.</p>
+      <p class="vhint2">Pick a package, then add extras.</p>
       <div class="adds">{adds}</div>
     </div>
     <aside class="sum" aria-live="polite">
@@ -296,30 +326,35 @@ def builder():
       <div class="sum-tot"><span>Starting total</span><b id="sumTot">$0</b></div>
       <a class="btn pri book-link" href="#book" id="sumBook">Book this detail</a>
       <a class="btn ghost sum-txt" data-phone="sms" href="#" id="sumText">Text us this quote</a>
-      <p class="sum-note">When you book, pick the same package and add-ons. Final price is confirmed on site after we see the vehicle.</p>
+      <p class="sum-note">Pick the same package and add-ons when you book. Final price confirmed on site.</p>
     </aside>
   </div>"""
 
 
-def packages(heading="Packages and prices"):
-    sizes = "".join(f'<button type="button" aria-pressed="{str(i == 0).lower()}">{e(s)}</button>' for i, s in enumerate(SIZES))
-    return f"""<section class="band" id="packages"><div class="wrap">
-  <div class="head"><span class="eyebrow">Detail packages</span><h2>{e(heading)}</h2></div>
-  <div class="vfind">
+def finder(place="Houston", go=("See my price", "#packages")):
+    """Safelite-style 'get started' box that sits in the hero."""
+    return f"""<div class="gbox">
     <label for="vsearch" class="vlabel">What do you drive?</label>
-    <p class="vhint">Type your vehicle and we'll show your prices.</p>
     <div class="vbox">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       <input id="vsearch" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="vlist" autocomplete="off" placeholder="e.g. Honda CR-V, Tahoe, F-150">
       <ul id="vlist" role="listbox" aria-label="Matching vehicles" hidden></ul>
     </div>
     <p id="vresult" class="vresult" role="status" hidden></p>
-    <div class="vor"><span>Or pick your size</span><div class="sizes" role="group" aria-label="Vehicle size">{sizes}</div></div>
-  </div>
+    <div class="gctas"><a class="btn pri nofocus" href="{go[1]}">{e(go[0])}</a><a class="btn line book-link" href="#book">Book online</a></div>
+    <p class="grate"><span class="rstars">{STAR*5}</span><b>5.0</b> from 700+ Google reviews · You pay after</p>
+  </div>"""
+
+
+def packages(heading="Packages and prices"):
+    sizes = "".join(f'<button type="button" aria-pressed="{str(i == 0).lower()}">{e(s)}</button>' for i, s in enumerate(SIZES))
+    return f"""<section class="band" id="packages"><div class="wrap">
+  <div class="head split"><div style="display:grid;gap:12px"><span class="eyebrow">Detail packages</span><h2>{e(heading)}</h2></div>
+    <div class="sizes" role="group" aria-label="Vehicle size">{sizes}</div></div>
   <div class="pkgs four">{''.join(pkg_card(p) for p in PACKAGES)}</div>
   {builder()}
   {price_table()}
-  <p class="note">Prices are starting prices. Your technician confirms the final price after looking over the size and condition of your vehicle, before any work starts. Send us photos for an accurate quote. You pay after the job is done.</p>
+  <p class="note">Starting prices. We confirm the final price on site before we start, based on size and condition. You pay after.</p>
 </div></section>"""
 
 
@@ -354,7 +389,17 @@ def coating_offer():
   </aside>"""
 
 
-def membership():
+def coat_banner(place=None):
+    where = f"{e(place)} drivers: " if place else ""
+    return f"""<section class="cbanner"><div class="wrap">
+  <span class="cb-tag">Member offer</span>
+  <p class="cb-h">{where}<b>Free 5-year ceramic coating</b> when you join the every-2-weeks membership.</p>
+  <p class="cb-s">A $999 to $1,349 value. No sign-up fee. 12-month commitment, <a href="#membership">see terms</a>.</p>
+  <a class="btn ink" href="#membership">See membership</a>
+</div></section>"""
+
+
+def membership(heading="Maintenance membership", lede="Stay clean all year. Pick how often we come."):
     plans = "".join(f"""<article class="plan{' feat' if f else ''}"><span class="veh">{e(v)}</span>
   <div class="price">$<b class="pn" data-plan="{m}|{w}">{m}</b><span>/month</span></div>
   <span class="visits" data-visits="1 visit a month|2 visits a month">1 visit a month</span>
@@ -363,8 +408,8 @@ def membership():
     perks = "".join(f"<div><b>{e(t)}</b>{e(d)}</div>" for t, d in MEMBER_PERKS)
     return f"""<section class="band paper" id="membership"><div class="wrap">
   <div class="head split">
-    <div style="display:grid;gap:14px"><span class="eyebrow">Membership</span><h2>Maintenance membership</h2>
-      <p class="lede">Keep it looking freshly detailed all year. Pick how often we come, and we'll keep you on a schedule that works for you.</p></div>
+    <div style="display:grid;gap:14px"><span class="eyebrow">Membership</span><h2>{e(heading)}</h2>
+      <p class="lede">{e(lede)}</p></div>
     <div class="sizes freq" role="group" aria-label="How often"><button type="button" aria-pressed="true">Monthly</button><button type="button" aria-pressed="false">Every 2 weeks</button></div>
   </div>
   <div class="plans">{plans}</div>
@@ -386,7 +431,7 @@ def ba_fig(stem, cap, eager=False):
 def results(n=8, dark=True, skip=()):
     return f"""<section class="band{' dark' if dark else ''}" id="results"><div class="wrap">
   <div class="head"><span class="eyebrow">Real results</span><h2>Before and after</h2>
-    <p class="lede">Drag the slider on any photo. These are real cars from real appointments, no filters.</p></div>
+    <p class="lede">Drag the slider. Real cars, no filters.</p></div>
   <div class="bas">{''.join(ba_fig(s, c) for s, c in [b for b in BA if b[0] not in skip][:n])}</div>
 </div></section>"""
 
@@ -424,13 +469,13 @@ def crew():
 </div></section>"""
 
 
-WHY = [
-    ("pin", "We come to your home or office", "Driveway, office parking lot or apartment complex. We bring our own water and power, and contactless detailing is available, so you keep your day and we bring the detail."),
-    ("star", "Top-rated in Houston", "700+ five-star reviews. Hundreds of drivers across greater Houston trust us with their cars, and they keep coming back."),
-    ("detail", "If it can be cleaned, we clean it", "Cracks, crevices, cupholders, seat rails, door jambs. We take the time a real detail needs."),
-    ("tag", "Upfront, honest pricing", "Prices are listed by vehicle size. Your technician confirms the price before any work starts. No surprises."),
-    ("card", "Pay after it's done", "We walk you through the results before we leave. You only pay once the job is finished."),
-    ("clock", "Results that last", "Because we get into every corner, your car stays cleaner for longer between visits."),
+WHY = [  # (icon, title, one line, link text, link)
+    ("pin", "We come to you", "Home, office or apartment lot. We bring water and power.", "See our areas", "#area"),
+    ("shield", "Free ceramic coating", "5 years of protection when you join the every-2-weeks plan.", "See membership", "#membership"),
+    ("tag", "Upfront prices", "Prices by vehicle size, confirmed before we start.", "See prices", "#packages"),
+    ("card", "Pay after", "You only pay once you've seen the result.", "How it works", "#how"),
+    ("star", "Top-rated in Houston", "5.0 stars from 700+ Google reviews.", "Read reviews", "#reviews"),
+    ("camera", "Need a custom price?", "Send photos and get an exact quote, usually same day.", "Get a quote", "#quote"),
 ]
 ICONS = {
     "star": '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
@@ -439,27 +484,27 @@ ICONS = {
     "tag": '<path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/>',
     "card": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/>',
     "clock": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    "shield": '<path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+    "camera": '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
 }
 
 
-def why():
+def why(heading="Detailing made easy"):
     cards = "".join(f"""<div class="why-c"><span class="why-i"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICONS[i]}</svg></span>
-      <h3>{e(t)}</h3><p>{e(d)}</p></div>""" for i, t, d in WHY)
+      <h3>{e(t)}</h3><p>{e(d)}</p><a class="tlink" href="{h}">{e(lt)} &rarr;</a></div>""" for i, t, d, lt, h in WHY)
     return f"""<section class="band" id="why"><div class="wrap">
-  <div class="head"><span class="eyebrow">Why Glossline</span><h2>A detail done right, without leaving home</h2>
-    <p class="lede">Formerly CarPlay Mobile Detailing, the same team behind 700+ five-star reviews. Here's what you get when you book with us.</p></div>
+  <div class="head"><h2>{e(heading)}</h2></div>
   <div class="why">{cards}</div>
 </div></section>"""
 
 
 def quote():
     pk = "".join(f'<option>{e(p["name"])}</option>' for p in PACKAGES)
-    return f"""<section class="band dark" id="quote"><div class="wrap qwrap">
+    return f"""<section class="band paper" id="quote"><div class="wrap qwrap">
   <div class="qintro">
     <span class="eyebrow">Custom quote</span>
     <h2>Get a quote for your vehicle</h2>
-    <p class="lede">Heavy stains, pet hair, more than one vehicle, a fleet or something unusual? Tell us about it and add a few photos. We'll reply with an exact price, usually the same day.</p>
-    <ul class="qlist"><li>Exact price before we arrive</li><li>Photos help us quote accurately</li><li>No obligation to book</li></ul>
+    <p class="lede">Stains, pet hair, several cars or a fleet? Send photos and get an exact price, usually same day. No obligation.</p>
     <p class="qalt">Prefer to text? <a data-phone="sms" href="#">Send photos by text</a></p>
   </div>
   <form class="qform" id="qform" action="https://formsubmit.co/{QUOTE_EMAIL}" method="POST" enctype="multipart/form-data">
@@ -502,7 +547,7 @@ def email_offer():
     return f"""<section class="band paper" id="offer10"><div class="wrap e10">
   <div><span class="eyebrow">Members of our list save</span>
     <h2>10% off your first detail</h2>
-    <p class="lede">Join the Glossline email list and we'll send your 10% off code right away. Occasional offers only, never spam.</p></div>
+    <p class="lede">Get your code by email right away. No spam.</p></div>
   <form class="e10form" data-e10>
     <input type="hidden" name="_subject" value="New email signup (10% off) from glosslinetx.com">
     <input type="hidden" name="_template" value="table">
@@ -569,16 +614,31 @@ def testimonials():
 </div></section>"""
 
 
+def review_cards(n=3):
+    cards = "".join(f"""<figure class="rcard"><div class="rstars" aria-label="5 out of 5 stars">{STAR*5}</div>
+      <blockquote>“{e(q)}”</blockquote><figcaption><b>{e(nm)}</b> · Google review</figcaption></figure>""" for nm, q in REVIEWS[1:1+n])
+    return f"""<section class="band paper" id="reviews"><div class="wrap">
+  <div class="head split"><div style="display:grid;gap:12px"><span class="eyebrow">Reviews</span><h2>Rated 5.0 from 700+ Google reviews</h2></div>
+    <a class="tall" href="{GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">Read more reviews &#8599;</a></div>
+  <div class="rcards">{cards}</div>
+</div></section>"""
+
+
+def showcase():
+    return f"""<section class="band" id="results"><div class="wrap">
+  <div class="head"><span class="eyebrow">Real results</span><h2>Before and after</h2><p class="lede">Drag the slider. Real cars, no filters.</p></div>
+  <div class="bas three">{''.join(ba_fig(st, cp) for st, cp in HERO_BA)}</div>
+</div></section>"""
+
+
 def steps():
     return """<section class="band" id="how"><div class="wrap">
   <div class="head"><span class="eyebrow">How to book</span><h2>Three steps to a clean car</h2></div>
   <div class="steps">
-    <div class="step"><span class="n">1</span><h3>Book online</h3><p>All appointments are booked online. Pick your package, vehicle size and a time. Want an exact quote first? Use the quote form.</p></div>
-    <div class="step"><span class="n">2</span><h3>We arrive with water and power</h3><p>No hose or outlet needed. Your technician confirms the price before starting, or we can go contactless if you're away.</p></div>
-    <div class="step"><span class="n">3</span><h3>Pay when it's done</h3><p>We walk you through the results before we leave. You pay after the job is finished.</p></div>
+    <div class="step"><span class="n">1</span><h3>Book online</h3><p>Pick a package and a time.</p></div>
+    <div class="step"><span class="n">2</span><h3>We come to you</h3><p>No hose or outlet needed.</p></div>
+    <div class="step"><span class="n">3</span><h3>Pay when it's done</h3><p>After you see the result.</p></div>
   </div>
-  <div class="ctas" style="margin-top:36px"><a class="btn pri book-link" href="#book">Book online</a><a class="btn line" href="#quote">Get a custom quote</a></div>
-  <p class="onlyonline"><span><b>Bookings are online only.</b> Pick your package and time in about a minute.</span></p>
 </div></section>"""
 
 
@@ -610,13 +670,15 @@ def area_map(here=None):
 
 
 def area(here=None):
+    hood_chips = "".join(f'<a href="/{h["slug"]}/"{" class=\"here\" aria-current=\"page\"" if h["slug"] == here else ""}>{e(h.get("title", h["name"]))}</a>' for h in HOODS)
     chips = "".join(f'<a href="/{c["slug"]}/"{" class=\"here\" aria-current=\"page\"" if c["slug"] == here else ""}>{e(c["name"])}</a>' for c in CITIES)
     return f"""<section class="band dark" id="area"><div class="wrap area">
   <div><span class="eyebrow">Service area</span>
     <h2 style="margin-top:14px">We come to you across greater Houston</h2>
-    <p class="lede" style="margin-top:16px">From Magnolia to Pearland, we bring the detail to your driveway. Not sure if you're covered? Ask us. We may still be able to come out.</p>
+    <p class="lede" style="margin-top:16px">Not on the list? Ask us.</p>
     <div class="cities">{chips}</div>
-    <p class="hoods">Also covering {', '.join(NEIGHBORHOODS[:-1])} and {NEIGHBORHOODS[-1]}.</p>
+    <p class="hoods">Neighborhoods:</p>
+    <div class="cities hoodl">{hood_chips}</div>
     <p class="feenote">{e(FEE_NOTE)}</p></div>
   {area_map(here)}
 </div></section>"""
@@ -630,43 +692,34 @@ def faq(items):
 </div></section>"""
 
 
-def book(line="Join 700+ five-star customers. All bookings are made online, and it takes about a minute. We'll come to your home or office."):
-    return f"""<section class="band dark" id="book"><div class="wrap book">
-  <div class="wm">Ready for the shine?</div><div class="ul"></div>
+def book(line="Book online in about a minute. We come to you."):
+    return f"""<section class="band" id="book"><div class="wrap book">
+  <h2>Ready for a clean car?</h2>
   <p class="lede">{e(line)}</p>
-  <div class="ctas" style="justify-content:center"><a class="btn pri book-link" href="#book" style="min-width:240px">Book online now</a>
-  <a class="btn ghost" href="#quote">Get a custom quote</a></div>
-  <p class="onlyonline"><span><b>Bookings are online only.</b> Pick your package and time in about a minute.</span></p>
+  <div class="ctas" style="justify-content:center"><a class="btn pri book-link" href="#book" style="min-width:240px">Book online now</a></div>
 </div></section>"""
+
+
+def hero(kicker, h1, sub, place="Houston", crumbs=None, go=("See my price", "#packages")):
+    cr = f'<div class="crumbs">{crumbs}</div>' if crumbs else ""
+    return f"""<header class="shero" id="top"><div class="wrap">
+  <div class="sh-l">{cr}
+    <h1><span class="h1k">{e(kicker)}</span>{e(h1)}</h1>
+    <p class="sh-sub">{e(sub)}</p>
+    {finder(place, go)}
+  </div>
+  <div class="sh-r"><picture><source media="(max-width:800px)" srcset="/img/work/driveway-800.webp"><img src="/img/work/driveway-1290.webp" alt="A Glossline technician detailing an SUV in a customer's driveway, with the Glossline van beside it" width="1290" height="520" fetchpriority="high"></picture></div>
+</div></header>
+"""
 
 
 def homepage():
     out = head("Mobile Car Detailing Houston, TX | We Come to You | Glossline",
                "Mobile car detailing at your home or office in Houston, Spring, Cypress, Tomball and Katy. We bring water and power. From $99.99. 700+ five-star reviews.",
                "/", [faq_ld(FAQS)])
-    hero_bas = "".join(ba_fig(st, cp, eager=True) for st, cp in HERO_BA)
-    out += f"""<header class="band dark hero" id="top">
-  <div class="wrap">
-    <div><p class="wm" aria-label="Glossline">GLOSSLINE</p><div class="ul"></div><div class="tag">MOBILE DETAILING</div></div>
-    <div class="rbadge" aria-label="Rated 5 stars by 700+ customers"><span class="rstars">{STAR*5}</span><span><b>700+ five-star reviews</b><span class="rfrom"> from Houston drivers</span></span></div>
-    <div class="row">
-      <div class="pitchwrap"><div class="come"><h1 class="come-h"><span class="h1k">Mobile car detailing in Houston, TX</span>We come to you.</h1>
-      <ul class="come-l"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>At your home</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M11 21v-3h2v3"/></svg>At your office</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg>We bring water</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>We bring power</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4 10-10"/></svg>Contactless available</li></ul></div>
-      <p class="pitch"><b class="claim">One of Houston's top-rated mobile detailers.</b> Showroom-level detailing at your home or office. We bring our own water and power, and contactless detailing is available, so you don't even have to be home.</p></div>
-      <div class="ctawrap"><div class="ctas"><a class="btn pri book-link" href="#book">Book online</a><a class="btn ghost" href="#packages">Find my price</a></div>
-      <p class="onlyonline"><span><b>Bookings are online only.</b> Pick your package and time in about a minute.</span></p></div>
-    </div>
-    <div class="proof">
-      <div class="p700"><b>700+</b>five-star reviews</div>
-      <div><b>10 cities</b>Magnolia to Pearland</div>
-      <div><b>Pay after</b>once the job is done</div>
-    </div>
-  </div>
-  <div class="wrap hero-ba">{hero_bas}</div>
-</header>
-<div class="strip"><div class="wrap"><span>We come to your home or office. Formerly CarPlay Mobile Detailing.</span><span class="sstar"><span class="rstars">{STAR*5}</span><b>700+ five-star reviews</b> &middot; One of Houston's top-rated mobile detailers</span></div></div>
-"""
-    out += why() + driveway() + testimonials() + results(skip=[h[0] for h in HERO_BA]) + gallery(WORK) + crew() + packages() + membership() + steps() + quote() + area() + faq(FAQS) + email_offer() + book() + foot()
+    out += hero("Mobile car detailing in Houston, TX", "We come to you.",
+                "Showroom-level detailing at your home or office. We bring water and power.")
+    out += coat_banner() + why() + review_cards() + showcase() + packages() + membership() + steps() + quote() + area() + faq(FAQS) + book() + foot()
     return out
 
 
@@ -679,23 +732,14 @@ def city_page(c):
     out = head(f"Mobile Car Detailing in {n}, TX | Glossline",
                f"Mobile car detailing in {n}, TX at your home or office. We bring water and power. Packages from $99.99, see prices and book online. 700+ five-star reviews.",
                path, [crumbs])
-    out += f"""<header class="band dark phero" id="top"><div class="wrap">
-  <div class="crumbs"><a href="/">Home</a> / {e(n)}</div>
-  <div class="rbadge" aria-label="Rated 5 stars by 700+ customers"><span class="rstars">{STAR*5}</span><span><b>700+ five-star reviews</b><span class="rfrom"> from Houston drivers</span></span></div>
-  <h1>Mobile car detailing in {e(n)}, TX</h1>
-  <p class="come-h">We come to your home or office.</p>
-  <p class="pitch lede" style="font-size:clamp(18px,2vw,21px);max-width:44ch">{e(c['intro'])}</p>
-  <div class="ctas"><a class="btn pri book-link" href="#book">Book online in {e(n)}</a><a class="btn ghost" href="#packages">See prices</a></div>
-  <p class="onlyonline"><span><b>Bookings are online only.</b> Pick your package and time in about a minute.</span></p>
-</div></header>
-<div class="strip"><div class="wrap"><span>We come to your home or office. Formerly CarPlay Mobile Detailing.</span><span class="sstar"><span class="rstars">{STAR*5}</span><b>700+ five-star reviews</b> &middot; One of Houston's top-rated mobile detailers</span></div></div>
-<section class="band"><div class="wrap twocol">
+    out += hero(f"Mobile car detailing in {n}, TX", "We come to you.", c["intro"], n, f'<a href="/">Home</a> / {e(n)}')
+    out += coat_banner(n)
+    out += f"""<section class="band"><div class="wrap twocol">
   <div class="prose">
     <span class="eyebrow">Serving {e(n)}</span>
     <h2>A full detail without leaving home</h2>
-    <p>Glossline brings the detail to you. We serve {e(c['near'])}, along with the rest of {e(n)}. Your technician brings their own water and power, looks over the vehicle, confirms the price, and gets to work. Contactless detailing is available too.</p>
+    <p>We cover {e(c['near'])} and the rest of {e(n)}. We bring water and power, confirm the price, then get to work. You pay after.</p>
     <p>{e(c['extra'])}</p>
-    <p>You pay after the job is finished, and we walk you through the results before we leave.</p>
     {f'<p class="feeline">{e(n)} has a $50 travel fee per visit. Book 2 or more vehicles and we waive it.</p>' if c.get('fee') else f'<p class="feeline">No travel fee in {e(n)}.</p>'}
   </div>
   <img src="/img/work/{c['photo']}.webp" alt="A vehicle freshly detailed by Glossline" loading="lazy" width="900" height="675">
@@ -713,9 +757,47 @@ def city_page(c):
               "areaServed": {"@type": "City", "name": f"{n}, TX"},
               "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": min(float(p["prices"][0]) for p in PACKAGES),
                          "highPrice": max(float(p["prices"][-1]) for p in PACKAGES), "offerCount": len(PACKAGES)}}
-    out += why() + results(4) + packages(f"Detailing prices in {n}") + membership() + steps() + quote() + area(c["slug"]) + faq(city_faq) + email_offer()
+    out += why() + review_cards() + packages(f"Detailing prices in {n}") + membership() + steps() + quote() + area(c["slug"]) + faq(city_faq)
     out += f'<script type="application/ld+json">{json.dumps(city_ld)}</script><script type="application/ld+json">{json.dumps(svc_ld)}</script>'
     out += book(f"Book a mobile detail in {n} in about a minute. We'll confirm your time and show up ready to work.") + foot()
+    return out
+
+
+def hood_page(h):
+    n = h["name"]; t = h.get("title", n); path = f"/{h['slug']}/"
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": f"Mobile detailing in {t}", "item": SITE + path}]}
+    lo_m = min(m for _, m, _, _ in PLANS); lo_w = min(w for _, _, w, _ in PLANS)
+    hfaq = [(f"Do you come to {t}?", f"Yes. We detail cars all over {n}, including {h['near']}. No travel fee."),
+            (f"How does the free ceramic coating work?",
+             "Join the every-2-weeks membership with a 12-month commitment, billed monthly, and we ceramic coat your vehicle for free (a $999 to $1,349 value). No sign-up fee. Cancel before 12 months and you pay the unused part of the coating value, prorated by month. One vehicle per plan."),
+            ] + [f for f in FAQS if f[0] in ("How does the membership work?", "What is the final price of my detail?", "Do I need to be home during the detail?", "Do I pay before or after?")]
+    svc = {"@context": "https://schema.org", "@type": "Service", "serviceType": "Mobile car detailing",
+           "name": f"Mobile car detailing and maintenance membership in {t}, {h['city']}, TX", "provider": {"@id": SITE + "/#business"},
+           "areaServed": {"@type": "Place", "name": f"{t}, {h['city']}, TX"}}
+    out = head(f"Mobile Detailing in {t}, {h['city']} | Free Ceramic Coating with Membership | Glossline",
+               f"Mobile car detailing in {t}, {h['city']}, TX. Join the every-2-weeks membership and get a free 5-year ceramic coating. Monthly plans from ${lo_m}. 5.0 stars, 700+ reviews.",
+               path, [crumbs, faq_ld(hfaq), svc])
+    out += hero(f"Mobile detailing in {t}", f"Free ceramic coating for {t} members.",
+                f"Join the every-2-weeks membership and we coat your car for free. From ${lo_w} a month for 2 visits.", n,
+                f'<a href="/">Home</a> / <a href="/{h["city"].lower()}/">{e(h["city"])}</a> / {e(t)}', ("See membership plans", "#membership"))
+    out += coat_banner(t)
+    out += f"""<section class="band"><div class="wrap twocol">
+  <div class="prose">
+    <span class="eyebrow">Serving {e(t)}</span>
+    <h2>Why {e(t)} drivers go member</h2>
+    <p>{e(h['intro'])}</p>
+    <p>{e(h['why'])}</p>
+    <ul class="mlist"><li><b>Free 5-year ceramic coating</b> on the every-2-weeks plan</li><li><b>From ${lo_w}/month</b> for 2 visits a month</li><li><b>15% off add-ons</b> and first pick of times</li><li><b>No travel fee</b> in {e(t)}</li></ul>
+    <div class="ctas"><a class="btn pri" href="#membership">Pick my plan</a><a class="btn line book-link" href="#book">Book a one-time detail</a></div>
+  </div>
+  <img src="/img/work/{h['photo']}.webp" alt="A vehicle freshly detailed by Glossline" loading="lazy" width="900" height="675">
+</div></section>
+"""
+    out += membership(f"Membership plans in {t}", "Every 2 weeks comes with a free 5-year ceramic coating.")
+    out += review_cards() + why() + packages(f"One-time detail prices in {t}") + steps() + quote() + area(h["slug"]) + faq(hfaq)
+    out += book(f"Book in {t} in about a minute. We come to you.") + foot()
     return out
 
 
@@ -750,7 +832,7 @@ def llms_txt():
           "- Every 2 weeks (2 visits/month): " + " / ".join(f"${w} ({v})" for v, m, w, f in PLANS),
           "- $99 one-time sign-up fee, priority scheduling, 15% off add-ons, 3-month minimum",
           "- Free 5-year ceramic coating with the every-2-weeks plan on a 12-month commitment (sign-up fee waived)",
-          "", "## Pages", f"- Home: {SITE}/"] + [f"- Mobile car detailing in {c['name']}, TX: {SITE}/{c['slug']}/" for c in CITIES]
+          "", "## Pages", f"- Home: {SITE}/"] + [f"- Mobile car detailing in {c['name']}, TX: {SITE}/{c['slug']}/" for c in CITIES] + [f"- Mobile detailing and membership in {h.get('title', h['name'])}, {h['city']}: {SITE}/{h['slug']}/" for h in HOODS]
     L += ["", "## FAQ"] + [f"- Q: {q}\n  A: {a}" for q, a in FAQS]
     return "\n".join(L) + "\n"
 
@@ -810,10 +892,13 @@ def main():
     for c in CITIES:
         d = ROOT / c["slug"]; d.mkdir(exist_ok=True)
         (d / "index.html").write_text(city_page(c))
+    for h in HOODS:
+        d = ROOT / h["slug"]; d.mkdir(exist_ok=True)
+        (d / "index.html").write_text(hood_page(h))
     for slug, t, d, secs in (("terms", "Terms of Service", "Terms of service for Glossline Mobile Detailing: booking, pricing, payment, travel fee, cancellations, membership and ceramic coating offer.", TERMS),
                              ("privacy", "Privacy Policy", "How Glossline Mobile Detailing collects, uses and protects your information.", PRIVACY)):
         (ROOT / slug).mkdir(exist_ok=True); (ROOT / slug / "index.html").write_text(legal_page(slug, t, d, secs))
-    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES] + ["/terms/", "/privacy/"]
+    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES] + [f"/{h['slug']}/" for h in HOODS] + ["/terms/", "/privacy/"]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
