@@ -183,6 +183,7 @@ def head(title, desc, path, extra_ld=None):
 <a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Main"><div class="wrap">
   <a class="logo" href="/" aria-label="Glossline home"><span class="wm">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a>
+  <a class="navrev" href="/#reviews"><span class="rstars">{STAR*5}</span>700+ reviews</a>
   <div class="links">
     <a href="/#why">Why us</a><a href="/#results">Results</a><a href="/#packages">Prices</a><a href="/#membership">Membership</a><a href="/#how">Book</a><a href="/#quote">Quote</a><a href="/#area">Areas</a>
   </div>
@@ -523,7 +524,7 @@ def faq(items):
 </div></section>"""
 
 
-def book(line="Book in about a minute. We'll come to your home or office, ready to work."):
+def book(line="Join 700+ five-star customers. Book in about a minute and we'll come to your home or office."):
     return f"""<section class="band dark" id="book"><div class="wrap book">
   <div class="wm">Ready for the shine?</div><div class="ul"></div>
   <p class="lede">{e(line)}</p>
@@ -540,6 +541,7 @@ def homepage():
     out += f"""<header class="band dark hero" id="top">
   <div class="wrap">
     <div><h1 class="wm">GLOSSLINE</h1><div class="ul"></div><div class="tag">MOBILE DETAILING</div></div>
+    <div class="rbadge" aria-label="Rated 5 stars by 700+ customers"><span class="rstars">{STAR*5}</span><span><b>700+ five-star reviews</b><span class="rfrom"> from Houston drivers</span></span></div>
     <div class="row">
       <div class="pitchwrap"><div class="come"><p class="come-h">We come to you.</p>
       <ul class="come-l"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>At your home</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M11 21v-3h2v3"/></svg>At your office</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16V7a1 1 0 0 1 1-1h11l4 4h3a1 1 0 0 1 1 1v5h-2"/><path d="M8 16h7"/><circle cx="6" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg>Fully equipped</li></ul></div>
@@ -547,14 +549,14 @@ def homepage():
       <div class="ctas"><a class="btn pri book-link" href="#book">Book a detail</a><a class="btn ghost" href="#packages">Find my price</a></div>
     </div>
     <div class="proof">
-      <div><b>700+</b>five-star reviews</div>
+      <div class="p700"><b>700+</b>five-star reviews</div>
       <div><b>10 cities</b>Magnolia to Pearland</div>
       <div><b>Pay after</b>once the job is done</div>
     </div>
   </div>
   <div class="wrap hero-ba">{hero_bas}</div>
 </header>
-<div class="strip"><div class="wrap"><span>We come to your home or office. Formerly CarPlay Mobile Detailing.</span><span>One of Houston's top-rated mobile detailers &middot; 700+ five-star reviews</span></div></div>
+<div class="strip"><div class="wrap"><span>We come to your home or office. Formerly CarPlay Mobile Detailing.</span><span class="sstar"><span class="rstars">{STAR*5}</span><b>700+ five-star reviews</b> &middot; One of Houston's top-rated mobile detailers</span></div></div>
 """
     out += why() + results(skip=[h[0] for h in HERO_BA]) + gallery(WORK) + crew() + packages() + membership() + steps() + quote() + area() + faq(FAQS) + email_offer() + book() + foot()
     return out
@@ -571,12 +573,13 @@ def city_page(c):
                path, [crumbs])
     out += f"""<header class="band dark phero" id="top"><div class="wrap">
   <div class="crumbs"><a href="/">Home</a> / {e(n)}</div>
+  <div class="rbadge" aria-label="Rated 5 stars by 700+ customers"><span class="rstars">{STAR*5}</span><span><b>700+ five-star reviews</b><span class="rfrom"> from Houston drivers</span></span></div>
   <h1>Mobile car detailing in {e(n)}, TX</h1>
   <p class="come-h">We come to your home or office.</p>
   <p class="pitch lede" style="font-size:clamp(18px,2vw,21px);max-width:44ch">{e(c['intro'])}</p>
   <div class="ctas"><a class="btn pri book-link" href="#book">Book in {e(n)}</a><a class="btn ghost" href="#packages">See prices</a></div>
 </div></header>
-<div class="strip"><div class="wrap"><span>We come to your home or office. Formerly CarPlay Mobile Detailing.</span><span>One of Houston's top-rated mobile detailers &middot; 700+ five-star reviews</span></div></div>
+<div class="strip"><div class="wrap"><span>We come to your home or office. Formerly CarPlay Mobile Detailing.</span><span class="sstar"><span class="rstars">{STAR*5}</span><b>700+ five-star reviews</b> &middot; One of Houston's top-rated mobile detailers</span></div></div>
 <section class="band"><div class="wrap twocol">
   <div class="prose">
     <span class="eyebrow">Serving {e(n)}</span>

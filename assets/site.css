@@ -388,3 +388,20 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1a1f26;padding-top:18px}
 .e10pop .e10msg span{color:var(--mute-d)}
 .e10pop .e10code{color:var(--blue);border-color:var(--blue)}
 @media(max-width:720px){.e10pop{bottom:84px;right:16px}}
+
+/* 700+ five-star reviews emphasis */
+.rstars{display:inline-flex;gap:2px}
+.rstars svg{width:18px;height:18px}
+.rbadge{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-self:start;background:#14181e;border:1px solid #2a323c;border-radius:999px;padding:10px 18px 10px 14px;color:#cfd8e2;font-size:15px}
+.rbadge b{color:var(--wht);font-weight:700}
+.rbadge .rstars svg{width:20px;height:20px}
+.hero .rbadge{margin-top:4px;font-size:16px}
+.p700 b{color:var(--blue)!important}
+.sstar{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sstar .rstars svg path{fill:var(--blk)}
+.sstar b{font-weight:800}
+.navrev{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600;color:#d6dde5;padding:8px 12px;border:1px solid #262e38;border-radius:999px;white-space:nowrap}
+.navrev .rstars svg{width:14px;height:14px}
+.navrev:hover{border-color:var(--blue);color:var(--wht)}
+@media(max-width:1180px){.navrev{display:none}}
+@media(max-width:560px){.rbadge{flex-wrap:nowrap;gap:10px;padding:9px 14px 9px 12px}.rfrom{display:none}.rbadge .rstars svg{width:16px;height:16px}}
