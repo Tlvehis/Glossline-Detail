@@ -895,6 +895,15 @@ def main():
     for h in HOODS:
         d = ROOT / h["slug"]; d.mkdir(exist_ok=True)
         (d / "index.html").write_text(hood_page(h))
+    # Short link for yard signs / QR codes: /book/ forwards to the Urable booking page.
+    BOOK_URL = "https://app.urable.com/virtual-shop/HjsLaeZbSEwOreS89EKc"
+    (ROOT / "book").mkdir(exist_ok=True)
+    (ROOT / "book" / "index.html").write_text(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Book your Glossline detail</title><meta http-equiv="refresh" content="0; url={BOOK_URL}">
+<link rel="canonical" href="{SITE}/"><script>location.replace("{BOOK_URL}");</script></head>
+<body style="font-family:system-ui,sans-serif;padding:40px;text-align:center">Opening booking&hellip; <a href="{BOOK_URL}">Tap here if it doesn't open</a>.</body></html>
+""")
     for slug, t, d, secs in (("terms", "Terms of Service", "Terms of service for Glossline Mobile Detailing: booking, pricing, payment, travel fee, cancellations, membership and ceramic coating offer.", TERMS),
                              ("privacy", "Privacy Policy", "How Glossline Mobile Detailing collects, uses and protects your information.", PRIVACY)):
         (ROOT / slug).mkdir(exist_ok=True); (ROOT / slug / "index.html").write_text(legal_page(slug, t, d, secs))
