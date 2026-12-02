@@ -343,6 +343,7 @@ def finder(place="Houston", go=("See my price", "#packages")):
     <p id="vresult" class="vresult" role="status" hidden></p>
     <div class="gctas"><a class="btn pri nofocus" href="{go[1]}">{e(go[0])}</a><a class="btn line book-link" href="#book">Book online</a></div>
     <p class="grate"><span class="rstars">{STAR*5}</span><b>5.0</b> from 700+ Google reviews · You pay after</p>
+    <a class="g10" href="#offer10"><span class="g10t">New customer?</span> <b>Get 10% off</b> your first detail &rarr;</a>
   </div>"""
 
 
@@ -719,7 +720,7 @@ def homepage():
                "/", [faq_ld(FAQS)])
     out += hero("Mobile car detailing in Houston, TX", "We come to you.",
                 "Showroom-level detailing at your home or office. We bring water and power.")
-    out += coat_banner() + why() + review_cards() + showcase() + packages() + membership() + steps() + quote() + area() + faq(FAQS) + book() + foot()
+    out += coat_banner() + why() + review_cards() + showcase() + packages() + membership() + steps() + quote() + area() + faq(FAQS) + email_offer() + book() + foot()
     return out
 
 
@@ -757,7 +758,7 @@ def city_page(c):
               "areaServed": {"@type": "City", "name": f"{n}, TX"},
               "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": min(float(p["prices"][0]) for p in PACKAGES),
                          "highPrice": max(float(p["prices"][-1]) for p in PACKAGES), "offerCount": len(PACKAGES)}}
-    out += why() + review_cards() + packages(f"Detailing prices in {n}") + membership() + steps() + quote() + area(c["slug"]) + faq(city_faq)
+    out += why() + review_cards() + packages(f"Detailing prices in {n}") + membership() + steps() + quote() + area(c["slug"]) + faq(city_faq) + email_offer()
     out += f'<script type="application/ld+json">{json.dumps(city_ld)}</script><script type="application/ld+json">{json.dumps(svc_ld)}</script>'
     out += book(f"Book a mobile detail in {n} in about a minute. We'll confirm your time and show up ready to work.") + foot()
     return out
@@ -796,7 +797,7 @@ def hood_page(h):
 </div></section>
 """
     out += membership(f"Membership plans in {t}", "Every 2 weeks comes with a free 5-year ceramic coating.")
-    out += review_cards() + why() + packages(f"One-time detail prices in {t}") + steps() + quote() + area(h["slug"]) + faq(hfaq)
+    out += review_cards() + why() + packages(f"One-time detail prices in {t}") + steps() + quote() + area(h["slug"]) + faq(hfaq) + email_offer()
     out += book(f"Book in {t} in about a minute. We come to you.") + foot()
     return out
 
