@@ -488,17 +488,17 @@ def area_map(here=None):
     for c in CITIES:
         x, y, tx, ty, anc = MAP_PTS[c["slug"]]
         on = c["slug"] == here
-        hl = ' fill="#4FB8F5"' if on else ""
+        hl = ' fill="#1E88E5"' if on else ""
         if c.get("fee") and not on:
-            dot = f'<circle cx="{x}" cy="{y}" r="7" fill="#0a1a2c" stroke="#4FB8F5" stroke-width="3"/>'
+            dot = f'<circle cx="{x}" cy="{y}" r="7" fill="#fff" stroke="#1E88E5" stroke-width="3"/>'
         else:
-            dot = f'<circle cx="{x}" cy="{y}" r="{11 if on else 8}" fill="{"#fff" if on else "#4FB8F5"}"/>'
+            dot = f'<circle cx="{x}" cy="{y}" r="{11 if on else 8}" fill="{"#0b5cad" if on else "#1E88E5"}"/>'
         dots.append(dot + f'<text x="{tx}" y="{ty}" text-anchor="{anc}"{hl}>{e(c["name"])}</text>')
     return f"""<figure class="mapfig"><svg class="map" viewBox="0 0 400 400" role="img" aria-label="Map of the service area: {', '.join(c['name'] for c in CITIES)}. Hollow dots have a travel fee.">
-  <defs><radialGradient id="mg"><stop offset="0" stop-color="#4FB8F5" stop-opacity=".16"/><stop offset="1" stop-color="#5CC8FF" stop-opacity="0"/></radialGradient></defs>
-  <circle cx="200" cy="200" r="190" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"/>
-  <circle cx="190" cy="180" r="105" fill="url(#mg)" stroke="rgba(79,184,245,.35)" stroke-width="1.5" stroke-dasharray="3 6"/>
-  <g font-family="Inter,sans-serif" font-weight="600" font-size="15" fill="#fff">{''.join(dots)}</g>
+  <defs><radialGradient id="mg"><stop offset="0" stop-color="#1E88E5" stop-opacity=".10"/><stop offset="1" stop-color="#5CC8FF" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="200" cy="200" r="190" fill="none" stroke="#e3e8ee" stroke-width="1.5"/>
+  <circle cx="190" cy="180" r="105" fill="url(#mg)" stroke="#b9d6f3" stroke-width="1.5" stroke-dasharray="3 6"/>
+  <g font-family="Inter,sans-serif" font-weight="600" font-size="15" fill="#111">{''.join(dots)}</g>
 </svg><figcaption><span class="k k1"></span>No travel fee <span class="k k2"></span>$50 travel fee, waived for 2+ vehicles</figcaption></figure>"""
 
 

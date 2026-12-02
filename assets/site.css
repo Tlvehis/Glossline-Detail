@@ -477,3 +477,113 @@ summary{font-weight:500}
 .e10pop .e10msg span{color:var(--mute-d)}
 .e10pop .e10code{color:var(--blue);border-color:var(--blue)}
 @media(max-width:720px){.e10pop{bottom:84px;right:16px}}
+
+/* ===== Clean white + blue =====
+   White everywhere, near-black text, one strong blue. */
+:root{--ink:#111;--mute:#5f6670;--mute-d:#5f6670;--acc:#1E88E5;--acc-d:#1565c0;--line:#e6e8eb;--soft:#f6f7f9;--blue:#1E88E5;--blue-d:#1565c0}
+body{background:#fff;color:var(--ink)}
+.dark,.hero,.phero,.paper{background:#fff;color:var(--ink)}
+.paper{background:var(--soft)}
+#results,#area,#book{background:var(--soft)}
+.dark .lede,.dark .vhint,.hero .pitch,.phero .pitch{color:var(--mute)!important}
+.dark h1,.dark h2,.dark .wm,.hero .wm,.dark .come-h,.come-h{color:var(--ink)}
+.eyebrow,.dark .eyebrow{color:var(--acc)}
+h2{font-weight:600;letter-spacing:-.02em}
+
+/* buttons */
+.btn{border-radius:999px;text-transform:none;letter-spacing:0;font-size:15px;font-weight:600}
+nav .btn{font-size:14px}
+.btn.pri,.dark .btn.pri,nav .btn.pri,.qform .btn.pri,.e10 .btn.pri,.sum .btn.pri,.offer .btn.pri,.pkg.feat .btn.pri,.plan.feat .btn.pri{background:var(--acc);color:#fff;box-shadow:none}
+.btn.pri:hover,.dark .btn.pri:hover{background:var(--acc-d)}
+.btn.ghost,.dark .btn.ghost,nav .btn.ghost{background:#fff;color:var(--ink);border:1px solid #cfd4da}
+.btn.ghost:hover,.dark .btn.ghost:hover{border-color:var(--ink);background:#fff}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.ink:hover{background:#333}
+
+/* nav, strip, footer */
+nav{background:rgba(255,255,255,.92);color:var(--ink);border-bottom:1px solid var(--line)}
+nav .logo .wm,footer .logo .wm{color:var(--ink)}
+.logo small{color:var(--mute)}
+.logo .ul{background:linear-gradient(90deg,var(--acc),rgba(30,136,229,0))}
+.links a{color:#333}
+.links a:hover{color:var(--acc);background:transparent}
+.strip{background:var(--soft);color:#333;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+footer{background:var(--soft);color:var(--mute);border-top:1px solid var(--line)}
+footer a{color:#333}
+footer a:hover{color:var(--acc)}
+footer .legal{border-top-color:var(--line)}
+@media(max-width:720px){.mbar{background:rgba(255,255,255,.97);border-top:1px solid var(--line)}.mbar .btn.ghost{background:#fff;color:var(--ink);border-color:#cfd4da}}
+
+/* hero */
+.hero .ul{height:3px;background:linear-gradient(90deg,var(--acc),rgba(30,136,229,0))}
+.hero .tag{color:var(--mute)}
+.hero .pitch .claim{color:var(--acc)}
+.come-l li{color:#333;border-right-color:var(--line)}
+.come-l svg{color:var(--acc)}
+.proof,.dark .proof{color:var(--mute)}.proof b{color:var(--ink)}
+.hero-ba .ba-frame{box-shadow:0 20px 50px rgba(17,17,17,.12)}
+.hero-ba .ba figcaption,.dark .ba figcaption,.ba figcaption{color:var(--mute)}
+.crumbs{color:var(--mute)}.crumbs a{color:var(--acc)}
+.ba-frame{border-radius:14px}
+.ba-tag{border-radius:999px}
+.ba-tag.a{background:var(--acc);color:#fff}
+
+/* cards */
+.pkg,.plan,.why-c,.add,details,.vfind,.sum,.offer{border-radius:16px}
+.pkg.feat,.plan.feat{background:#fff;color:var(--ink);border:2px solid var(--acc);box-shadow:0 16px 40px rgba(30,136,229,.12)}
+.pkg.feat::after,.plan.feat::after{display:none}
+.pkg.feat .what,.pkg.feat .price small,.plan.feat .veh,.plan.feat .price span,.plan.feat .per{color:var(--mute)}
+.pkg.feat ul{color:var(--mute)}
+.pkg.feat li::before,.pkg li::before{background:var(--acc)}
+.pkg .badge,.badge-o{background:var(--acc);color:#fff;border-radius:999px;letter-spacing:.12em}
+.pkg .pick[aria-pressed=true],.pkg.feat .pick[aria-pressed=true]{background:var(--acc);color:#fff}
+.vfind,.sum,.offer{background:var(--soft);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.vfind .vhint,.vor>span,.sum-veh,.sum-note,.offer .fine{color:var(--mute)}
+#vsearch{border:1px solid #cfd4da;border-radius:12px}
+.vresult{color:#333;border-left-color:var(--acc)}
+.vresult b,.sum-tot b{color:var(--acc)}
+.vor,.sum-tot{border-top-color:var(--line)}
+.vfind .sizes{background:#fff;border-color:var(--line)}
+.vfind .sizes button{color:#333}
+.sizes button[aria-pressed=true],.vfind .sizes button[aria-pressed=true]{background:var(--acc);color:#fff}
+.sizes{background:#fff;border-radius:999px}
+.sizes button{border-radius:999px}
+.sum-lines{color:#333}
+.offer::before{background:linear-gradient(90deg,var(--acc),rgba(30,136,229,0));height:4px}
+.offer p{color:#333}
+.offer p b{color:var(--acc)}
+.offer-r li::before{background-color:var(--acc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.plan.feat.yours .veh::after{color:var(--acc)}
+.add input:checked~.tick{background:var(--acc);border-color:var(--acc)}
+.add input:checked~.tick::after{border-color:#fff}
+.add:has(input:checked){border-color:var(--acc);background:#f3f8fe}
+.why-i{border:0;background:#eaf3fd;color:var(--acc);border-radius:12px}
+.addons div,.incl div{border-top:2px solid var(--ink)}
+.step .n{color:var(--acc)}
+.big,.dark .big{color:var(--acc)}
+
+/* area */
+.dark .cities a,.dark .cities span,.cities a,.cities span{background:#fff;border:1px solid var(--line);color:#333;border-radius:999px}
+.dark .cities a:hover,.cities a:hover{border-color:var(--acc);color:var(--acc);background:#fff}
+.cities .here,.dark .cities .here{background:var(--acc);color:#fff;border-color:var(--acc)}
+.dark .hoods,.hoods{color:#333}
+.dark .feenote,.dark .mapfig figcaption{color:var(--mute)}
+.dark .k1,.k1{background:var(--acc)}.dark .k2,.k2{border-color:var(--acc)}
+.dark .feeline{color:var(--ink)}
+
+/* quote */
+.qlist{color:#333}
+.qlist li::before{background:var(--acc)}
+.qalt{color:var(--mute)}.qalt a{color:var(--acc)}
+.qform{background:var(--soft);border:1px solid var(--line);box-shadow:none;border-radius:16px}
+.qform input:not([type=radio]):not([type=file]),.qform select,.qform textarea,.e10form input[type=email]{border-radius:10px}
+.qpref input{accent-color:var(--acc)}
+
+/* email offer + popup */
+.e10code{color:var(--acc);border-color:var(--acc)}
+.e10pop{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(17,17,17,.18)}
+.e10p,.e10pop .e10msg span{color:var(--mute)}
+.e10x{color:#777}.e10x:hover{color:var(--ink)}
+.e10pop .e10form input[type=email]{border-color:#cfd4da}
+.e10pop .e10msg.ok{color:var(--ink)}
+.e10pop .e10code{color:var(--acc);border-color:var(--acc)}
