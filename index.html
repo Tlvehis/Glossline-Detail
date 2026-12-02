@@ -31,7 +31,7 @@
     <div><h1 class="wm">GLOSSLINE</h1><div class="ul"></div><div class="tag">MOBILE DETAILING</div></div>
     <div class="row">
       <p class="pitch">Showroom-level detailing, done in your driveway. We arrive fully equipped, so you never have to leave home.</p>
-      <div class="ctas"><a class="btn pri book-link" href="#book">Book a detail</a><a class="btn ghost" href="#packages">See prices</a></div>
+      <div class="ctas"><a class="btn pri book-link" href="#book">Book a detail</a><a class="btn ghost" href="#packages">Find my price</a></div>
     </div>
     <div class="proof">
       <div><b>700+</b>five-star reviews</div>
@@ -46,10 +46,17 @@
 </header>
 <div class="strip"><div class="wrap"><span>Formerly CarPlay Mobile Detailing. Same team, same standards, new name.</span><span>700+ five-star reviews and counting</span></div></div>
 <section class="band" id="packages"><div class="wrap">
-  <div class="head split">
-    <div style="display:grid;gap:14px"><span class="eyebrow">Detail packages</span><h2>Packages and prices</h2>
-      <p class="lede">Pick your vehicle size to see prices. Every package is done on site by a Glossline technician.</p></div>
-    <div class="sizes" role="group" aria-label="Vehicle size"><button type="button" aria-pressed="true">Small car</button><button type="button" aria-pressed="false">Mid-size SUV</button><button type="button" aria-pressed="false">3rd-row SUV / truck</button><button type="button" aria-pressed="false">Minivan</button></div>
+  <div class="head"><span class="eyebrow">Detail packages</span><h2>Packages and prices</h2></div>
+  <div class="vfind">
+    <label for="vsearch" class="vlabel">What do you drive?</label>
+    <p class="vhint">Type your vehicle and we'll show your prices.</p>
+    <div class="vbox">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <input id="vsearch" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="vlist" autocomplete="off" placeholder="e.g. Honda CR-V, Tahoe, F-150">
+      <ul id="vlist" role="listbox" aria-label="Matching vehicles" hidden></ul>
+    </div>
+    <p id="vresult" class="vresult" role="status" hidden></p>
+    <div class="vor"><span>Or pick your size</span><div class="sizes" role="group" aria-label="Vehicle size"><button type="button" aria-pressed="true">Small car</button><button type="button" aria-pressed="false">Mid-size SUV</button><button type="button" aria-pressed="false">3rd-row SUV / truck</button><button type="button" aria-pressed="false">Minivan</button></div></div>
   </div>
   <div class="pkgs"><article class="pkg">
   <h3>The Cheapskate</h3><p class="what">A quick refresh for a car that&#x27;s already in good shape.</p><div class="price ask"><small>Price</small>Ask us</div>
@@ -186,6 +193,7 @@
   <div class="legal">© <span id="yr">2026</span> Glossline Mobile Detailing. Formerly CarPlay Mobile Detailing.</div>
 </div></footer>
 <div class="mbar"><a class="btn ghost" data-phone="sms" href="#">Text us</a><a class="btn pri book-link" href="#book">Book now</a></div>
+<script src="/assets/vehicles.js"></script>
 <script src="/assets/site.js"></script>
 </body>
 </html>

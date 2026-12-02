@@ -204,3 +204,27 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1a1f26;padding-top:18px}
   body{padding-bottom:72px}
   nav .navcta .btn.ghost{display:none}
 }
+
+/* vehicle price lookup */
+.vfind{background:var(--blk);color:var(--wht);border-radius:22px;padding:clamp(22px,3.5vw,36px);margin-bottom:40px;display:grid;gap:12px;position:relative;z-index:5}
+.vlabel{font:800 italic clamp(24px,3vw,32px)/1.1 Archivo,sans-serif;font-stretch:125%}
+.vhint{color:var(--mute-d)}
+.vbox{position:relative;max-width:640px;margin-top:6px}
+.vbox svg{position:absolute;left:18px;top:50%;width:22px;height:22px;transform:translateY(-50%);color:var(--blk);pointer-events:none}
+#vsearch{width:100%;min-height:58px;border-radius:14px;border:2px solid transparent;background:var(--wht);color:var(--ink);font:500 18px Inter,sans-serif;padding:0 18px 0 52px}
+#vsearch:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(92,200,255,.3)}
+#vlist{position:absolute;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:var(--wht);color:var(--ink);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.35);z-index:10;max-height:360px;overflow:auto}
+#vlist li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;border-radius:10px;cursor:pointer;font-weight:600;min-height:44px}
+#vlist li span{font-weight:500;font-size:14px;color:var(--mute);white-space:nowrap}
+#vlist li[aria-selected=true],#vlist li[role=option]:hover{background:var(--paper)}
+#vlist li.none{cursor:default;color:var(--mute);font-weight:500}
+.vresult{font-size:17px;color:#e6ebf0;border-left:3px solid var(--blue);padding:4px 0 4px 14px}
+.vresult b{color:var(--blue)}
+.vor{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:10px;padding-top:18px;border-top:1px solid #222a33}
+.vor>span{color:var(--mute-d);font-size:15px}
+.vfind .sizes{background:#151a21;border-color:#262e38}
+.vfind .sizes button{color:#d6dde5}
+.vfind .sizes button[aria-pressed=true]{background:var(--blue);color:var(--blk)}
+.plan.yours{outline:3px solid var(--blue);outline-offset:3px}
+.plan.yours .veh::after{content:" · your vehicle";color:var(--blue-d);font-weight:700}
+.plan.feat.yours .veh::after{color:var(--blue)}

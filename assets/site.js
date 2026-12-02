@@ -22,17 +22,108 @@ const INSTAGRAM = "carplayhtx"; // handle without the @
   }
   const yr = document.getElementById("yr"); if (yr) yr.textContent = new Date().getFullYear();
 
-  // vehicle size picker: swaps every price on the page
+  // ---- vehicle size: lookup + manual picker, swaps every price on the page ----
+  const SIZE_NAMES = ["Small car", "Mid-size SUV", "3rd-row SUV / truck", "Minivan"];
+  const PLAN_FOR_SIZE = [0, 0, 1, 2]; // membership: cars & small SUVs / Tahoes & trucks / minivans
   const picker = document.querySelector(".sizes");
-  if (picker) {
-    const btns = [...picker.querySelectorAll("button")];
-    const pick = i => {
-      btns.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
-      for (const p of document.querySelectorAll("[data-prices]")) {
-        p.textContent = "$" + p.dataset.prices.split("|")[i];
+  const btns = picker ? [...picker.querySelectorAll("button")] : [];
+  const result = document.getElementById("vresult");
+  const store = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (_) {} };
+  const recall = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const applySize = (i, label) => {
+    btns.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+    for (const p of document.querySelectorAll("[data-prices]")) p.textContent = "$" + p.dataset.prices.split("|")[i];
+    document.querySelectorAll(".plan").forEach((pl, j) => pl.classList.toggle("yours", label != null && PLAN_FOR_SIZE[i] === j));
+    if (result) {
+      result.hidden = false;
+      result.innerHTML = label
+        ? `<b>${esc(label)}</b> is priced as a <b>${SIZE_NAMES[i]}</b>. Prices below are updated for it.`
+        : `Showing prices for a <b>${SIZE_NAMES[i]}</b>.`;
+    }
+    store("gl-size", i); store("gl-vehicle", label ?? null);
+  };
+  btns.forEach((b, i) => b.addEventListener("click", () => applySize(i, null)));
+
+  // build the searchable list
+  const norm = s => s.toLowerCase().replace(/[\s.\-&']+/g, "");
+  const VEH = [];
+  if (typeof VEHICLE_GROUPS !== "undefined") {
+    for (const [size, block] of Object.entries(VEHICLE_GROUPS)) {
+      for (const line of block.split("\n")) {
+        const [make, model, extra = ""] = line.split("|");
+        if (!model) continue;
+        const label = make === model ? make : `${make} ${model}`;
+        const words = [make, model, MAKE_ALIASES[make] || "", ...extra.split(",")].join(" ");
+        VEH.push({ label, size: +size, model: norm(model), flat: norm(words), hay: " " + words.toLowerCase().replace(/[.\-&']+/g, "") + " " + norm(words) });
       }
+    }
+  }
+  const input = document.getElementById("vsearch");
+  const list = document.getElementById("vlist");
+  if (input && list && VEH.length) {
+    let hits = [], active = -1;
+    const search = q => {
+      const toks = q.toLowerCase().replace(/\b(19|20)\d\d\b/g, " ").replace(/[.\-&']+/g, "").split(/[\s,]+/).filter(Boolean);
+      if (!toks.length) return [];
+      const scored = [];
+      for (const v of VEH) {
+        if (!toks.every(t => v.hay.includes(t))) continue;
+        let s = 0;
+        if (toks.length > 1 && v.flat.includes(toks.join(""))) s += 8;
+        for (const t of toks) { if (v.model === t) s += 6; else if (v.model.startsWith(t)) s += 3; if (v.hay.includes(" " + t)) s += 1; }
+        scored.push([s - v.label.length / 100, v]);
+      }
+      return scored.sort((a, b) => b[0] - a[0]).slice(0, 7).map(x => x[1]);
     };
-    btns.forEach((b, i) => b.addEventListener("click", () => pick(i)));
+    const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); active = -1; };
+    const render = () => {
+      if (!input.value.trim()) { close(); return; }
+      hits = search(input.value);
+      list.innerHTML = hits.length
+        ? hits.map((v, i) => `<li role="option" id="vopt${i}" aria-selected="${i === active}">${v.label}<span>${v.size === 9 ? "Quote" : SIZE_NAMES[v.size]}</span></li>`).join("")
+        : `<li class="none">Not on our list yet. Pick the closest size below, or text us for a quote.</li>`;
+      list.hidden = false; input.setAttribute("aria-expanded", "true");
+      if (active >= 0) input.setAttribute("aria-activedescendant", "vopt" + active); else input.removeAttribute("aria-activedescendant");
+    };
+    const choose = v => {
+      input.value = v.label; close();
+      if (v.size === 9) {
+        result.hidden = false;
+        result.innerHTML = `<b>${v.label}</b>: large vans are quoted individually. Text us a few photos and we'll send you a price.`;
+        document.querySelectorAll(".plan").forEach(pl => pl.classList.remove("yours"));
+        return;
+      }
+      applySize(v.size, v.label);
+    };
+    input.addEventListener("input", () => { active = -1; render(); });
+    input.addEventListener("keydown", ev => {
+      if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+        if (list.hidden) render();
+        if (!hits.length) return;
+        ev.preventDefault();
+        active = (active + (ev.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length;
+        render();
+      } else if (ev.key === "Enter") {
+        if (!list.hidden && hits.length) { ev.preventDefault(); choose(hits[Math.max(active, 0)]); }
+      } else if (ev.key === "Escape") close();
+    });
+    list.addEventListener("mousedown", ev => {
+      const li = ev.target.closest("li[role=option]"); if (!li) return;
+      ev.preventDefault(); choose(hits[+li.id.slice(4)]);
+    });
+    input.addEventListener("blur", () => setTimeout(close, 120));
+    for (const a of document.querySelectorAll('a[href$="#packages"]')) {
+      a.addEventListener("click", () => setTimeout(() => input.focus({ preventScroll: true }), 450));
+    }
+  }
+
+  // remember the customer's vehicle across pages
+  const savedSize = recall("gl-size"), savedVeh = recall("gl-vehicle");
+  if (btns.length && savedSize !== null && +savedSize >= 0 && +savedSize < 4) {
+    applySize(+savedSize, savedVeh || null);
+    if (savedVeh && input) input.value = savedVeh;
   }
 
   // before / after sliders
