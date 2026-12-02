@@ -255,7 +255,7 @@ def foot():
 <footer><div class="wrap">
   <div class="fbrand"><a class="logo" href="/" aria-label="Glossline home"><span class="wm">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a><div class="social"><a href="https://www.instagram.com/glosslinetx/" target="_blank" rel="noopener" aria-label="Glossline on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.8v3.1c-1.5 0-2.9-.4-4-1.2v6.1c0 3.3-2.6 5.7-5.8 5.7S5 18.1 5 15s2.6-5.6 5.8-5.6c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 0 0-.9-.2c-1.4 0-2.6 1.1-2.6 2.5s1.2 2.5 2.6 2.5 2.6-1.1 2.6-2.6V3z"/></svg></a><a href="https://www.facebook.com/glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg></a></div></div>
   <div class="fl">{city_links}<a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
-  <div class="legal">© <span id="yr">2026</span> Glossline Mobile Detailing. Formerly CarPlay Mobile Detailing.</div>
+  <div class="legal">© <span id="yr">2026</span> Glossline Mobile Detailing. Formerly CarPlay Mobile Detailing. <a href="/terms/">Terms of Service</a> · <a href="/privacy/">Privacy Policy</a></div>
 </div></footer>
 """ + email_popup() + f"""<div class="mbar"><a class="btn pri book-link" href="#book">Book online now</a></div>
 <script src="/assets/vehicles.js?v={ASSET_V}"></script>
@@ -755,12 +755,65 @@ def llms_txt():
     return "\n".join(L) + "\n"
 
 
+LEGAL_UPDATED = "December 2, 2026"
+
+
+def legal_page(slug, title, desc, sections):
+    body = "".join(f"<h2>{e(h)}</h2>" + "".join(f"<p>{x}</p>" if not x.startswith("<ul") else x for x in ps) for h, ps in sections)
+    out = head(f"{title} | Glossline Mobile Detailing", desc, f"/{slug}/")
+    out += f"""<header class="band dark phero" id="top"><div class="wrap">
+  <div class="crumbs"><a href="/">Home</a> / {e(title)}</div>
+  <h1>{e(title)}</h1>
+  <p class="pitch lede">Last updated {LEGAL_UPDATED}</p>
+</div></header>
+<section class="band"><div class="wrap"><div class="prose legal-doc">{body}</div></div></section>
+""" + foot()
+    return out
+
+
+TERMS = [
+    ("Who we are", ["These terms apply to services booked with Glossline Mobile Detailing (formerly CarPlay Mobile Detailing), a mobile car detailing business serving the Houston, Texas area. In these terms, “we” and “us” mean Glossline, and “you” means the customer. By booking a service, you agree to these terms."]),
+    ("Booking", ["All appointments are booked online through our booking system. Your appointment is confirmed when you receive a booking confirmation. Please make sure the vehicle details, service address and contact information you give us are correct."]),
+    ("Prices and final price", ["Prices on our website are starting prices for each vehicle size. When our technician arrives, they will inspect the vehicle and confirm the final price before any work starts. Vehicles in heavier condition (for example heavy pet hair, stains, sand, trash or odors) may need add-on services, which we will discuss with you first. Custom quotes are based on the photos and details you send and may change if the vehicle's condition is different from what was described."]),
+    ("Payment", ["Payment is due once the service is finished. Prices do not include applicable taxes."]),
+    ("Travel fee", ["A $50 travel fee per visit applies in Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland. The travel fee is waived when you book 2 or more vehicles for the same visit."]),
+    ("Cancellations and late arrivals", ["If you need to cancel your appointment, please give us at least 72 hours' notice. Any cancellation inside the 72-hour window is subject to a $50 fee per vehicle cancelled.",
+                                         "Please be aware of your arrival window; our technicians will text when they are on the way. If the vehicle is not available for cleaning within 15 minutes of our arrival, a $50 late fee will be charged."]),
+    ("Access, water and power", ["We bring our own water and power. You agree to give us access to the vehicle and a safe place to work at the service address, and to have permission to have the vehicle serviced at that location. For contactless appointments, you are responsible for arranging access to the vehicle as agreed when booking."]),
+    ("Personal belongings", ["Please remove valuables and personal items from the vehicle before your appointment. We are not responsible for loose items left in the vehicle."]),
+    ("Results and pre-existing conditions", ["We work hard to get every vehicle as clean as possible, but some stains, odors, scratches and wear may not come out completely. We are not responsible for pre-existing damage or conditions, including worn or damaged paint, trim, leather, upholstery, electronics or aftermarket parts. If you have a concern about the work, please contact us within 24 hours of the service so we can look at it."]),
+    ("Same-day detailing", ["Same-day detailing is a $30 add-on and depends on availability."]),
+    ("Maintenance membership", ["Membership plans are billed monthly and renew automatically until cancelled. Plans include a one-time $99 sign-up fee and a 3-month minimum, after which the plan is month to month. Members receive priority scheduling and 15% off add-ons. Plan prices depend on vehicle size."]),
+    ("Free 5-year ceramic coating offer", ["The free 5-year ceramic coating is available with the every-2-weeks membership plan on a 12-month commitment, billed monthly; the sign-up fee is waived. The coating includes a hand wash, wheels cleaned, clay bar treatment, 5-year ceramic coating and tire shine. Coating value: $999 small car, $1,149 mid-size SUV, $1,299 3rd-row SUV or truck, $1,349 minivan. If the membership is cancelled before the 12 months are complete, you agree to pay the unused part of the coating value, prorated by month (for example, $83.25 for each month left for a small car). One vehicle per plan. The coating has no cash value."]),
+    ("10% off email offer", ["The 10% off code is for a customer's first detail, one use per customer, and cannot be combined with other offers or applied to memberships unless we say otherwise. We may change or end the offer at any time."]),
+    ("Photos", ["We may take before and after photos of the vehicle to document our work. We may use photos of the vehicle (not of you, your home address or license plate) in our marketing. If you'd prefer we don't, tell us before the service."]),
+    ("Changes to these terms", ["We may update these terms from time to time. The version on this page at the time of your booking applies."]),
+    ("Contact", ['Questions about these terms? Email <a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a> or call (713) 302-5350.']),
+]
+
+PRIVACY = [
+    ("Overview", ["This policy explains what information Glossline Mobile Detailing collects through glosslinetx.com and when you book with us, and how we use it."]),
+    ("Information we collect", ['<ul><li>Booking details you give us, such as your name, phone, email, service address, vehicle and appointment notes.</li><li>Quote requests, including the photos and details you send.</li><li>Your email address if you sign up for our email list.</li><li>Basic information about how you found our site (for example, the social app or search engine that sent you).</li><li>Information your browser stores on your device to remember things like your vehicle size and whether you closed our pop-up.</li></ul>']),
+    ("How we use it", ["We use your information to schedule and provide your detail, send quotes, contact you about your appointment, process payments, send offers if you joined our email list, and understand which of our marketing works. We do not sell your personal information."]),
+    ("Services we use", ["Bookings and payments are handled by our booking and payment providers (Urable). Quote requests and email signups are delivered to us through FormSubmit. Our website is hosted on GitHub Pages and uses Google Fonts. These providers process information on our behalf under their own privacy policies."]),
+    ("Email and text messages", ["If you join our email list you can unsubscribe at any time. We may text or call you about your appointment or quote. You can ask us to stop non-essential messages at any time."]),
+    ("How long we keep it", ["We keep booking and customer records for as long as needed to provide service, keep business records and meet legal obligations."]),
+    ("Your choices", ["You can ask us to see, correct or delete the personal information we hold about you by emailing info@glosslinetx.com."]),
+    ("Children", ["Our services are not directed to children under 13, and we do not knowingly collect their information."]),
+    ("Changes", ["We may update this policy. The latest version is always on this page."]),
+    ("Contact", ['Email <a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a> or call (713) 302-5350.']),
+]
+
+
 def main():
     (ROOT / "index.html").write_text(homepage())
     for c in CITIES:
         d = ROOT / c["slug"]; d.mkdir(exist_ok=True)
         (d / "index.html").write_text(city_page(c))
-    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES]
+    for slug, t, d, secs in (("terms", "Terms of Service", "Terms of service for Glossline Mobile Detailing: booking, pricing, payment, travel fee, cancellations, membership and ceramic coating offer.", TERMS),
+                             ("privacy", "Privacy Policy", "How Glossline Mobile Detailing collects, uses and protects your information.", PRIVACY)):
+        (ROOT / slug).mkdir(exist_ok=True); (ROOT / slug / "index.html").write_text(legal_page(slug, t, d, secs))
+    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES] + ["/terms/", "/privacy/"]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
