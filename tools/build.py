@@ -251,7 +251,7 @@ def coating_offer():
       <span class="badge-o">Member offer</span>
       <h3>Free 5-year ceramic coating</h3>
       <p>Join the <b>Every 2 weeks</b> plan with a 12-month commitment, billed monthly, and we'll ceramic coat your vehicle for free.</p>
-      <p class="fine">Cancel before 12 months and you pay the unused part of the coating's value, prorated by month. One vehicle per plan. The coating has no cash value.</p>
+      <p class="fine">Coating value: $999 small car, $1,149 mid-size SUV, $1,299 3rd-row SUV or truck, $1,349 minivan. Cancel before 12 months and you pay the unused part of that value, prorated by month (for a small car, $83.25 for each month left). One vehicle per plan. The coating has no cash value.</p>
     </div>
     <div class="offer-r">
       <span class="eyebrow">Coating includes</span>
