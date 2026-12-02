@@ -708,7 +708,7 @@ def hero(kicker, h1, sub, place="Houston", crumbs=None, go=("See my price", "#pa
     <p class="sh-sub">{e(sub)}</p>
     {finder(place, go)}
   </div>
-  <div class="sh-r"><picture><source media="(max-width:800px)" srcset="/img/work/driveway-800.webp"><img src="/img/work/driveway-1290.webp" alt="A Glossline technician detailing an SUV in a customer's driveway, with the Glossline van beside it" width="1290" height="520" fetchpriority="high"></picture></div>
+  <div class="sh-r"><picture><source media="(max-width:800px)" srcset="/img/work/driveway-suv-800.webp"><img src="/img/work/driveway-suv-1290.webp" alt="A Glossline technician rinsing a gray SUV in a customer's driveway, with the Glossline van and equipment parked beside it" width="1290" height="1015" fetchpriority="high"></picture></div>
 </div></header>
 """
 
