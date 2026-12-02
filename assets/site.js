@@ -170,7 +170,11 @@ const INSTAGRAM = "carplayhtx"; // handle without the @
       document.getElementById("addons").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     });
   }
-  adds.forEach(a => a.querySelector("input").addEventListener("change", updateSum));
+  adds.forEach(a => a.querySelector("input").addEventListener("change", ev => {
+    const g = a.dataset.group;
+    if (g && ev.target.checked) adds.forEach(o => { if (o !== a && o.dataset.group === g) o.querySelector("input").checked = false; });
+    updateSum();
+  }));
   updateSum();
 
   // remember the customer's vehicle across pages

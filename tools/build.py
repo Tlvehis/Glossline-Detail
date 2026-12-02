@@ -34,19 +34,22 @@ PACKAGES = [
                 "Tire shine", "Door jambs cleaned"]),
 ]
 # Add-ons. "no": packages it can't be added to. "inc": packages that already include it.
+# "group": only one add-on per group can be picked.
 ADDONS = [
-    dict(id="pet", name="Pet hair removal", price=30, what="Fur worked out of carpets, seats and mats.",
-         no=["Wash & Wax"]),
-    dict(id="mess", name="My car is a hot mess", price=40, what="Extra time for heavy trash, crumbs, sand or clutter.",
-         no=["Wash & Wax"]),
-    dict(id="shampoo", name="Seat and carpet shampoo", price=60, what="Deep extraction of seats, carpets and mats to lift stains.",
+    dict(id="shampoo", name="Seat shampoo", price=50, what="Deep extraction of the seats to lift stains and odors.",
          no=["Wash & Wax"], inc=["Deluxe Detail"]),
-    dict(id="headliner", name="Headliner stain removal", price=40, what="Spots and stains carefully lifted from the roof liner.",
+    dict(id="pet-light", name="Light pet hair removal", price=35, what="For a little fur on the seats and carpet.",
+         no=["Wash & Wax"], group="pet"),
+    dict(id="pet-heavy", name="Heavy pet hair removal", price=75, what="For fur that's woven deep into carpets and seats.",
+         no=["Wash & Wax"], group="pet"),
+    dict(id="headliner", name="Headliner & sun visors", price=20, what="The roof liner and visors gently cleaned.",
          no=["Wash & Wax"], inc=["Deluxe Detail"]),
-    dict(id="vomit", name="Vomit cleanup", price=75, what="Full cleanup and sanitizing after a sick passenger.",
-         no=["Wash & Wax"]),
-    dict(id="polish", name="1-step polish", price=199, what="Machine polish that removes light swirls and brings back gloss.",
-         no=["Interior Only"]),
+    dict(id="clay", name="Clay bar", price=50, what="Pulls bonded grime out of the paint so it feels smooth.",
+         no=["Interior Only"], inc=["Deluxe Detail"]),
+    dict(id="wax", name="Hand wax", price=50, what="A hand-applied wax for deeper, longer-lasting shine.",
+         no=["Interior Only"], inc=["Deluxe Detail"]),
+    dict(id="jambs", name="Dirty door jambs", price=15, what="Built-up dirt cleaned out of the door jambs.",
+         inc=["Wash & Wax", "Deluxe Detail"]),
 ]
 PLANS = [("Cars & small SUVs", 300, False), ("Tahoes & trucks", 350, True), ("Minivans", 400, False)]
 
@@ -68,7 +71,7 @@ FAQS = [
     ("How long does it take?",
      "Most full details take 2 to 3 hours. A vehicle in rough shape can take 4 to 5. We'll tell you the expected time after we inspect it, before we start cleaning."),
     ("Which package is right for me?",
-     "If your car is fairly new and just needs a refresh, the Express Detail is enough. If only the outside or the inside needs work, choose Wash & Wax or Interior Only. If there are kids, pets or stains involved, or you're selling, trading in or giving it as a gift, the Deluxe Detail is the one. It adds seat and carpet shampoo, plus a clay bar treatment and hand wax for a longer-lasting shine. Need a little extra? Add pet hair removal, stain removal or a polish to any package."),
+     "If your car is fairly new and just needs a refresh, the Express Detail is enough. If only the outside or the inside needs work, choose Wash & Wax or Interior Only. If there are kids, pets or stains involved, or you're selling, trading in or giving it as a gift, the Deluxe Detail is the one. It adds seat and carpet shampoo, plus a clay bar treatment and hand wax for a longer-lasting shine. Need a little extra? Add seat shampoo, pet hair removal, a clay bar or hand wax to your package."),
     ("Why does it cost more than a car wash?",
      "We take as long as the car needs. If it can be cleaned, we clean it, getting into every crack and crevice, which is also why our details last. If you're after a quick 30-minute, $50 clean, we're probably not the right fit. If you want your car looking new again, you're in the right place."),
     ("Can a detail help when I sell or trade in my car?",
@@ -186,7 +189,7 @@ def pkg_card(p):
 
 
 def builder():
-    adds = "".join(f"""<label class="add" data-add="{a['id']}" data-price="{a['price']}" data-no="{e('|'.join(a.get('no', [])))}" data-inc="{e('|'.join(a.get('inc', [])))}">
+    adds = "".join(f"""<label class="add" data-add="{a['id']}" data-price="{a['price']}" data-no="{e('|'.join(a.get('no', [])))}" data-inc="{e('|'.join(a.get('inc', [])))}" data-group="{a.get('group', '')}">
       <input type="checkbox" value="{a['id']}"><span class="tick" aria-hidden="true"></span>
       <span class="atxt"><b>{e(a['name'])}</b><small>{e(a['what'])}</small><em class="astate"></em></span>
       <span class="aprice">+${a['price']}</span></label>""" for a in ADDONS)
