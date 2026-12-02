@@ -57,7 +57,7 @@ ADDONS = [
 PLANS = [("Cars & small SUVs", 109, 199, False), ("Tahoes & trucks", 129, 229, True), ("Minivans", 149, 259, False)]
 MEMBER_PERKS = [("Priority scheduling", "Members get first pick of times."),
                 ("15% off add-ons", "Pet hair, shampoo, clay bar and more at member pricing."),
-                ("Starts with a full detail", "Your first visit is a Deluxe Detail, or Interior Only if the outside is in good shape, paid at the regular price. It resets the car so every visit after is maintenance."),
+                ("$99 sign-up fee", "One time, when you join. It covers the extra work of getting your car to a maintained level on the first visit. Waived with the free coating offer."),
                 ("3-month minimum", "Then month to month. Cancel any time after that.")]
 
 BA = [  # (file stem, caption)
@@ -89,7 +89,7 @@ FAQS = [
      "Yes. We service Spring, Tomball, Cypress, Katy, The Woodlands, downtown Houston and the surrounding cities. Our technicians arrive fully equipped."),
     ("Do you offer same-day service?", "Yes. For same-day appointments, call ahead and we'll do our best to fit you in."),
     ("How does the membership work?",
-     "Choose a monthly visit or a visit every two weeks. Monthly plans start at $109 a month, and every-2-weeks plans at $199 a month, depending on vehicle size. Your first visit is a full detail at the regular price, then we keep the car at a maintained level. Members get priority scheduling and 15% off add-ons. There's a 3-month minimum, then it's month to month. Sign up for the every-2-weeks plan with a 12-month commitment and we'll add a free 5-year ceramic coating."),
+     "Choose a monthly visit or a visit every two weeks. Monthly plans start at $109 a month, and every-2-weeks plans at $199 a month, depending on vehicle size. There's a one-time $99 sign-up fee, then we keep the car at a maintained level. Members get priority scheduling and 15% off add-ons. There's a 3-month minimum, then it's month to month. Sign up for the every-2-weeks plan with a 12-month commitment and we'll add a free 5-year ceramic coating and waive the sign-up fee."),
     ("Is this still CarPlay Mobile Detailing?", "Yes. CarPlay Mobile Detailing is now Glossline. Same owner, same team, same standards."),
 ]
 
@@ -250,7 +250,7 @@ def coating_offer():
     <div class="offer-l">
       <span class="badge-o">Member offer</span>
       <h3>Free 5-year ceramic coating</h3>
-      <p>Join the <b>Every 2 weeks</b> plan with a 12-month commitment, billed monthly, and we'll ceramic coat your vehicle for free.</p>
+      <p>Join the <b>Every 2 weeks</b> plan with a 12-month commitment, billed monthly, and we'll ceramic coat your vehicle for free. No sign-up fee.</p>
       <p class="fine">Coating value: $999 small car, $1,149 mid-size SUV, $1,299 3rd-row SUV or truck, $1,349 minivan. Cancel before 12 months and you pay the unused part of that value, prorated by month (for a small car, $83.25 for each month left). One vehicle per plan. The coating has no cash value.</p>
     </div>
     <div class="offer-r">
