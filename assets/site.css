@@ -265,3 +265,6 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1a1f26;padding-top:18px}
 .sum .btn{width:100%}
 .sum .btn.dim{opacity:.6}
 .sum-note{font-size:13px;color:var(--mute-d);line-height:1.5}
+.pkgs.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){.pkgs.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.pkgs.four{grid-template-columns:minmax(0,1fr)}}

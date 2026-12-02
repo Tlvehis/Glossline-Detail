@@ -13,27 +13,25 @@ SITE = "https://www.glosslinetx.com"
 
 SIZES = ["Small car", "Mid-size SUV", "3rd-row SUV / truck", "Minivan"]
 
-DETAILS = [
-    dict(name="The Cheapskate", what="A quick refresh for a car that's already in good shape.",
+# The four packages, in the order shown on the site.
+PACKAGES = [
+    dict(name="Express Detail", what="A quick refresh inside and out for a car that's already in good shape.",
          prices=["99.99", "119.99", "139.99", "159.99"],
          items=["Quick dusting", "Vacuum (trunk not included)", "Hand wash", "Tire shine", "Windows inside and out"]),
-    dict(name="Middle Class Detail", what="A real detail inside and out for a car that's overdue.",
-         prices=["199.99", "239.99", "289.99", "339.99"],
+    dict(name="Wash & Wax", what="Exterior only. A premium hand wash finished with wax.",
+         prices=["119.99", "139.99", "169.99", "189.99"],
+         items=["Premium hand wash", "Spray wax", "Wheels and wheel wells detailed", "Tire shine", "Exterior windows", "Door jambs detailed"]),
+    dict(name="Interior Only", what="Everything inside cleaned and conditioned. No exterior work.",
+         prices=["169.99", "199.99", "239.99", "279.99"],
          items=["Panels, dash and console dusted", "Dashboard UV protectant", "Compressed-air blowout of cupholders and crevices",
-                "Full interior vacuum", "Leather seats exfoliated", "Leather and plastics conditioned", "Floor mats cleaned",
-                "Windows inside and out", "Premium hand wash and spray wax", "Wheels and wheel wells detailed",
-                "Tire shine", "Door jambs detailed"]),
-    dict(name="Upper Class Detail", what="Our full makeover. Seats and carpets shampooed, paint clayed and hand waxed.",
+                "Full interior vacuum", "Leather seats exfoliated", "Leather and plastics conditioned", "Floor mats cleaned", "Interior windows"]),
+    dict(name="Deluxe Detail", what="Our full makeover. Seats and carpets shampooed, paint clayed and hand waxed.",
          prices=["259.99", "299.99", "349.99", "399.99"], feat="Most booked",
-         items=["Everything in the Middle Class Detail", "Seat and carpet shampoo", "Headliner and sun visors cleaned",
-                "Leather and plastics exfoliated and conditioned", "Clay bar treatment", "Hand wax for a longer-lasting shine",
-                "Bug and grime removal"]),
-]
-SINGLES = [
-    dict(name="Wash & Wax", what="Exterior only. A premium hand wash finished with wax, wheels and tires included.",
-         prices=["119.99", "139.99", "169.99", "189.99"], items=[]),
-    dict(name="Full Interior Cleaning", what="Interior only. Every surface inside cleaned, from the headliner to the floor mats.",
-         prices=["169.99", "199.99", "239.99", "279.99"], items=[]),
+         items=["Panels, dash and console dusted", "Compressed-air blowout of cupholders and crevices",
+                "Seat and carpet shampoo", "Headliner and sun visors cleaned", "Leather seats exfoliated and conditioned",
+                "Plastics conditioned", "Windows inside and out", "Premium hand wash", "Clay bar treatment",
+                "Hand wax for a longer-lasting shine", "Bug and grime removal", "Wheels and wheel wells detailed",
+                "Tire shine", "Door jambs cleaned"]),
 ]
 # Add-ons. "no": packages it can't be added to. "inc": packages that already include it.
 ADDONS = [
@@ -42,13 +40,13 @@ ADDONS = [
     dict(id="mess", name="My car is a hot mess", price=40, what="Extra time for heavy trash, crumbs, sand or clutter.",
          no=["Wash & Wax"]),
     dict(id="shampoo", name="Seat and carpet shampoo", price=60, what="Deep extraction of seats, carpets and mats to lift stains.",
-         no=["Wash & Wax"], inc=["Upper Class Detail"]),
+         no=["Wash & Wax"], inc=["Deluxe Detail"]),
     dict(id="headliner", name="Headliner stain removal", price=40, what="Spots and stains carefully lifted from the roof liner.",
-         no=["Wash & Wax"], inc=["Upper Class Detail"]),
+         no=["Wash & Wax"], inc=["Deluxe Detail"]),
     dict(id="vomit", name="Vomit cleanup", price=75, what="Full cleanup and sanitizing after a sick passenger.",
          no=["Wash & Wax"]),
     dict(id="polish", name="1-step polish", price=199, what="Machine polish that removes light swirls and brings back gloss.",
-         no=["Full Interior Cleaning"]),
+         no=["Interior Only"]),
 ]
 PLANS = [("Cars & small SUVs", 300, False), ("Tahoes & trucks", 350, True), ("Minivans", 400, False)]
 
@@ -70,7 +68,7 @@ FAQS = [
     ("How long does it take?",
      "Most full details take 2 to 3 hours. A vehicle in rough shape can take 4 to 5. We'll tell you the expected time after we inspect it, before we start cleaning."),
     ("Which package is right for me?",
-     "If your car is fairly new and just needs a refresh, The Cheapskate is enough. If it's dirty and hasn't been cleaned in a while, go with the Middle Class Detail. If there are kids, pets or stains involved, or you're selling, trading in or giving it as a gift, the Upper Class Detail is the one. The main difference: Upper Class adds seat and carpet shampoo, plus a clay bar treatment and hand wax for a longer-lasting shine."),
+     "If your car is fairly new and just needs a refresh, the Express Detail is enough. If only the outside or the inside needs work, choose Wash & Wax or Interior Only. If there are kids, pets or stains involved, or you're selling, trading in or giving it as a gift, the Deluxe Detail is the one. It adds seat and carpet shampoo, plus a clay bar treatment and hand wax for a longer-lasting shine. Need a little extra? Add pet hair removal, stain removal or a polish to any package."),
     ("Why does it cost more than a car wash?",
      "We take as long as the car needs. If it can be cleaned, we clean it, getting into every crack and crevice, which is also why our details last. If you're after a quick 30-minute, $50 clean, we're probably not the right fit. If you want your car looking new again, you're in the right place."),
     ("Can a detail help when I sell or trade in my car?",
@@ -89,11 +87,11 @@ CITIES = [
     dict(slug="spring", name="Spring", photo="066",
          near="Klein, Gleannloch Farms, Spring Creek Oaks and the neighborhoods along FM 2920 and Kuykendahl",
          intro="Spring is home base for a lot of our regulars. We pull up to your driveway, office lot or apartment garage and get to work, so your Saturday stays yours.",
-         extra="Spring families keep us busy with car-seat crumbs, pet hair and juice-box spills. The Upper Class Detail and its seat and carpet shampoo is made for exactly that."),
+         extra="Spring families keep us busy with car-seat crumbs, pet hair and juice-box spills. The Deluxe Detail and its seat and carpet shampoo is made for exactly that."),
     dict(slug="tomball", name="Tomball", photo="047",
          near="Old Town Tomball, Rosehill, Northpointe and the homes off Highway 249 and FM 2920",
          intro="From trucks that work all week to the family SUV, we detail vehicles all over Tomball without you having to drive anywhere.",
-         extra="Lots of Tomball customers drive trucks. Wheels, wheel wells and door jambs are part of every Middle Class and Upper Class Detail, and our 3rd-row SUV / truck pricing is listed up front."),
+         extra="Lots of Tomball customers drive trucks. Wheels, wheel wells and door jambs are all part of the Deluxe Detail, and our 3rd-row SUV / truck pricing is listed up front."),
     dict(slug="cypress", name="Cypress", photo="071",
          near="Bridgeland, Towne Lake, Fairfield, Coles Crossing and the neighborhoods along Highway 290",
          intro="Cypress has a lot of driveways, and we'll come to yours. Book online and a fully equipped Glossline technician shows up ready to work.",
@@ -105,7 +103,7 @@ CITIES = [
     dict(slug="the-woodlands", name="The Woodlands", photo="098",
          near="Sterling Ridge, Alden Bridge, Creekside Park, Cochran's Crossing, Panther Creek and the rest of the villages",
          intro="Whatever your village in The Woodlands, we'll come to you. No drop-off, no waiting room, just a detailed car in your driveway.",
-         extra="Tree-lined streets mean pollen, sap and leaves. A clay bar treatment and hand wax, both part of the Upper Class Detail, give the paint a slick finish that's easier to keep clean."),
+         extra="Tree-lined streets mean pollen, sap and leaves. A clay bar treatment and hand wax, both part of the Deluxe Detail, give the paint a slick finish that's easier to keep clean."),
     dict(slug="houston", name="Houston", photo="064",
          near="downtown, the Heights, Memorial, Garden Oaks and northwest Houston",
          intro="We detail cars across Houston, including downtown. Book a time and we'll come to your home, office or parking garage.",
@@ -227,9 +225,7 @@ def packages(heading="Packages and prices"):
     <p id="vresult" class="vresult" role="status" hidden></p>
     <div class="vor"><span>Or pick your size</span><div class="sizes" role="group" aria-label="Vehicle size">{sizes}</div></div>
   </div>
-  <div class="pkgs">{''.join(pkg_card(p) for p in DETAILS)}</div>
-  <h3 style="margin:48px 0 18px">Just the outside, or just the inside</h3>
-  <div class="pkgs">{''.join(pkg_card(p) for p in SINGLES)}</div>
+  <div class="pkgs four">{''.join(pkg_card(p) for p in PACKAGES)}</div>
   {builder()}
   <p class="note">Prices are starting prices. Your technician confirms the final price after looking over the size and condition of your vehicle, before any work starts. Send us photos for an accurate quote. You pay after the job is done.</p>
 </div></section>"""
