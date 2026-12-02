@@ -63,6 +63,7 @@ MEMBER_PERKS = [("Priority scheduling", "Members get first pick of times."),
                 ("3-month minimum", "Then month to month. Cancel any time after that.")]
 
 BA = [  # (file stem, caption)
+    ("console-glossy", "Console and cupholders"),
     ("seat-tan", "Cloth seat, stain removal"), ("console", "Center console"),
     ("stained-bench", "Rear bench shampoo"), ("pet-hair", "Pet hair removal"),
     ("cupholders", "Cupholders and storage"), ("cloth-seat", "Water stains lifted"),
