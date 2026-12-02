@@ -230,6 +230,31 @@ HOODS = [
          why="No driveway, no problem. We bring our own water and power, and a membership keeps your car clean without you ever finding a car wash.",
          apts=["Stone Loch", "Camden Northpointe", "Bridgewater", "Marymont", "Rudel Crossing", "Oak Bend", "Augusta Meadows",
                "Willow Creek", "The Tennyson at Tomball", "Haven at Treeline", "Everlee", "Lakewood Apartments"]),
+    # Upscale neighborhoods (Dec 2026)
+    dict(slug="willowcreek-ranch", name="Willowcreek Ranch", city="Tomball", photo="098",
+         near="the gated estates off Willowcreek Ranch Road in Tomball",
+         intro="Acreage estates and garages full of cars worth protecting. We come to you, gate and all.",
+         why="Luxury paint deserves real protection. The free 5-year ceramic coating keeps it deep and glossy, and every-2-weeks visits keep every car ready to drive."),
+    dict(slug="gleannloch-farms", name="Gleannloch Farms", city="Spring", photo="066",
+         near="Spring Cypress Road east of Highway 249, around the Gleannloch Pines golf course",
+         intro="Golf, lakes and long drives on the Grand Parkway. We detail your car at home while you enjoy them.",
+         why="Golf course sprinklers, lake air and Texas sun leave spots and fade paint. A ceramic coating protects it, and regular visits keep it showroom-clean."),
+    dict(slug="northgate-forest", name="Northgate Forest", city="Houston", photo="003",
+         near="the gated golf community near FM 1960 and TC Jester Boulevard",
+         intro="A gated golf community deserves cars that match. We come to you and detail in your driveway.",
+         why="High-end paint shows every swirl and water spot. The free ceramic coating protects it for 5 years, and every-2-weeks visits keep it flawless."),
+    dict(slug="timberlake-village", name="Timberlake Village", city="Tomball", photo="081",
+         near="Timberlake Creek Road and the acre-plus wooded lots of Timberlake Village",
+         intro="Big wooded lots, long driveways and hard-working trucks. We detail them right where they're parked.",
+         why="Trees and long gravel or country drives coat cars in dust and sap. A ceramic coating makes them easier to clean, and a membership keeps them that way."),
+    dict(slug="wildwood-at-northpointe", name="Wildwood at Northpointe", city="Tomball", photo="049",
+         near="the Wildwood at Northpointe neighborhoods just off Highway 249 and the Grand Parkway",
+         intro="Newer homes and newer cars. Protect them early, detailed right in your driveway.",
+         why="New paint is the best time to coat it. Join the every-2-weeks membership and get a free 5-year ceramic coating before swirls and stains set in."),
+    dict(slug="coles-crossing", name="Coles Crossing", city="Cypress", photo="062",
+         near="the Coles Crossing neighborhoods off Highway 290 and north on Barker Cypress Road",
+         intro="Tree-lined streets, trails and busy family schedules. We bring the detail to your driveway.",
+         why="Mature trees mean sap and pollen on the paint. The free ceramic coating sheds them, and every-2-weeks visits keep the family car clean."),
 ]
 FEE_NOTE = "$50 travel fee for Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland. Waived when you book 2 or more vehicles."
 
@@ -662,9 +687,9 @@ def testimonials():
 </div></section>"""
 
 
-def review_cards(n=3):
+def review_cards(n=3, offset=1):
     cards = "".join(f"""<figure class="rcard"><div class="rstars" aria-label="5 out of 5 stars">{STAR*5}</div>
-      <blockquote>“{e(q)}”</blockquote><figcaption><b>{e(nm)}</b> · Google review</figcaption></figure>""" for nm, q in REVIEWS[1:1+n])
+      <blockquote>“{e(q)}”</blockquote><figcaption><b>{e(nm)}</b> · Google review</figcaption></figure>""" for nm, q in [REVIEWS[(offset + k) % len(REVIEWS)] for k in range(n)])
     return f"""<section class="band paper" id="reviews"><div class="wrap">
   <div class="head split"><div style="display:grid;gap:12px"><span class="eyebrow">Reviews</span><h2>Rated 5.0 from 700+ Google reviews</h2></div>
     <a class="tall" href="{GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">Read more reviews &#8599;</a></div>
@@ -811,8 +836,13 @@ def city_page(c):
     return out
 
 
+HOOD_EXTRA = {'willowcreek-ranch': ('Can you detail cars on an acreage property?', 'Yes. We bring our own water and power, so we can work anywhere on the property we can safely reach the car. Add gate instructions when you book.', ['timberlake-village', 'gleannloch-farms', 'wildwood-at-northpointe']), 'gleannloch-farms': ('Can you detail a daily driver and a weekend car in the same visit?', 'Yes. Add each vehicle when you book. Each one can also have its own membership plan.', ['northgate-forest', 'wildwood-at-northpointe', 'louetta']), 'northgate-forest': ('Can you get into the gated part of Northgate Forest?', "Yes. Add your gate code or let the gate know when you book, and we'll come right to your driveway.", ['gleannloch-farms', 'willowbrook', 'louetta']), 'timberlake-village': ('Do you detail work trucks?', 'Yes. Pick 3rd-row SUV / truck when you book. Wheels, wheel wells and door jambs are all part of the Deluxe Detail.', ['willowcreek-ranch', 'wildwood-at-northpointe', 'lakewood-forest']), 'wildwood-at-northpointe': ('Is there a travel fee for Wildwood at Northpointe?', "No. Wildwood at Northpointe is in our main Tomball area, so there's no travel fee.", ['lakes-at-northpointe', 'lakewood-grove', 'willowcreek-ranch']), 'coles-crossing': ("Can you detail my car on a weekday while I'm at work?", "Yes. Pick any open weekday time when you book online. You don't need to be home.", ['towne-lake', 'cypress-creek-estates', 'timberlake-estates']), 'river-oaks': ('Can you detail luxury and exotic cars?', 'Yes. Every car gets the same careful hand detail, and the ceramic coating is a great way to protect expensive paint.', ['memorial', 'the-heights', 'city-centre']), 'memorial': ('Can you detail the family SUV and the minivan?', 'Yes. Minivan and 3rd-row SUV prices are listed up front, and kid messes and pet hair are exactly what the Deluxe Detail is for.', ['city-centre', 'river-oaks', 'the-heights']), 'the-heights': ('I only have street parking. Can you still detail my car?', 'Yes, as long as the car is legally parked and we can safely reach every side of it.', ['river-oaks', 'memorial', 'city-centre']), 'city-centre': ('Can you detail my car in my office or apartment garage?', 'Usually, yes. We bring our own water and power. Check that your garage allows it, and tell us your spot when you book.', ['memorial', 'river-oaks', 'the-heights']), 'willowbrook': ("Can you detail my car while I'm at work?", "Yes. Book with your work address and tell us where the car is parked. You don't need to be there.", ['louetta', 'cypresswood', 'mill-ridge-north']), 'cypresswood': ('Do you remove pet hair?', 'Yes. Add light or heavy pet hair removal when you book, depending on how much fur there is.', ['louetta', 'willowbrook', 'heatherwood-village']), 'louetta': ('Can you get kid spills out of the seats?', 'Yes. Add seat shampoo when you book, or pick the Deluxe Detail for the whole interior.', ['cypresswood', 'heatherwood-village', 'lakewood-forest']), 'lakes-at-northpointe': ('Can you get into the gated part of Lakes at Northpointe?', "Yes. Add your gate code or gate instructions when you book, and we'll come right to your driveway.", ['lakewood-grove', 'heatherwood-village', 'lakewood-forest']), 'lakewood-grove': ('My car is parked under trees all day. Will a ceramic coating help?', 'Yes. It makes sap, pollen and bird droppings easier to wash off and less likely to stain the paint.', ['lakes-at-northpointe', 'lakewood-forest', 'heatherwood-village']), 'lakewood-glen': ('Can you detail more than one car at my house?', "Yes. Add each vehicle when you book and we'll do them in the same visit.", ['heatherwood-village', 'mill-ridge-north', 'lakewood-forest']), 'heatherwood-village': ('Do you need my driveway, or can you work on the street?', 'Either works, as long as we can safely reach every side of the car. A driveway is easiest.', ['lakewood-glen', 'lakewood-forest', 'lakes-at-northpointe']), 'lakewood-forest': ('How soon can I get a spot?', 'Check open times when you book online. Same-day detailing is a $30 add-on when a spot is open.', ['heatherwood-village', 'lakewood-grove', 'louetta']), 'mill-ridge-north': ('Will you use my water or electricity?', 'No. Our van brings its own water and power, so all we need is the car.', ['lakewood-glen', 'cypress-creek-estates', 'willowbrook']), 'cypress-creek-estates': ('Do you detail trucks and big SUVs?', 'Yes. Pick 3rd-row SUV / truck when you book. Prices are listed up front.', ['timberlake-estates', 'mill-ridge-north', 'lakewood-glen']), 'timberlake-estates': ('My driveway is long. Where should the car be parked?', 'Anywhere on the driveway with room to walk all the way around it.', ['cypress-creek-estates', 'lakewood-glen', 'mill-ridge-north']), 'towne-lake': ('Can you help with water spots after a day on the lake?', 'Yes. We clean the paint and glass, and a ceramic coating helps water bead off so spots are less likely to form.', ['bridgeland', 'timberlake-estates', 'cypress-creek-estates']), 'bridgeland': ('Should I ceramic coat a brand-new car?', "Yes. New paint is the best time to coat it, before swirls and stains set in. It's free with the every-2-weeks membership.", ['towne-lake', 'timberlake-estates', 'cypress-creek-estates']), 'tomball-apartments': ('Do I need to be home while you detail my car?', "No. Tell us your building and parking spot when you book, and we'll text you when it's done.", ['lakewood-forest', 'lakes-at-northpointe', 'heatherwood-village'])}
+
+
 def hood_page(h):
     n = h["name"]; t = h.get("title", n); path = f"/{h['slug']}/"
+    hidx = {x["slug"]: x for x in HOODS}
+    near_html = '<p class="nearby"><b>Also nearby:</b> ' + ", ".join(f'<a href="/{x}/">{e(hidx[x].get("title", hidx[x]["name"]))}</a>' for x in HOOD_EXTRA[h["slug"]][2]) + "</p>"
     apts_html = (f'<p><b>We come to communities like</b> {e(", ".join(h["apts"][:-1]))} and {e(h["apts"][-1])}. Check your community\'s rules on car care in the lot.</p>') if h.get("apts") else ""
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
@@ -822,7 +852,7 @@ def hood_page(h):
              if h.get("apts") else (f"Do you come to {t}?", f"Yes. We detail cars all over {n}, including {h['near']}. No travel fee.")),
             (f"How does the free ceramic coating work?",
              "Join the every-2-weeks membership with a 12-month commitment, billed monthly, and we ceramic coat your vehicle for free (a $999 to $1,500 value). No sign-up fee. Cancel before 12 months and you pay the unused part of the coating value, prorated by month. One vehicle per plan."),
-            ] + [f for f in FAQS if f[0] in ("How does the membership work?", "What is the final price of my detail?", "Do I need to be home during the detail?", "Do I pay before or after?")]
+            ] + [HOOD_EXTRA[h["slug"]][:2]] + [f for f in FAQS if f[0] in ("How does the membership work?", "What is the final price of my detail?", "Do I need to be home during the detail?", "Do I pay before or after?")]
     svc = {"@context": "https://schema.org", "@type": "Service", "serviceType": "Mobile car detailing",
            "name": f"Mobile car detailing and maintenance membership in {t}, {h['city']}, TX", "provider": {"@id": SITE + "/#business"},
            "areaServed": {"@type": "Place", "name": f"{t}, {h['city']}, TX"}}
@@ -840,6 +870,7 @@ def hood_page(h):
     <p>{e(h['intro'])}</p>
     <p>{e(h['why'])}</p>
     {apts_html}
+    {near_html}
     <ul class="mlist"><li><b>Free 5-year ceramic coating</b> on the every-2-weeks plan</li><li><b>From ${lo_w}/month</b> for 2 visits a month</li><li><b>15% off add-ons</b> and first pick of times</li><li><b>No travel fee</b> in {e(t)}</li></ul>
     <div class="ctas"><a class="btn pri" href="#membership">Pick my plan</a><a class="btn line book-link" href="#book">Book a one-time detail</a></div>
   </div>
@@ -847,7 +878,7 @@ def hood_page(h):
 </div></section>
 """
     out += membership(f"Membership plans in {t}", "Every 2 weeks comes with a free 5-year ceramic coating.")
-    out += review_cards() + why() + packages(f"One-time detail prices in {t}") + steps() + quote() + area(h["slug"]) + faq(hfaq) + email_offer()
+    out += review_cards(offset=[x["slug"] for x in HOODS].index(h["slug"])) + why() + packages(f"One-time detail prices in {t}") + steps() + quote() + area(h["slug"]) + faq(hfaq) + email_offer()
     out += book(f"Book in {t} in about a minute. We come to you.") + foot()
     return out
 
