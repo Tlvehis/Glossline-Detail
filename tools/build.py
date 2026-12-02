@@ -51,6 +51,7 @@ ADDONS = [
          no=["Wash & Wax"]),
     dict(id="mess", name="My car is a hot mess", price=50, what="Extra time for heavy trash, crumbs, sand or clutter.",
          no=["Wash & Wax"]),
+    dict(id="sameday", name="Same-day detailing", price=30, what="Need it today? We'll fit you in the same day when a spot is open."),
     dict(id="jambs", name="Dirty door jambs", price=15, what="Built-up dirt cleaned out of the door jambs.",
          inc=["Wash & Wax", "Deluxe Detail"]),
 ]
@@ -91,7 +92,7 @@ FAQS = [
      "Yes. We service Spring, Tomball, Cypress, Houston (including River Oaks, Memorial, the Heights and City Centre), Willowbrook, Cypresswood and Louetta, plus Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland. Our technicians arrive fully equipped."),
     ("Is there a travel fee?",
      "Only for Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland, which are outside our main area. It's $50 per visit, and it's waived when you book 2 or more vehicles. Everywhere else, there's no travel fee."),
-    ("Do you offer same-day service?", "Yes. For same-day appointments, call ahead and we'll do our best to fit you in."),
+    ("Do you offer same-day service?", "Yes. Same-day detailing is a $30 add-on. Call or text us and we'll fit you in the same day when a spot is open."),
     ("How does the membership work?",
      "Choose a monthly visit or a visit every two weeks. Monthly plans start at $109 a month, and every-2-weeks plans at $199 a month, depending on vehicle size. There's a one-time $99 sign-up fee, then we keep the car at a maintained level. Members get priority scheduling and 15% off add-ons. There's a 3-month minimum, then it's month to month. Sign up for the every-2-weeks plan with a 12-month commitment and we'll add a free 5-year ceramic coating and waive the sign-up fee."),
     ("Is this still CarPlay Mobile Detailing?", "Yes. CarPlay Mobile Detailing is now Glossline. Same owner, same team, same standards."),
@@ -354,8 +355,8 @@ def crew():
 
 
 WHY = [
+    ("pin", "We come to your home or office", "Driveway, office parking lot or apartment complex. Your technician arrives fully equipped, so you keep your day and we bring the detail."),
     ("star", "Top-rated in Houston", "700+ five-star reviews. Hundreds of drivers across greater Houston trust us with their cars, and they keep coming back."),
-    ("pin", "We come to you", "Home, office or apartment. Your technician arrives fully equipped, so you never leave your driveway."),
     ("detail", "If it can be cleaned, we clean it", "Cracks, crevices, cupholders, seat rails, door jambs. We take the time a real detail needs."),
     ("tag", "Upfront, honest pricing", "Prices are listed by vehicle size. Your technician confirms the price before any work starts. No surprises."),
     ("card", "Pay after it's done", "We walk you through the results before we leave. You only pay once the job is finished."),
@@ -441,7 +442,7 @@ def faq(items):
 </div></section>"""
 
 
-def book(line="Book in about a minute. We'll confirm your time and show up ready to work."):
+def book(line="Book in about a minute. We'll come to your home or office, ready to work."):
     return f"""<section class="band dark" id="book"><div class="wrap book">
   <div class="wm">Ready for the shine?</div><div class="ul"></div>
   <p class="lede">{e(line)}</p>
@@ -459,7 +460,9 @@ def homepage():
   <div class="wrap">
     <div><h1 class="wm">GLOSSLINE</h1><div class="ul"></div><div class="tag">MOBILE DETAILING</div></div>
     <div class="row">
-      <p class="pitch"><b class="claim">One of Houston's top-rated mobile detailers.</b> Showroom-level detailing, done in your driveway. We arrive fully equipped, so you never have to leave home.</p>
+      <div class="pitchwrap"><div class="come"><p class="come-h">We come to you.</p>
+      <ul class="come-l"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>At your home</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M11 21v-3h2v3"/></svg>At your office</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16V7a1 1 0 0 1 1-1h11l4 4h3a1 1 0 0 1 1 1v5h-2"/><path d="M8 16h7"/><circle cx="6" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg>Fully equipped</li></ul></div>
+      <p class="pitch"><b class="claim">One of Houston's top-rated mobile detailers.</b> Showroom-level detailing at your home or office. We arrive fully equipped, so you never have to drop off your car or wait at a shop.</p></div>
       <div class="ctas"><a class="btn pri book-link" href="#book">Book a detail</a><a class="btn ghost" href="#packages">Find my price</a></div>
     </div>
     <div class="proof">
@@ -470,7 +473,7 @@ def homepage():
   </div>
   <div class="wrap hero-ba">{hero_bas}</div>
 </header>
-<div class="strip"><div class="wrap"><span>Formerly CarPlay Mobile Detailing. Same team, same standards, new name.</span><span>One of Houston's top-rated mobile detailers &middot; 700+ five-star reviews</span></div></div>
+<div class="strip"><div class="wrap"><span>We come to your home or office. Formerly CarPlay Mobile Detailing.</span><span>One of Houston's top-rated mobile detailers &middot; 700+ five-star reviews</span></div></div>
 """
     out += why() + results(skip=[h[0] for h in HERO_BA]) + gallery(WORK) + crew() + packages() + membership() + steps() + area() + faq(FAQS) + book() + foot()
     return out
@@ -488,10 +491,11 @@ def city_page(c):
     out += f"""<header class="band dark phero" id="top"><div class="wrap">
   <div class="crumbs"><a href="/">Home</a> / {e(n)}</div>
   <h1>Mobile car detailing in {e(n)}, TX</h1>
+  <p class="come-h">We come to your home or office.</p>
   <p class="pitch lede" style="font-size:clamp(18px,2vw,21px);color:#2d343d;max-width:44ch">{e(c['intro'])}</p>
   <div class="ctas"><a class="btn pri book-link" href="#book">Book in {e(n)}</a><a class="btn ghost" href="#packages">See prices</a></div>
 </div></header>
-<div class="strip"><div class="wrap"><span>Formerly CarPlay Mobile Detailing. Same team, same standards, new name.</span><span>One of Houston's top-rated mobile detailers &middot; 700+ five-star reviews</span></div></div>
+<div class="strip"><div class="wrap"><span>We come to your home or office. Formerly CarPlay Mobile Detailing.</span><span>One of Houston's top-rated mobile detailers &middot; 700+ five-star reviews</span></div></div>
 <section class="band"><div class="wrap twocol">
   <div class="prose">
     <span class="eyebrow">Serving {e(n)}</span>

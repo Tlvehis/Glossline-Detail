@@ -404,3 +404,12 @@ footer .logo .wm{color:var(--ink)}
 .hero-ba .ba figcaption{text-align:center}
 @media(max-width:760px){.hero .wrap.hero-ba{grid-template-columns:minmax(0,1fr)}.hero-ba .ba:nth-child(n+2){display:none}.hero-ba .ba-frame{aspect-ratio:1/1}}
 .hero .pitch .claim{display:block;color:var(--deep);font-weight:800;margin-bottom:6px}
+
+/* "we come to you" emphasis */
+.pitchwrap{display:grid;gap:14px;max-width:640px}
+.come{display:grid;gap:12px}
+.come-h{font:800 italic clamp(28px,3.6vw,44px)/1.05 Archivo,sans-serif;font-stretch:125%;color:var(--deep)}
+.come-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.come-l li{display:inline-flex;align-items:center;gap:8px;background:var(--wht);border:1px solid #bcd6e8;border-radius:999px;padding:9px 14px;font-weight:700;font-size:15px;color:var(--ink);box-shadow:0 4px 12px rgba(11,106,168,.08)}
+.come-l svg{width:20px;height:20px;color:var(--deep2);flex:none}
+.hero .pitch{font-size:clamp(17px,1.7vw,19px)}
