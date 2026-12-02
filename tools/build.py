@@ -53,7 +53,12 @@ ADDONS = [
     dict(id="jambs", name="Dirty door jambs", price=15, what="Built-up dirt cleaned out of the door jambs.",
          inc=["Wash & Wax", "Deluxe Detail"]),
 ]
-PLANS = [("Cars & small SUVs", 300, False), ("Tahoes & trucks", 350, True), ("Minivans", 400, False)]
+# Membership: (vehicle group, monthly plan price, every-2-weeks plan price, featured)
+PLANS = [("Cars & small SUVs", 109, 199, False), ("Tahoes & trucks", 129, 229, True), ("Minivans", 149, 259, False)]
+MEMBER_PERKS = [("Priority scheduling", "Members get first pick of times."),
+                ("15% off add-ons", "Pet hair, shampoo, clay bar and more at member pricing."),
+                ("Starts with a full detail", "Your first visit is a Deluxe Detail, or Interior Only if the outside is in good shape, paid at the regular price. It resets the car so every visit after is maintenance."),
+                ("3-month minimum", "Then month to month. Cancel any time after that.")]
 
 BA = [  # (file stem, caption)
     ("seat-tan", "Cloth seat, stain removal"), ("console", "Center console"),
@@ -84,7 +89,7 @@ FAQS = [
      "Yes. We service Spring, Tomball, Cypress, Katy, The Woodlands, downtown Houston and the surrounding cities. Our technicians arrive fully equipped."),
     ("Do you offer same-day service?", "Yes. For same-day appointments, call ahead and we'll do our best to fit you in."),
     ("How does the membership work?",
-     "We come every two weeks to keep your vehicle at a maintained level. Pricing depends on vehicle size and is billed monthly."),
+     "Choose a monthly visit or a visit every two weeks. Monthly plans start at $109 a month, and every-2-weeks plans at $199 a month, depending on vehicle size. Your first visit is a full detail at the regular price, then we keep the car at a maintained level. Members get priority scheduling and 15% off add-ons. There's a 3-month minimum, then it's month to month."),
     ("Is this still CarPlay Mobile Detailing?", "Yes. CarPlay Mobile Detailing is now Glossline. Same owner, same team, same standards."),
 ]
 
@@ -238,12 +243,19 @@ def packages(heading="Packages and prices"):
 
 def membership():
     plans = "".join(f"""<article class="plan{' feat' if f else ''}"><span class="veh">{e(v)}</span>
-  <div class="price">${p}<span>/month</span></div><span>2 visits a month</span>
-  <a class="btn {'pri' if f else 'ink'} book-link" href="#book">Join the membership</a></article>""" for v, p, f in PLANS)
+  <div class="price">$<b class="pn" data-plan="{m}|{w}">{m}</b><span>/month</span></div>
+  <span class="visits" data-visits="1 visit a month|2 visits a month">1 visit a month</span>
+  <span class="per" data-per="${m} a visit|about ${round(w / 2)} a visit">${m} a visit</span>
+  <a class="btn {'pri' if f else 'ink'} book-link" href="#book">Join the membership</a></article>""" for v, m, w, f in PLANS)
+    perks = "".join(f"<div><b>{e(t)}</b>{e(d)}</div>" for t, d in MEMBER_PERKS)
     return f"""<section class="band paper" id="membership"><div class="wrap">
-  <div class="head"><span class="eyebrow">Membership</span><h2>Bi-weekly maintenance membership</h2>
-    <p class="lede">Keep it looking freshly detailed all year. We come every two weeks, on a schedule that works for you.</p></div>
+  <div class="head split">
+    <div style="display:grid;gap:14px"><span class="eyebrow">Membership</span><h2>Maintenance membership</h2>
+      <p class="lede">Keep it looking freshly detailed all year. Pick how often we come, and we'll keep you on a schedule that works for you.</p></div>
+    <div class="sizes freq" role="group" aria-label="How often"><button type="button" aria-pressed="true">Monthly</button><button type="button" aria-pressed="false">Every 2 weeks</button></div>
+  </div>
   <div class="plans">{plans}</div>
+  <div class="incl">{perks}</div>
 </div></section>"""
 
 

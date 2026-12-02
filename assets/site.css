@@ -268,3 +268,13 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1a1f26;padding-top:18px}
 .pkgs.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:1100px){.pkgs.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.pkgs.four{grid-template-columns:minmax(0,1fr)}}
+
+/* membership */
+.plan .visits{font-weight:600}
+.plan .per{color:var(--mute);font-size:15px}
+.plan.feat .per{color:var(--mute-d)}
+.incl{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 28px;color:var(--mute);font-size:15px}
+.incl div{border-top:2px solid var(--blk);padding-top:12px;display:grid;gap:4px}
+.incl b{color:var(--ink)}
+.plan .price b{font:inherit}
+.incl div{align-content:start}

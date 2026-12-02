@@ -25,7 +25,7 @@ const INSTAGRAM = "carplayhtx"; // handle without the @
   // ---- vehicle size: lookup + manual picker, swaps every price on the page ----
   const SIZE_NAMES = ["Small car", "Mid-size SUV", "3rd-row SUV / truck", "Minivan"];
   const PLAN_FOR_SIZE = [0, 0, 1, 2]; // membership: cars & small SUVs / Tahoes & trucks / minivans
-  const picker = document.querySelector(".sizes");
+  const picker = document.querySelector(".sizes:not(.freq)");
   const btns = picker ? [...picker.querySelectorAll("button")] : [];
   const result = document.getElementById("vresult");
   const store = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (_) {} };
@@ -120,6 +120,17 @@ const INSTAGRAM = "carplayhtx"; // handle without the @
     for (const a of document.querySelectorAll('a[href$="#packages"]')) {
       a.addEventListener("click", () => setTimeout(() => input.focus({ preventScroll: true }), 450));
     }
+  }
+
+  // ---- membership frequency switch ----
+  const freq = document.querySelector(".freq");
+  if (freq) {
+    const fb = [...freq.querySelectorAll("button")];
+    fb.forEach((b, i) => b.addEventListener("click", () => {
+      fb.forEach((x, j) => x.setAttribute("aria-pressed", String(i === j)));
+      for (const [sel, attr] of [[".pn", "plan"], [".visits", "visits"], [".per", "per"]])
+        for (const el of document.querySelectorAll(sel)) el.textContent = el.dataset[attr].split("|")[i];
+    }));
   }
 
   // ---- package + add-on builder ----
