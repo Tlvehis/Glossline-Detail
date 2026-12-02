@@ -48,6 +48,8 @@ ADDONS = [
          no=["Interior Only"], inc=["Deluxe Detail"]),
     dict(id="wax", name="Hand wax", price=50, what="A hand-applied wax for deeper, longer-lasting shine.",
          no=["Interior Only"], inc=["Deluxe Detail"]),
+    dict(id="mess", name="My car is a hot mess", price=50, what="Extra time for heavy trash, crumbs, sand or clutter.",
+         no=["Wash & Wax"]),
     dict(id="jambs", name="Dirty door jambs", price=15, what="Built-up dirt cleaned out of the door jambs.",
          inc=["Wash & Wax", "Deluxe Detail"]),
 ]
