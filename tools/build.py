@@ -226,6 +226,7 @@ def head(title, desc, path, extra_ld=None):
 <meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{SITE}/img/og.jpg">
 <meta property="og:locale" content="en_US"><meta property="og:image:alt" content="Glossline Mobile Detailing">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="google-site-verification" content="pll3iEJZPs_nvGFNrBr5sP9dqqwJ-Jh_Axbp_lybuw0">
 <meta name="geo.region" content="US-TX"><meta name="geo.placename" content="Houston">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0b0d10">
