@@ -379,7 +379,7 @@ def coating_offer():
       <span class="badge-o">Member offer</span>
       <h3>Free 5-year ceramic coating</h3>
       <p>Join the <b>Every 2 weeks</b> plan with a 12-month commitment, billed monthly, and we'll ceramic coat your vehicle for free. No sign-up fee.</p>
-      <p class="fine">Coating value: $999 small car, $1,149 mid-size SUV, $1,299 3rd-row SUV or truck, $1,349 minivan. Cancel before 12 months and you pay the unused part of that value, prorated by month (for a small car, $83.25 for each month left). One vehicle per plan. The coating has no cash value.</p>
+      <p class="fine">Coating value: $999 small car, $1,149 mid-size SUV, $1,299 truck, $1,500 3rd-row SUV, $1,349 minivan. Cancel before 12 months and you pay the unused part of that value, prorated by month (for a small car, $83.25 for each month left). One vehicle per plan. The coating has no cash value.</p>
     </div>
     <div class="offer-r">
       <span class="eyebrow">Coating includes</span>
@@ -394,7 +394,7 @@ def coat_banner(place=None):
     return f"""<section class="cbanner"><div class="wrap">
   <span class="cb-tag">Member offer</span>
   <p class="cb-h">{where}<b>Free 5-year ceramic coating</b> when you join the every-2-weeks membership.</p>
-  <p class="cb-s">A $999 to $1,349 value. No sign-up fee. 12-month commitment, <a href="#membership">see terms</a>.</p>
+  <p class="cb-s">A $999 to $1,500 value. No sign-up fee. 12-month commitment, <a href="#membership">see terms</a>.</p>
   <a class="btn ink" href="#membership">See membership</a>
 </div></section>"""
 
@@ -771,7 +771,7 @@ def hood_page(h):
     lo_m = min(m for _, m, _, _ in PLANS); lo_w = min(w for _, _, w, _ in PLANS)
     hfaq = [(f"Do you come to {t}?", f"Yes. We detail cars all over {n}, including {h['near']}. No travel fee."),
             (f"How does the free ceramic coating work?",
-             "Join the every-2-weeks membership with a 12-month commitment, billed monthly, and we ceramic coat your vehicle for free (a $999 to $1,349 value). No sign-up fee. Cancel before 12 months and you pay the unused part of the coating value, prorated by month. One vehicle per plan."),
+             "Join the every-2-weeks membership with a 12-month commitment, billed monthly, and we ceramic coat your vehicle for free (a $999 to $1,500 value). No sign-up fee. Cancel before 12 months and you pay the unused part of the coating value, prorated by month. One vehicle per plan."),
             ] + [f for f in FAQS if f[0] in ("How does the membership work?", "What is the final price of my detail?", "Do I need to be home during the detail?", "Do I pay before or after?")]
     svc = {"@context": "https://schema.org", "@type": "Service", "serviceType": "Mobile car detailing",
            "name": f"Mobile car detailing and maintenance membership in {t}, {h['city']}, TX", "provider": {"@id": SITE + "/#business"},
@@ -866,7 +866,7 @@ TERMS = [
     ("Results and pre-existing conditions", ["We work hard to get every vehicle as clean as possible, but some stains, odors, scratches and wear may not come out completely. We are not responsible for pre-existing damage or conditions, including worn or damaged paint, trim, leather, upholstery, electronics or aftermarket parts. If you have a concern about the work, please contact us within 24 hours of the service so we can look at it."]),
     ("Same-day detailing", ["Same-day detailing is a $30 add-on and depends on availability."]),
     ("Maintenance membership", ["Membership plans are billed monthly and renew automatically until cancelled. Plans include a one-time $99 sign-up fee and a 3-month minimum, after which the plan is month to month. Members receive priority scheduling and 15% off add-ons. Plan prices depend on vehicle size."]),
-    ("Free 5-year ceramic coating offer", ["The free 5-year ceramic coating is available with the every-2-weeks membership plan on a 12-month commitment, billed monthly; the sign-up fee is waived. The coating includes a hand wash, wheels cleaned, clay bar treatment, 5-year ceramic coating and tire shine. Coating value: $999 small car, $1,149 mid-size SUV, $1,299 3rd-row SUV or truck, $1,349 minivan. If the membership is cancelled before the 12 months are complete, you agree to pay the unused part of the coating value, prorated by month (for example, $83.25 for each month left for a small car). One vehicle per plan. The coating has no cash value."]),
+    ("Free 5-year ceramic coating offer", ["The free 5-year ceramic coating is available with the every-2-weeks membership plan on a 12-month commitment, billed monthly; the sign-up fee is waived. The coating includes a hand wash, wheels cleaned, clay bar treatment, 5-year ceramic coating and tire shine. Coating value: $999 small car, $1,149 mid-size SUV, $1,299 truck, $1,500 3rd-row SUV, $1,349 minivan. If the membership is cancelled before the 12 months are complete, you agree to pay the unused part of the coating value, prorated by month (for example, $83.25 for each month left for a small car). One vehicle per plan. The coating has no cash value."]),
     ("10% off email offer", ["The 10% off code is for a customer's first detail, one use per customer, and cannot be combined with other offers or applied to memberships unless we say otherwise. We may change or end the offer at any time."]),
     ("Photos", ["We may take before and after photos of the vehicle to document our work. We may use photos of the vehicle (not of you, your home address or license plate) in our marketing. If you'd prefer we don't, tell us before the service."]),
     ("Changes to these terms", ["We may update these terms from time to time. The version on this page at the time of your booking applies."]),
