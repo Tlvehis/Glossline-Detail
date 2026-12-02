@@ -899,10 +899,10 @@ def hood_page(h):
     out += book(f"Book in {t} in about a minute. We come to you.") + foot()
     return out
 
-EXT = dict(price=59, bug=10, radius=5,
+EXT = dict(price=59, bug=10, radius=5, addr="11424 Spring Cypress Rd, Unit A3, Tomball, TX 77377",
            items=["Hand wash", "Spray wax", "Wheels cleaned", "Tire shine", "Exterior windows"])
 EXT_FAQ = [
-    ("Who can book the $59 exterior wash?", "It's only for homes and offices within 5 miles of our shop. Not sure if you're in range? Text us your address and we'll tell you."),
+    ("Who can book the $59 exterior wash?", "It's only for homes and offices within 5 miles of our shop at 11424 Spring Cypress Rd, Unit A3, Tomball, TX 77377. Not sure if you're in range? Text us your address and we'll tell you."),
     ("What's included?", "A hand wash, spray wax, wheels cleaned, tire shine and exterior windows. Bug removal is $10 extra."),
     ("Is it the same price for SUVs and trucks?", "Yes. It's $59 for any size vehicle."),
     ("How is it different from Wash & Wax?", "Wash & Wax adds wheel wells and door jambs and is available across our whole service area. The $59 exterior wash is a lighter wash for neighbors close to our shop."),
@@ -918,13 +918,13 @@ def exterior_page():
         {"@type": "ListItem", "position": 2, "name": "$59 exterior hand wash", "item": SITE + path}]}
     svc = {"@context": "https://schema.org", "@type": "Service", "serviceType": "Mobile exterior hand wash",
            "name": "Mobile exterior hand wash and spray wax", "provider": {"@id": SITE + "/#business"},
-           "description": "Hand wash, spray wax, wheels cleaned, tire shine and exterior windows at your home or office, within 5 miles of our shop. Bug removal $10 extra.",
+           "description": "Hand wash, spray wax, wheels cleaned, tire shine and exterior windows at your home or office, within 5 miles of our shop at 11424 Spring Cypress Rd, Unit A3, Tomball, TX 77377. Bug removal $10 extra.",
            "offers": {"@type": "Offer", "price": EXT["price"], "priceCurrency": "USD"}}
     out = head("$59 Mobile Exterior Hand Wash & Spray Wax | Glossline",
                "Mobile exterior hand wash and spray wax for $59, any size vehicle: wheels, tire shine and exterior windows. Bug removal +$10. Within 5 miles of our shop.",
                path, [crumbs, faq_ld(EXT_FAQ), svc])
     out += hero("Exterior hand wash", f"${EXT['price']} hand wash & spray wax.",
-                f"Any size vehicle, at your home or office. Only within {EXT['radius']} miles of our shop.", "Houston",
+                f"Any size vehicle, at your home or office. Only within {EXT['radius']} miles of our shop on Spring Cypress Rd.", "Houston",
                 f'<a href="/">Home</a> / Exterior wash', ("See what's included", "#included"))
     out += f"""<section class="band" id="included"><div class="wrap twocol">
   <div class="prose">
@@ -932,7 +932,7 @@ def exterior_page():
     <h2>A quick, clean outside for ${EXT['price']}</h2>
     <p>We come to your driveway with our own water and power and wash your car by hand. You pay after.</p>
     <ul class="mlist">{inc}<li><b>Bug removal</b> +${EXT['bug']}</li></ul>
-    <p class="feeline">Only available within {EXT['radius']} miles of our shop. Not sure? <a data-phone="sms" href="#">Text us your address</a>.</p>
+    <p class="feeline">Only available within {EXT['radius']} miles of our shop at <a href="https://www.google.com/maps/search/?api=1&amp;query={EXT['addr'].replace(' ', '+').replace(',', '%2C')}" target="_blank" rel="noopener">{e(EXT['addr'])}</a>. Not sure if you're in range? <a data-phone="sms" href="#">Text us your address</a>.</p>
     <p>Want wheel wells and door jambs too? See <a href="/#packages">Wash &amp; Wax</a>.</p>
     <div class="ctas"><a class="btn pri book-link" href="#book">Book the ${EXT['price']} wash</a><a class="btn line" href="/#packages">See all packages</a></div>
   </div>
@@ -969,7 +969,7 @@ def llms_txt():
          "## Packages (starting prices: " + " / ".join(SIZES) + ")"]
     for p in PACKAGES:
         L.append(f"- {p['name']}: " + " / ".join("$" + x for x in p["prices"]) + f". {p['what']} Includes: " + ", ".join(p["items"]) + ".")
-    L.append("- Exterior hand wash (only within 5 miles of our shop): $59 any size. Hand wash, spray wax, wheels cleaned, tire shine, exterior windows. Bug removal +$10. " + SITE + "/exterior-wash/")
+    L.append("- Exterior hand wash (only within 5 miles of our shop at 11424 Spring Cypress Rd, Unit A3, Tomball, TX 77377): $59 any size. Hand wash, spray wax, wheels cleaned, tire shine, exterior windows. Bug removal +$10. " + SITE + "/exterior-wash/")
     L += ["", "## Add-ons"] + [f"- {a['name']}: ${a['price']}. {a['what']}" for a in ADDONS]
     L += ["", "## Maintenance membership",
           "- Monthly (1 visit/month): " + " / ".join(f"${m} ({v})" for v, m, w, f in PLANS),
