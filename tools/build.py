@@ -479,6 +479,7 @@ def driveway():
       <img src="/img/work/driveway-1290.webp" alt="A Glossline technician detailing an SUV in a customer's driveway, with the Glossline van and equipment parked beside it" width="1290" height="520" loading="lazy">
     </picture>
     <img src="/img/work/tech-windshield.webp" alt="A Glossline technician in gloves hand-drying the windshield of a black truck with a microfiber towel" width="960" height="715" loading="lazy">
+    <img src="/img/work/tesla-lot.webp" alt="A glossy black Tesla Model 3 after a Glossline detail in a parking lot, with the Glossline van and equipment beside it" width="1290" height="895" loading="lazy">
   </div>
 </div></section>"""
 
