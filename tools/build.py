@@ -88,6 +88,7 @@ PLANS = [("Cars & small SUVs", 109, 250, False), ("Tahoes & trucks", 129, 250, T
 MEMBER_PERKS = [("Priority scheduling", "Members get first pick of times."),
                 ("15% off add-ons", "Every add-on, every visit."),
                 ("$99 sign-up fee", "One time, for the deeper first clean. Waived with the free coating offer."),
+                ("Protects your coating", "Frequent cleaning helps preserve your 5-year ceramic coating."),
                 ("3-month minimum", "Then cancel any time.")]
 
 BA = [  # (file stem, caption)
@@ -136,7 +137,7 @@ FAQS = [
      "$50 per visit for Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland, waived for 2+ vehicles. Nowhere else."),
     ("Do you offer same-day service?", "Yes, as a $30 add-on when a spot is open."),
     ("How does the membership work?",
-     "Monthly from $109, every 2 weeks $250 a month (any vehicle size). $99 one-time sign-up fee, 3-month minimum, then month to month. Members get priority scheduling and 15% off add-ons. Every 2 weeks with a 12-month commitment adds a free 5-year ceramic coating and waives the sign-up fee."),
+     "Monthly from $109, every 2 weeks $250 a month (any vehicle size). $99 one-time sign-up fee, 3-month minimum, then month to month. Members get priority scheduling and 15% off add-ons. Every 2 weeks with a 12-month commitment adds a free 5-year ceramic coating and waives the sign-up fee. Frequent cleaning also helps preserve the 5-year ceramic coating."),
     ("Is this still CarPlay Mobile Detailing?", "Yes. CarPlay Mobile Detailing is now Glossline. Same owner, same team, same standards."),
 ]
 
