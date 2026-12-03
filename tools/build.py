@@ -74,8 +74,6 @@ ADDONS = [
          no=["Wash & Wax"]),
     dict(id="vomit", name="Throw-up cleanup", price=250, what="We clean it up and run an ozone machine to get rid of the odor.",
          no=["Wash & Wax"]),
-    dict(id="odor", name="Odor removal", price=300, what="Heavy odor removal with an ozone treatment. Pair it with Interior Only.",
-         no=["Wash & Wax", "Express Detail", "Mini Interior Detail"]),
 ]
 # Membership: (vehicle group, monthly plan price, every-2-weeks plan price, featured)
 PLANS = [("Cars & small SUVs", 109, 199, False), ("Tahoes & trucks", 129, 229, True), ("Minivans", 149, 259, False)]
