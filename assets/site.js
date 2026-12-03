@@ -5,6 +5,7 @@ const INSTAGRAM = "glosslinetx"; // handle without the @
 /* ================================== */
 
 /* Meta Pixel events (base code + PageView are in each page's <head>) */
+function gconv() { try { if (window.gtag) window.gtag("event", "conversion", { send_to: "AW-17873053982/w9jrCNjpvsQdEJ7SxMpC" }); } catch (e) {} }
 function track(ev, params) { try { if (window.fbq) window.fbq("track", ev, params || {}); } catch (e) {} }
 
 (() => {
@@ -13,7 +14,7 @@ function track(ev, params) { try { if (window.fbq) window.fbq("track", ev, param
     a.addEventListener("click", () => {
       const sec = a.closest("section,header,nav,.mbar");
       const where = sec && sec.id === "membership" ? "Membership" : (sec && sec.id) || "Book button";
-      track("Lead", { content_name: where === "Membership" ? "Membership" : "Booking", content_category: where });
+      gconv(); track("Lead", { content_name: where === "Membership" ? "Membership" : "Booking", content_category: where });
     });
   }
   if (PHONE) {

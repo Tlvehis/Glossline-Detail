@@ -294,6 +294,9 @@ QUOTE_EMAIL = "info@glosslinetx.com"
 import datetime
 TODAY = datetime.date.today().isoformat()
 import hashlib as _h
+GOOGLE_ADS_ID = "AW-17873053982"  # Google Ads tag
+GTAG = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GOOGLE_ADS_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GOOGLE_ADS_ID}');</script>"""
 META_PIXEL_ID = "1862089544525446"  # Meta (Facebook/Instagram) Pixel
 PIXEL = f"""<script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{META_PIXEL_ID}');fbq('track','PageView');</script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id={META_PIXEL_ID}&ev=PageView&noscript=1"></noscript>"""
@@ -373,6 +376,7 @@ def head(title, desc, path, extra_ld=None):
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
 {ldtxt}
 {PIXEL}
+{GTAG}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
