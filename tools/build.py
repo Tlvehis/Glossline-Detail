@@ -294,6 +294,9 @@ QUOTE_EMAIL = "info@glosslinetx.com"
 import datetime
 TODAY = datetime.date.today().isoformat()
 import hashlib as _h
+META_PIXEL_ID = "1862089544525446"  # Meta (Facebook/Instagram) Pixel
+PIXEL = f"""<script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{META_PIXEL_ID}');fbq('track','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id={META_PIXEL_ID}&ev=PageView&noscript=1"></noscript>"""
 ASSET_V = _h.md5(b"".join((ROOT / f).read_bytes() for f in ("assets/site.css", "assets/site.js", "assets/vehicles.js"))).hexdigest()[:8]
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,125,700..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">')
@@ -369,6 +372,7 @@ def head(title, desc, path, extra_ld=None):
 {FONTS}
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
 {ldtxt}
+{PIXEL}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1150,7 +1154,7 @@ PRIVACY = [
     ("Overview", ["This policy explains what information Glossline Mobile Detailing collects through glosslinetx.com and when you book with us, and how we use it."]),
     ("Information we collect", ['<ul><li>Booking details you give us, such as your name, phone, email, service address, vehicle and appointment notes.</li><li>Quote requests, including the photos and details you send.</li><li>Your email address if you sign up for our email list.</li><li>Basic information about how you found our site (for example, the social app or search engine that sent you).</li><li>Information your browser stores on your device to remember things like your vehicle size and whether you closed our pop-up.</li></ul>']),
     ("How we use it", ["We use your information to schedule and provide your detail, send quotes, contact you about your appointment, process payments, send offers if you joined our email list, and understand which of our marketing works. We do not sell your personal information."]),
-    ("Services we use", ["Bookings and payments are handled by our booking and payment providers (Urable). Quote requests and email signups are delivered to us through FormSubmit. Our website is hosted on GitHub Pages and uses Google Fonts. These providers process information on our behalf under their own privacy policies."]),
+    ("Services we use", ["Bookings and payments are handled by our booking and payment providers (Urable). Quote requests and email signups are delivered to us through FormSubmit. Our website is hosted on GitHub Pages and uses Google Fonts. We use the Meta Pixel to measure visits and booking clicks from our Facebook and Instagram ads and to show our ads to people likely to be interested; Meta may use cookies for this. These providers process information on our behalf under their own privacy policies."]),
     ("Email and text messages", ["If you join our email list you can unsubscribe at any time. We may text or call you about your appointment or quote. You can ask us to stop non-essential messages at any time."]),
     ("How long we keep it", ["We keep booking and customer records for as long as needed to provide service, keep business records and meet legal obligations."]),
     ("Your choices", ["You can ask us to see, correct or delete the personal information we hold about you by emailing info@glosslinetx.com."]),

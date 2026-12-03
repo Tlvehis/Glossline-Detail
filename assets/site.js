@@ -4,9 +4,17 @@ const PHONE = "7133025350"; // digits only
 const INSTAGRAM = "glosslinetx"; // handle without the @
 /* ================================== */
 
+/* Meta Pixel events (base code + PageView are in each page's <head>) */
+function track(ev, params) { try { if (window.fbq) window.fbq("track", ev, params || {}); } catch (e) {} }
+
 (() => {
   for (const a of document.querySelectorAll(".book-link")) {
     a.href = BOOK_URL; a.target = "_blank"; a.rel = "noopener";
+    a.addEventListener("click", () => {
+      const sec = a.closest("section,header,nav,.mbar");
+      const where = sec && sec.id === "membership" ? "Membership" : (sec && sec.id) || "Book button";
+      track("Lead", { content_name: where === "Membership" ? "Membership" : "Booking", content_category: where });
+    });
   }
   if (PHONE) {
     const pretty = PHONE.replace(/^(\d{3})(\d{3})(\d{4})$/, "($1) $2-$3");
@@ -14,6 +22,7 @@ const INSTAGRAM = "glosslinetx"; // handle without the @
       el.href = (el.dataset.phone === "sms" ? "sms:+1" : "tel:+1") + PHONE;
       const t = el.querySelector(".num"); if (t) t.textContent = pretty;
       el.classList.add("on");
+      el.addEventListener("click", () => track("Contact", { content_name: el.dataset.phone === "sms" ? "Text" : "Call" }));
     }
   }
   for (const a of document.querySelectorAll("[data-ig]")) {
@@ -208,6 +217,7 @@ const INSTAGRAM = "glosslinetx"; // handle without the @
   const f = document.getElementById("qform");
   if (!f) return;
   const note = f.querySelector(".qnote");
+  f.addEventListener("submit", () => track("Lead", { content_name: "Custom quote" }));
   if (/[?&]quote=sent/.test(location.search)) {
     note.textContent = "Thanks! Your quote request was sent. We'll get back to you shortly.";
     note.classList.add("ok");
@@ -245,6 +255,7 @@ const INSTAGRAM = "glosslinetx"; // handle without the @
         const r = await fetch("https://formsubmit.co/ajax/" + EMAIL, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
         if (!r.ok) throw new Error("bad");
         store.set("gl_e10", "1");
+        track("CompleteRegistration", { content_name: "10% email offer" });
         document.querySelectorAll("form[data-e10]").forEach(showCode);
       } catch (e) {
         btn.disabled = false;
