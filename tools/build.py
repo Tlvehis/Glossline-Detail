@@ -16,7 +16,7 @@ SIZES = ["Small car", "Mid-size SUV", "3rd-row SUV / truck", "Minivan"]
 # The four packages, in the order shown on the site.
 PACKAGES = [
     dict(name="Express Detail", what="A quick refresh inside and out for a car that's already in good shape.",
-         prices=["99.99", "119.99", "139.99", "159.99"],
+         prices=["125", "137.50", "150", "162.50"],
          items=["Quick dusting", "Vacuum (trunk not included)", "Hand wash", "Tire shine", "Windows inside and out"]),
     dict(name="Mini Interior Detail", what="An affordable inside-only clean to keep a daily driver fresh.",
          prices=["157.50", "162.50", "187.50", "200"],
@@ -30,6 +30,10 @@ PACKAGES = [
          prices=["315", "325", "375", "400"],
          items=["Panels, dash and console dusted", "Compressed-air blowout of cupholders and crevices",
                 "Full interior vacuum", "Seat shampoo (hot water extraction)", "Leather seats exfoliated", "Floor mats cleaned", "Interior windows"]),
+    dict(name="Essential Detail", what="Our popular inside-and-out detail for a car that needs a real clean.",
+         prices=["250", "275", "300", "325"],
+         items=["Full vacuum, including tight spaces", "All interior surfaces cleaned", "Cupholders, vents and console detailed",
+                "Premium hand wash", "Bug removal", "Spray wax", "Windows inside and out", "Tire shine"]),
     dict(name="Deluxe Detail", what="Our full detail inside and out, finished with spray wax and tire shine.",
          prices=["300", "325", "375", "400"], feat="Most booked",
          items=["Full vacuum, including under the seats", "Cracks, crevices and cupholders detailed",
@@ -37,29 +41,33 @@ PACKAGES = [
                 "Headliner and sun visor stains removed", "Floor mats and weather-tech mats cleaned and conditioned",
                 "Windows inside and out", "Premium hand wash", "Bug and grime removal", "Door jambs and gas cap cleaned",
                 "Spray wax", "Tire shine", "Final touch-up inspection"]),
+    dict(name="Supreme Detail", what="Everything in the Deluxe, plus seat shampoo, clay bar and hand wax.",
+         prices=["425", "450", "500", "525"],
+         items=["Everything in the Deluxe Detail", "Seat and carpet shampoo (hot water extraction)",
+                "Clay bar treatment", "Hand wax", "Final touch-up inspection"]),
 ]
 # Add-ons. "no": packages it can't be added to. "inc": packages that already include it.
 # "group": only one add-on per group can be picked.
 ADDONS = [
     dict(id="shampoo", name="Seat shampoo", price=50, what="Deep extraction of the seats to lift stains and odors.",
-         no=["Wash & Wax"], inc=["Interior Only"]),
+         no=["Wash & Wax"], inc=["Interior Only", "Supreme Detail"]),
     dict(id="pet-light", name="Light pet hair removal", price=35, what="For a little fur on the seats and carpet.",
          no=["Wash & Wax"], group="pet"),
     dict(id="pet-heavy", name="Heavy pet hair removal", price=75, what="For fur that's woven deep into carpets and seats.",
          no=["Wash & Wax"], group="pet"),
     dict(id="headliner", name="Headliner & sun visors", price=20, what="The roof liner and visors gently cleaned.",
-         no=["Wash & Wax"], inc=["Deluxe Detail"]),
+         no=["Wash & Wax"], inc=["Deluxe Detail", "Supreme Detail"]),
     dict(id="clay", name="Clay bar", price=50, what="Pulls bonded grime out of the paint so it feels smooth.",
-         no=["Interior Only", "Mini Interior Detail"]),
+         no=["Interior Only", "Mini Interior Detail"], inc=["Supreme Detail"]),
     dict(id="wax", name="Hand wax", price=50, what="A hand-applied wax for deeper, longer-lasting shine.",
-         no=["Interior Only", "Mini Interior Detail"]),
+         no=["Interior Only", "Mini Interior Detail"], inc=["Supreme Detail"]),
     dict(id="leather", name="Leather conditioner", price=50, what="Conditions leather seats to keep them soft and stop cracking.",
          no=["Wash & Wax"]),
     dict(id="mess", name="My car is a hot mess", price=50, what="Extra time for heavy trash, crumbs, sand or clutter.",
          no=["Wash & Wax"]),
     dict(id="sameday", name="Same-day detailing", price=30, what="Need it today? We'll fit you in the same day when a spot is open."),
     dict(id="jambs", name="Dirty door jambs", price=15, what="Built-up dirt cleaned out of the door jambs.",
-         inc=["Wash & Wax", "Deluxe Detail"]),
+         inc=["Wash & Wax", "Deluxe Detail", "Supreme Detail"]),
     dict(id="bugs", name="Bug removal", price=10, what="Bugs and splatter removed from the bumper, hood, mirrors and windshield.",
          no=["Interior Only", "Mini Interior Detail"]),
     dict(id="sand", name="Excessive sand removal", price=100, what="Beach or ballfield sand worked out of the carpets, seats and crevices.",
@@ -112,7 +120,7 @@ FAQS = [
     ("How long does it take?",
      "Usually 2 to 3 hours. A car in rough shape can take 4 to 5."),
     ("Which package is right for me?",
-     "Quick refresh: Express. Outside only: Wash & Wax. Inside only: Interior Only. Kids, pets, stains or selling the car: Deluxe."),
+     "Quick refresh: Express. Outside only: Wash & Wax. Inside only: Interior Only. Full inside and out: Essential or Deluxe. Kids, pets, stains or selling the car: Supreme."),
     ("Why does it cost more than a car wash?",
      "We take as long as the car needs and clean every crevice, so it lasts. If you want a quick 30-minute wash, we're not the right fit."),
     ("Can a detail help when I sell or trade in my car?",
@@ -828,7 +836,7 @@ def hero(kicker, h1, sub, place="Houston", crumbs=None, go=("See my price", "#pa
 
 def homepage():
     out = head("Mobile Car Detailing Houston, TX | We Come to You | Glossline",
-               "Mobile car detailing at your home or office in Houston, Spring, Cypress, Tomball and Katy. We bring water and power. From $99.99. 700+ five-star reviews.",
+               "Mobile car detailing at your home or office in Houston, Spring, Cypress, Tomball and Katy. We bring water and power. From $125. 700+ five-star reviews.",
                "/", [faq_ld(FAQS)])
     out += hero("Mobile car detailing in Houston, TX", "We come to you.",
                 "Showroom-level detailing at your home or office. We bring water and power.")
@@ -843,7 +851,7 @@ def city_page(c):
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": f"Mobile detailing in {n}", "item": SITE + path}]}
     out = head(f"Mobile Car Detailing in {n}, TX | Glossline",
-               f"Mobile car detailing in {n}, TX at your home or office. We bring water and power. Packages from $99.99, see prices and book online. 700+ five-star reviews.",
+               f"Mobile car detailing in {n}, TX at your home or office. We bring water and power. Packages from $125, see prices and book online. 700+ five-star reviews.",
                path, [crumbs])
     out += hero(f"Mobile car detailing in {n}, TX", "We come to you.", c["intro"], n, f'<a href="/">Home</a> / {e(n)}')
     out += coat_banner(n)
@@ -945,11 +953,11 @@ SERVICES = [
          go=("See interior prices", "#svc"), photo="lambo-interior", alt="Glossline technician detailing a car interior",
          lead="Crumbs, dust, stains and smells, gone. We clean every surface inside your car without you leaving home.",
          items=["Panels, dash and console dusted", "Compressed-air blowout of cupholders and crevices", "Full interior vacuum", "Seat shampoo (hot water extraction)", "Leather seats exfoliated", "Floor mats cleaned", "Interior windows"],
-         price="From $169.99", prices="$169.99 small car · $199.99 mid-size SUV · $239.99 3rd-row SUV / truck · $279.99 minivan",
-         extra="Add seat shampoo ($50), leather conditioner ($50) or pet hair removal (from $35). Want the outside too? The Deluxe Detail does both.",
+         price="From $315", prices="$315 small car · $325 mid-size SUV · $375 3rd-row SUV / truck · $400 minivan",
+         extra="Seat shampoo is included. Add leather conditioner ($50) or pet hair removal (from $35). Want the outside too? The Supreme Detail does both, shampoo included.",
          cta=("Book interior detailing", "#book"), ba=[("seat-tan", "Cloth seat, stain removal"), ("console-glossy", "Console and cupholders"), ("rear-bench", "Back seat shampoo")],
          faq=[("How much is an interior detail?", "The Mini Interior Detail is half the Interior Only price, starting at $157.50. Interior Only, our deep clean with seat shampoo included, is $315 for a small car, $325 for a mid-size SUV, $375 for a 3rd-row SUV or truck and $400 for a minivan."),
-              ("Can you get stains out of my seats?", "Yes. Add seat shampoo ($50) for deep extraction of cloth seats. Most stains and odors lift out."),
+              ("Can you get stains out of my seats?", "Yes. Interior Only includes seat shampoo, a deep hot water extraction of cloth seats. With other packages, add seat shampoo for $50. Most stains and odors lift out."),
               ("Do you clean leather?", "Yes. Leather seats are exfoliated in every interior detail. Add leather conditioner ($50) to keep them soft."),
               ("How long does an interior detail take?", "Most take 2 to 3 hours, depending on size and condition."),
               ("Do I need to be home?", "No. Leave the car unlocked or leave the keys where we agree, and we'll text you when it's done.")]),
