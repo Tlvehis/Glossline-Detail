@@ -24,7 +24,7 @@ PACKAGES = [
                 "Compressed-air blowout of cupholders and vents", "Floor mats cleaned", "Interior windows",
                 "UV protectant on the dash"]),
     dict(name="Wash & Wax", what="Exterior only. A premium hand wash finished with wax.",
-         prices=["119.99", "139.99", "169.99", "189.99"],
+         prices=["175", "200", "275", "300"],
          items=["Premium hand wash", "Spray wax", "Wheels and wheel wells detailed", "Tire shine", "Exterior windows", "Door jambs detailed"]),
     dict(name="Interior Only", what="Everything inside deep cleaned. No exterior work.",
          prices=["315", "325", "375", "400"],
