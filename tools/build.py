@@ -83,8 +83,8 @@ ADDONS = [
     dict(id="vomit", name="Throw-up cleanup", price=250, what="We clean it up and run an ozone machine to get rid of the odor.",
          no=["Wash & Wax"]),
 ]
-# Membership: (vehicle group, monthly plan price, every-2-weeks plan price, featured)
-PLANS = [("Cars & small SUVs", 109, 250, False), ("Tahoes & trucks", 129, 250, True), ("Minivans", 149, 250, False)]
+# Membership: one plan, 2 visits a month. (vehicle group, monthly price, featured)
+PLANS = [("Cars & sedans", 250, False), ("SUVs & trucks", 275, True), ("3rd-row SUVs & minivans", 300, False)]
 MEMBER_PERKS = [("Priority scheduling", "Members get first pick of times."),
                 ("15% off add-ons", "Every add-on, every visit."),
                 ("$99 sign-up fee", "One time, for the deeper first clean. Waived with the free coating offer."),
@@ -137,7 +137,7 @@ FAQS = [
      "$50 per visit for Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland, waived for 2+ vehicles. Nowhere else."),
     ("Do you offer same-day service?", "Yes, as a $30 add-on when a spot is open."),
     ("How does the membership work?",
-     "Monthly from $109, every 2 weeks $250 a month (any vehicle size). $99 one-time sign-up fee, 3-month minimum, then month to month. Members get priority scheduling and 15% off add-ons. Every 2 weeks with a 12-month commitment adds a free 5-year ceramic coating and waives the sign-up fee. Frequent cleaning also helps preserve the 5-year ceramic coating."),
+     "2 details a month (every 2 weeks): $250 a month for cars, $275 for SUVs and trucks, $300 for 3rd-row SUVs and minivans. $99 one-time sign-up fee, 3-month minimum, then month to month. Members get priority scheduling and 15% off add-ons. A 12-month commitment adds a free 5-year ceramic coating and waives the sign-up fee. Frequent cleaning also helps preserve the 5-year ceramic coating."),
     ("Is this still CarPlay Mobile Detailing?", "Yes. CarPlay Mobile Detailing is now Glossline. Same owner, same team, same standards."),
 ]
 
@@ -521,18 +521,17 @@ def coat_banner(place=None):
 </div></section>"""
 
 
-def membership(heading="Maintenance membership", lede="Stay clean all year. Pick how often we come."):
+def membership(heading="Maintenance membership", lede="2 details a month, every 2 weeks. Stay clean all year."):
     plans = "".join(f"""<article class="plan{' feat' if f else ''}"><span class="veh">{e(v)}</span>
-  <div class="price">$<b class="pn" data-plan="{m}|{w}">{m}</b><span>/month</span></div>
-  <span class="visits" data-visits="1 visit a month|2 visits a month">1 visit a month</span>
-  <span class="per" data-per="${m} a visit|about ${round(w / 2)} a visit">${m} a visit</span>
-  <a class="btn {'pri' if f else 'ink'} book-link" href="#book">Join the membership</a></article>""" for v, m, w, f in PLANS)
+  <div class="price">$<b class="pn">{w}</b><span>/month</span></div>
+  <span class="visits">2 details a month</span>
+  <span class="per">${("%.2f" % (w / 2)).replace(".00", "")} a visit</span>
+  <a class="btn {'pri' if f else 'ink'} book-link" href="#book">Join the membership</a></article>""" for v, w, f in PLANS)
     perks = "".join(f"<div><b>{e(t)}</b>{e(d)}</div>" for t, d in MEMBER_PERKS)
     return f"""<section class="band paper" id="membership"><div class="wrap">
   <div class="head split">
     <div style="display:grid;gap:14px"><span class="eyebrow">Membership</span><h2>{e(heading)}</h2>
       <p class="lede">{e(lede)}</p></div>
-    <div class="sizes freq" role="group" aria-label="How often"><button type="button" aria-pressed="true">Monthly</button><button type="button" aria-pressed="false">Every 2 weeks</button></div>
   </div>
   <div class="plans">{plans}</div>
   {coating_offer()}
@@ -896,7 +895,7 @@ def hood_page(h):
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": f"Mobile detailing in {t}", "item": SITE + path}]}
-    lo_m = min(m for _, m, _, _ in PLANS); lo_w = min(w for _, _, w, _ in PLANS)
+    lo_w = min(w for _, w, _ in PLANS)
     hfaq = [(("Do you detail cars at Tomball apartments?", "Yes. We detail in apartment parking lots and garages all over Tomball, with our own water and power. No travel fee.")
              if h.get("apts") else (f"Do you come to {t}?", f"Yes. We detail cars all over {n}, including {h['near']}." + ("" if h.get("fee_note") else " No travel fee."))),
             (f"How does the free ceramic coating work?",
@@ -906,7 +905,7 @@ def hood_page(h):
            "name": f"Mobile car detailing and maintenance membership in {t}, {h['city']}, TX", "provider": {"@id": SITE + "/#business"},
            "areaServed": {"@type": "Place", "name": f"{t}, {h['city']}, TX"}}
     out = head(f"Mobile Detailing in {t}, {h['city']} | Free Ceramic Coating with Membership | Glossline",
-               f"Mobile car detailing in {t}, {h['city']}, TX. Join the every-2-weeks membership and get a free 5-year ceramic coating. Monthly plans from ${lo_m}. 5.0 stars, 700+ reviews.",
+               f"Mobile car detailing in {t}, {h['city']}, TX. Join the every-2-weeks membership and get a free 5-year ceramic coating. Plans from ${lo_w} a month. 5.0 stars, 700+ reviews.",
                path, [crumbs, faq_ld(hfaq), svc])
     out += hero(f"Mobile detailing in {t}", h.get("h1", f"Free ceramic coating for {t} members."),
                 f"Join the every-2-weeks membership and we coat your car for free. From ${lo_w} a month for 2 visits.", n,
@@ -1118,8 +1117,7 @@ def llms_txt():
     L += ["", "## Service pages"] + [f"- {v['name']}: {SITE}/{v['slug']}/ ({v['prices']})" for v in SERVICES]
     L += ["", "## Add-ons"] + [f"- {a['name']}: ${a['price']}. {a['what']}" for a in ADDONS]
     L += ["", "## Maintenance membership",
-          "- Monthly (1 visit/month): " + " / ".join(f"${m} ({v})" for v, m, w, f in PLANS),
-          "- Every 2 weeks (2 visits/month): " + " / ".join(f"${w} ({v})" for v, m, w, f in PLANS),
+          "- 2 details a month (every 2 weeks): " + " / ".join(f"${w}/month ({v})" for v, w, f in PLANS),
           "- $99 one-time sign-up fee, priority scheduling, 15% off add-ons, 3-month minimum",
           "- Free 5-year ceramic coating with the every-2-weeks plan on a 12-month commitment (sign-up fee waived)",
           "", "## Pages", f"- Home: {SITE}/"] + [f"- Mobile car detailing in {c['name']}, TX: {SITE}/{c['slug']}/" for c in CITIES] + [f"- Mobile detailing and membership in {h.get('title', h['name'])}, {h['city']}: {SITE}/{h['slug']}/" for h in HOODS]
