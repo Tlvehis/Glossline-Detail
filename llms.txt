@@ -21,7 +21,7 @@
 
 ## Packages (starting prices: Small car / Mid-size SUV / 3rd-row SUV / truck / Minivan)
 - Express Detail: $125 / $130 / $137.50 / $150. A quick refresh inside and out for a car that's already in good shape. Includes: Quick dusting, Vacuum (trunk not included), Hand wash, Tire shine, Windows inside and out.
-- Mini Interior Detail: $157.50 / $162.50 / $187.50 / $200. An affordable inside-only clean to keep a daily driver fresh. Includes: Full vacuum, including under the seats, Dash, console and door panels wiped down, Compressed-air blowout of cupholders and vents, Floor mats cleaned, Interior windows, UV protectant on the dash.
+- Mini Interior Detail: $157.50 / $162.50 / $187.50 / $200. An affordable inside-only clean to keep a daily driver fresh. Includes: Full vacuum, including under the seats, Dash, console and door panels wiped down, Compressed-air blowout of cupholders and vents, Floor mats cleaned, Interior windows.
 - Wash & Wax: $175 / $200 / $275 / $300. Exterior only. A premium hand wash finished with wax. Includes: Premium hand wash, Spray wax, Wheels and wheel wells detailed, Tire shine, Exterior windows, Door jambs detailed.
 - Interior Only: $315 / $325 / $375 / $400. Everything inside deep cleaned. No exterior work. Includes: Panels, dash and console dusted, Compressed-air blowout of cupholders and crevices, Full interior vacuum, Seat shampoo (hot water extraction), Leather seats exfoliated, Floor mats cleaned, Interior windows.
 - Essential Detail: $250 / $260 / $275 / $300. Our popular inside-and-out detail for a car that needs a real clean. Includes: Full vacuum, including tight spaces, All interior surfaces cleaned, Cupholders, vents and console detailed, Premium hand wash, Bug removal, Spray wax, Windows inside and out, Tire shine.
@@ -36,17 +36,8 @@
 - Fleet detailing: https://www.glosslinetx.com/fleet-detailing/ (Pricing depends on the number of vehicles, their size and how often we come.)
 
 ## Add-ons
-- Seat shampoo: $50. Deep extraction of the seats to lift stains and odors.
 - Light pet hair removal: $35. For a little fur on the seats and carpet.
 - Heavy pet hair removal: $75. For fur that's woven deep into carpets and seats.
-- Headliner & sun visors: $20. The roof liner and visors gently cleaned.
-- Clay bar: $50. Pulls bonded grime out of the paint so it feels smooth.
-- Hand wax: $50. A hand-applied wax for deeper, longer-lasting shine.
-- Leather conditioner: $50. Conditions leather seats to keep them soft and stop cracking.
-- My car is a hot mess: $50. Extra time for heavy trash, crumbs, sand or clutter.
-- Same-day detailing: $30. Need it today? We'll fit you in the same day when a spot is open.
-- Dirty door jambs: $15. Built-up dirt cleaned out of the door jambs.
-- Bug removal: $10. Bugs and splatter removed from the bumper, hood, mirrors and windshield.
 - Excessive sand removal: $100. Beach or ballfield sand worked out of the carpets, seats and crevices.
 - My seats are heavily stained: $100. Extra extraction for badly stained cloth seats. Text us photos first.
 - Heavy headliner stains: $100. Extra time on a badly stained headliner.
@@ -128,7 +119,7 @@
 - Q: Is there a travel fee?
   A: $50 per visit for Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland, waived for 2+ vehicles. Nowhere else.
 - Q: Do you offer same-day service?
-  A: Yes, as a $30 add-on when a spot is open.
+  A: Yes, when a spot is open. Text us and we'll fit you in if we can.
 - Q: How does the membership work?
   A: 2 details a month (every 2 weeks): $250 a month for cars, $275 for SUVs and trucks, $300 for 3rd-row SUVs and minivans. $99 one-time sign-up fee, 3-month minimum, then month to month. Members get priority scheduling and 15% off add-ons. A 12-month commitment adds a free 5-year ceramic coating and waives the sign-up fee. Frequent cleaning also helps preserve the 5-year ceramic coating.
 - Q: Is this still CarPlay Mobile Detailing?
