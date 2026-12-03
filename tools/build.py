@@ -16,7 +16,7 @@ SIZES = ["Small car", "Mid-size SUV", "3rd-row SUV / truck", "Minivan"]
 # The four packages, in the order shown on the site.
 PACKAGES = [
     dict(name="Express Detail", what="A quick refresh inside and out for a car that's already in good shape.",
-         prices=["125", "137.50", "150", "162.50"],
+         prices=["125", "130", "137.50", "150"],
          items=["Quick dusting", "Vacuum (trunk not included)", "Hand wash", "Tire shine", "Windows inside and out"]),
     dict(name="Mini Interior Detail", what="An affordable inside-only clean to keep a daily driver fresh.",
          prices=["157.50", "162.50", "187.50", "200"],
@@ -31,7 +31,7 @@ PACKAGES = [
          items=["Panels, dash and console dusted", "Compressed-air blowout of cupholders and crevices",
                 "Full interior vacuum", "Seat shampoo (hot water extraction)", "Leather seats exfoliated", "Floor mats cleaned", "Interior windows"]),
     dict(name="Essential Detail", what="Our popular inside-and-out detail for a car that needs a real clean.",
-         prices=["250", "275", "300", "325"],
+         prices=["250", "260", "275", "300"],
          items=["Full vacuum, including tight spaces", "All interior surfaces cleaned", "Cupholders, vents and console detailed",
                 "Premium hand wash", "Bug removal", "Spray wax", "Windows inside and out", "Tire shine"]),
     dict(name="Deluxe Detail", what="Our full detail inside and out, finished with spray wax and tire shine.",
