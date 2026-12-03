@@ -29,7 +29,7 @@ PACKAGES = [
     dict(name="Interior Only", what="Everything inside deep cleaned. No exterior work.",
          prices=["315", "325", "375", "400"],
          items=["Panels, dash and console dusted", "Compressed-air blowout of cupholders and crevices",
-                "Full interior vacuum", "Leather seats exfoliated", "Floor mats cleaned", "Interior windows"]),
+                "Full interior vacuum", "Seat shampoo (hot water extraction)", "Leather seats exfoliated", "Floor mats cleaned", "Interior windows"]),
     dict(name="Deluxe Detail", what="Our full detail inside and out, finished with spray wax and tire shine.",
          prices=["300", "325", "375", "400"], feat="Most booked",
          items=["Full vacuum, including under the seats", "Cracks, crevices and cupholders detailed",
@@ -42,7 +42,7 @@ PACKAGES = [
 # "group": only one add-on per group can be picked.
 ADDONS = [
     dict(id="shampoo", name="Seat shampoo", price=50, what="Deep extraction of the seats to lift stains and odors.",
-         no=["Wash & Wax"]),
+         no=["Wash & Wax"], inc=["Interior Only"]),
     dict(id="pet-light", name="Light pet hair removal", price=35, what="For a little fur on the seats and carpet.",
          no=["Wash & Wax"], group="pet"),
     dict(id="pet-heavy", name="Heavy pet hair removal", price=75, what="For fur that's woven deep into carpets and seats.",
@@ -76,7 +76,7 @@ ADDONS = [
          no=["Wash & Wax"]),
 ]
 # Membership: (vehicle group, monthly plan price, every-2-weeks plan price, featured)
-PLANS = [("Cars & small SUVs", 109, 199, False), ("Tahoes & trucks", 129, 229, True), ("Minivans", 149, 259, False)]
+PLANS = [("Cars & small SUVs", 109, 250, False), ("Tahoes & trucks", 129, 250, True), ("Minivans", 149, 250, False)]
 MEMBER_PERKS = [("Priority scheduling", "Members get first pick of times."),
                 ("15% off add-ons", "Every add-on, every visit."),
                 ("$99 sign-up fee", "One time, for the deeper first clean. Waived with the free coating offer."),
@@ -128,7 +128,7 @@ FAQS = [
      "$50 per visit for Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland, waived for 2+ vehicles. Nowhere else."),
     ("Do you offer same-day service?", "Yes, as a $30 add-on when a spot is open."),
     ("How does the membership work?",
-     "Monthly from $109, every 2 weeks from $199, by vehicle size. $99 one-time sign-up fee, 3-month minimum, then month to month. Members get priority scheduling and 15% off add-ons. Every 2 weeks with a 12-month commitment adds a free 5-year ceramic coating and waives the sign-up fee."),
+     "Monthly from $109, every 2 weeks $250 a month (any vehicle size). $99 one-time sign-up fee, 3-month minimum, then month to month. Members get priority scheduling and 15% off add-ons. Every 2 weeks with a 12-month commitment adds a free 5-year ceramic coating and waives the sign-up fee."),
     ("Is this still CarPlay Mobile Detailing?", "Yes. CarPlay Mobile Detailing is now Glossline. Same owner, same team, same standards."),
 ]
 
@@ -940,15 +940,15 @@ SERVICES = [
               ("Can you coat my car at home?", "Yes. We bring water and power and do the whole job in your driveway or garage.")]),
     dict(slug="interior-detailing", name="Interior detailing", kicker="Mobile interior detailing",
          title="Mobile Interior Car Detailing in Houston, Tomball & Spring | Glossline",
-         desc="Mobile interior car detailing at your home or office: full vacuum, dash and console, leather, mats and windows. From $169.99. Seat shampoo $50. 700+ five-star reviews.",
-         h1="Interior detailing that feels new again.", sub="Every surface inside, deep cleaned at your home or office. From $169.99.",
+         desc="Mobile interior car detailing at your home or office: seat shampoo, full vacuum, dash and console, leather, mats and windows. Mini Interior from $129.99, full Interior Only from $315. 700+ five-star reviews.",
+         h1="Interior detailing that feels new again.", sub="Every surface inside, deep cleaned at your home or office. Mini Interior from $129.99.",
          go=("See interior prices", "#svc"), photo="lambo-interior", alt="Glossline technician detailing a car interior",
          lead="Crumbs, dust, stains and smells, gone. We clean every surface inside your car without you leaving home.",
-         items=["Panels, dash and console dusted", "Compressed-air blowout of cupholders and crevices", "Full interior vacuum", "Leather seats exfoliated", "Floor mats cleaned", "Interior windows"],
+         items=["Panels, dash and console dusted", "Compressed-air blowout of cupholders and crevices", "Full interior vacuum", "Seat shampoo (hot water extraction)", "Leather seats exfoliated", "Floor mats cleaned", "Interior windows"],
          price="From $169.99", prices="$169.99 small car · $199.99 mid-size SUV · $239.99 3rd-row SUV / truck · $279.99 minivan",
          extra="Add seat shampoo ($50), leather conditioner ($50) or pet hair removal (from $35). Want the outside too? The Deluxe Detail does both.",
          cta=("Book interior detailing", "#book"), ba=[("seat-tan", "Cloth seat, stain removal"), ("console-glossy", "Console and cupholders"), ("rear-bench", "Back seat shampoo")],
-         faq=[("How much is an interior detail?", "Interior Only starts at $169.99 for a small car, $199.99 for a mid-size SUV, $239.99 for a 3rd-row SUV or truck and $279.99 for a minivan."),
+         faq=[("How much is an interior detail?", "The Mini Interior Detail starts at $129.99. Interior Only, our deep clean with seat shampoo included, is $315 for a small car, $325 for a mid-size SUV, $375 for a 3rd-row SUV or truck and $400 for a minivan."),
               ("Can you get stains out of my seats?", "Yes. Add seat shampoo ($50) for deep extraction of cloth seats. Most stains and odors lift out."),
               ("Do you clean leather?", "Yes. Leather seats are exfoliated in every interior detail. Add leather conditioner ($50) to keep them soft."),
               ("How long does an interior detail take?", "Most take 2 to 3 hours, depending on size and condition."),

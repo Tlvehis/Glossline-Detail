@@ -23,7 +23,7 @@
 - Express Detail: $99.99 / $119.99 / $139.99 / $159.99. A quick refresh inside and out for a car that's already in good shape. Includes: Quick dusting, Vacuum (trunk not included), Hand wash, Tire shine, Windows inside and out.
 - Mini Interior Detail: $129.99 / $149.99 / $169.99 / $189.99. An affordable inside-only clean to keep a daily driver fresh. Includes: Full vacuum, including under the seats, Dash, console and door panels wiped down, Compressed-air blowout of cupholders and vents, Floor mats cleaned, Interior windows, UV protectant on the dash.
 - Wash & Wax: $175 / $200 / $275 / $300. Exterior only. A premium hand wash finished with wax. Includes: Premium hand wash, Spray wax, Wheels and wheel wells detailed, Tire shine, Exterior windows, Door jambs detailed.
-- Interior Only: $315 / $325 / $375 / $400. Everything inside deep cleaned. No exterior work. Includes: Panels, dash and console dusted, Compressed-air blowout of cupholders and crevices, Full interior vacuum, Leather seats exfoliated, Floor mats cleaned, Interior windows.
+- Interior Only: $315 / $325 / $375 / $400. Everything inside deep cleaned. No exterior work. Includes: Panels, dash and console dusted, Compressed-air blowout of cupholders and crevices, Full interior vacuum, Seat shampoo (hot water extraction), Leather seats exfoliated, Floor mats cleaned, Interior windows.
 - Deluxe Detail: $300 / $325 / $375 / $400. Our full detail inside and out, finished with spray wax and tire shine. Includes: Full vacuum, including under the seats, Cracks, crevices and cupholders detailed, Dash, console, door panels and glove box cleaned, Leather seats and steering wheel exfoliated, Headliner and sun visor stains removed, Floor mats and weather-tech mats cleaned and conditioned, Windows inside and out, Premium hand wash, Bug and grime removal, Door jambs and gas cap cleaned, Spray wax, Tire shine, Final touch-up inspection.
 - Driveway Wash (only within 5 miles of our shop at 11424 Spring Cypress Rd, Unit A3, Tomball, TX 77377): $59 any size. Hand wash, spray wax, wheels cleaned, tire shine, exterior windows. Bug removal +$10. https://www.glosslinetx.com/exterior-wash/
 
@@ -54,7 +54,7 @@
 
 ## Maintenance membership
 - Monthly (1 visit/month): $109 (Cars & small SUVs) / $129 (Tahoes & trucks) / $149 (Minivans)
-- Every 2 weeks (2 visits/month): $199 (Cars & small SUVs) / $229 (Tahoes & trucks) / $259 (Minivans)
+- Every 2 weeks (2 visits/month): $250 (Cars & small SUVs) / $250 (Tahoes & trucks) / $250 (Minivans)
 - $99 one-time sign-up fee, priority scheduling, 15% off add-ons, 3-month minimum
 - Free 5-year ceramic coating with the every-2-weeks plan on a 12-month commitment (sign-up fee waived)
 
@@ -129,6 +129,6 @@
 - Q: Do you offer same-day service?
   A: Yes, as a $30 add-on when a spot is open.
 - Q: How does the membership work?
-  A: Monthly from $109, every 2 weeks from $199, by vehicle size. $99 one-time sign-up fee, 3-month minimum, then month to month. Members get priority scheduling and 15% off add-ons. Every 2 weeks with a 12-month commitment adds a free 5-year ceramic coating and waives the sign-up fee.
+  A: Monthly from $109, every 2 weeks $250 a month (any vehicle size). $99 one-time sign-up fee, 3-month minimum, then month to month. Members get priority scheduling and 15% off add-ons. Every 2 weeks with a 12-month commitment adds a free 5-year ceramic coating and waives the sign-up fee.
 - Q: Is this still CarPlay Mobile Detailing?
   A: Yes. CarPlay Mobile Detailing is now Glossline. Same owner, same team, same standards.
