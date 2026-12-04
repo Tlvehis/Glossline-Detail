@@ -1113,7 +1113,7 @@ SERVICES = [
          title="Driveway & Sidewalk Pressure Washing in Tomball, Spring & Cypress | Glossline",
          desc="Driveway, sidewalk and patio pressure washing with a surface cleaner: oil, mildew and dirt lifted, edges and joints rinsed. 2-car driveway $225, 3-car $299. Instant quote or custom quote.",
          h1="Driveways that look brand new.", sub="Driveways, sidewalks and patios surface-cleaned and rinsed. 2-car driveway $225.",
-         go=("Get my price", "#calc"), photo="pressure-washing-illustration", alt="Illustration of a driveway being cleaned with a surface cleaner, half dirty and half clean",
+         go=("Get my price", "#calc"), photo="", alt="",
          lead="Mildew, tire marks, oil spots and dirt make concrete look old. We pre-treat, clean with a rotary surface cleaner for an even, streak-free finish, then rinse the edges and joints.",
          items=["Oil and rust spots pre-treated", "Rotary surface cleaner for even, no-stripe results", "Edges, joints and curbs detailed", "Mildew and algae treated", "Full rinse and cleanup"],
          price="2-car driveway $225", prices="2-car driveway $225 · 3-car driveway $299 · Front sidewalk and walkway $99 · Patio or pool deck from $175 · Large or custom areas $0.40 per sq ft · $199 minimum",
