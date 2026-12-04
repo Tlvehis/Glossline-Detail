@@ -353,7 +353,7 @@ GIFT_URL = "https://app.urable.com/virtual-shop/HjsLaeZbSEwOreS89EKc/T8lMlb1LsTJ
 def menu_panel():
     svc = [("/#packages", "Prices &amp; packages"), ("/#membership", "Membership"), ("/ceramic-coating/", "Ceramic coating"),
            ("/interior-detailing/", "Interior detailing"), ("/pet-hair-removal/", "Pet hair removal"), ("/exterior-wash/", "$59 Driveway Wash"),
-           ("/semi-truck-interior/", "Semi truck interior"), ("/fleet-detailing/", "Fleet detailing"), ("/engine-bay-cleaning/", "Engine bay cleaning"), ("/upholstery-cleaning/", "Couch &amp; upholstery"), ("/window-tint-removal/", "Window tint removal"), ("/rv-detailing/", "RV detailing"), ("/heavy-equipment-detailing/", "Heavy equipment"), ("/pressure-washing/", "Pressure washing")]
+           ("/semi-truck-interior/", "Semi truck interior"), ("/fleet-detailing/", "Fleet detailing"), ("/engine-bay-cleaning/", "Engine bay cleaning"), ("/headlight-restoration/", "Headlight restoration"), ("/golf-cart-atv-detailing/", "Golf cart &amp; ATV"), ("/upholstery-cleaning/", "Couch &amp; upholstery"), ("/window-tint-removal/", "Window tint removal"), ("/rv-detailing/", "RV detailing"), ("/heavy-equipment-detailing/", "Heavy equipment"), ("/pressure-washing/", "Pressure washing")]
     more = [("/gift-cards/", "Gift cards"), ("/#quote", "Get a quote"), ("/#reviews", "Reviews"), ("/#work", "Our work"), ("/#area", "Service areas map")]
     col = lambda t, items: f'<div class="mcol"><p class="mh">{t}</p>' + "".join(f'<a href="{h}">{n}</a>' for h, n in items) + "</div>"
     areas = [(f"/{c['slug']}/", e(c["name"])) for c in CITIES]
@@ -1049,6 +1049,34 @@ SERVICES = [
               ("Is it safe to wash my engine?", "Yes, when it's done right. We cover the alternator, fuse box and air intake, use low pressure and dry everything with compressed air."),
               ("Can I add it to a detail?", "Yes. It's available as an add-on with any package when you book online."),
               ("Do you do it at my home?", "Yes. We bring our own water and power.")]),
+    dict(slug="golf-cart-atv-detailing", name="Golf cart, ATV & side-by-side", kicker="Powersports detailing",
+         title="Golf Cart, ATV & Side-by-Side Detailing in Houston, Tomball & Spring | Glossline",
+         desc="Mobile golf cart, 4-wheeler and side-by-side (UTV) detailing at your home: mud removed, seats and dash cleaned, plastics dressed. Golf cart $99, ATV $125, side-by-side $175.",
+         h1="Mud off. Shine back.", sub="Golf carts, 4-wheelers and side-by-sides detailed at your home. Golf cart $99, ATV $125, side-by-side $175.",
+         go=("See powersports prices", "#svc"), photo="utv-canam", alt="A muddy Can-Am side-by-side before a Glossline powersports detail",
+         lead="Mud, clay and dust get packed into every corner of a cart or UTV. We foam and rinse the body, frame and wheels, clean the seats and dash, and dress the plastics so it looks right again.",
+         items=["Foam wash of the body, frame and wheel wells", "Caked mud and clay removed from the undercarriage", "Wheels and tires cleaned and dressed", "Seats, floor and dash wiped down and cleaned", "Plastics and trim dressed with UV protectant", "Windshield and roof cleaned"],
+         price="From $99", prices="Golf cart $99 · 4-wheeler / ATV $125 · Side-by-side / UTV $175 · Heavy mud +$50 · Add a vehicle detail the same visit and save $20",
+         extra="Bring it out to the driveway and we bring our own water and power. Lifted or 4-seat side-by-sides with heavy clay may cost more; text us a photo.",
+         cta=("Book a powersports detail", "#book"),
+         faq=[("How much is a golf cart detail?", "A golf cart detail is $99. A 4-wheeler is $125 and a side-by-side is $175. Heavy mud adds $50."),
+              ("Do you come to my home?", "Yes. We bring our own water and power, so we just need driveway space."),
+              ("Can you clean my cart and my car on the same visit?", "Yes. Add a vehicle detail on the same visit and we take $20 off."),
+              ("Do you clean very muddy side-by-sides?", "Yes. Heavy mud and clay adds $50. Text us a photo if it's extreme.")]),
+    dict(slug="headlight-restoration", name="Headlight restoration", kicker="Headlight restoration",
+         title="Headlight Restoration in Houston, Tomball & Cypress | $125 a Pair | Glossline",
+         desc="Mobile headlight restoration at your home: yellow, foggy headlights wet-sanded, polished and UV sealed. $125 for the pair. 700+ five-star reviews.",
+         h1="Clear headlights again.", sub="Yellow, foggy headlights sanded, polished and UV sealed at your home. $125 for the pair.",
+         go=("See headlight pricing", "#svc"), photo="", alt="",
+         lead="Sun turns headlight lenses yellow and cloudy, which cuts how far you can see at night. We remove the damaged layer, polish the lens clear and seal it so it stays that way.",
+         items=["Paint and trim taped off", "Oxidized layer wet-sanded off", "Lens machine-polished clear", "UV-protective sealant applied", "Done at your home or office in about an hour"],
+         price="$125 a pair", prices="Headlight restoration $125 for the pair · Add it to any detail when you book",
+         extra="Restoration fixes outside haze and yellowing. Moisture or damage inside the lens can't be fixed by polishing.",
+         cta=("Book headlight restoration", "#book"),
+         faq=[("How much is headlight restoration?", "$125 for both headlights."),
+              ("How long does it last?", "We finish with a UV sealant so the lenses stay clear much longer than a quick polish."),
+              ("Can you fix fog inside the headlight?", "No. Restoration fixes the outside of the lens. Moisture inside means the seal has failed."),
+              ("Can I add it to a detail?", "Yes. Add it to any package when you book.")]),
     dict(slug="upholstery-cleaning", name="Couch & upholstery cleaning", kicker="In-home upholstery cleaning",
          title="Couch & Upholstery Cleaning at Your Home in Houston, Tomball & Spring | Glossline",
          desc="Couch, sectional, chair and carpeted stair cleaning at your home with hot water extraction. Sofa from $150, loveseat $110, sectional from $250, stairs included with a couch. 700+ five-star reviews.",
@@ -1216,7 +1244,7 @@ def service_page(v):
         out += membership("Get the coating free", "Join every 2 weeks for 12 months and we coat your car for free.")
     elif v["slug"] in ("fleet-detailing", "rv-detailing", "heavy-equipment-detailing", "pressure-washing"):
         out += quote()
-    elif v["slug"] in ("upholstery-cleaning", "window-tint-removal", "engine-bay-cleaning"):
+    elif v["slug"] in ("upholstery-cleaning", "window-tint-removal", "engine-bay-cleaning", "headlight-restoration", "golf-cart-atv-detailing"):
         pass
     else:
         out += packages(f"{v['name']} prices")
