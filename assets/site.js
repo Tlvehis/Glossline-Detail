@@ -5,7 +5,7 @@ const INSTAGRAM = "glosslinetx"; // handle without the @
 /* ================================== */
 
 /* Meta Pixel events (base code + PageView are in each page's <head>) */
-function gcontact() { try { if (window.gtag) window.gtag("event", "conversion", { send_to: "AW-17873053982/UfN3CLWkx-4bEJ7SxMpC" }); } catch (e) {} }
+function gcontact() { try { if (window.gtag) window.gtag("event", "conversion", { send_to: "AW-17873053982/UfN3CLWkx-4bEJ7SxMpC", transport_type: "beacon" }); } catch (e) {} }
 function gconv() { try { if (window.gtag) window.gtag("event", "conversion", { send_to: "AW-17873053982/w9jrCNjpvsQdEJ7SxMpC" }); } catch (e) {} }
 function track(ev, params) { try { if (window.fbq) window.fbq("track", ev, params || {}); } catch (e) {} }
 
