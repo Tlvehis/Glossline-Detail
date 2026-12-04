@@ -353,7 +353,7 @@ GIFT_URL = "https://app.urable.com/virtual-shop/HjsLaeZbSEwOreS89EKc/T8lMlb1LsTJ
 def menu_panel():
     svc = [("/#packages", "Prices &amp; packages"), ("/#membership", "Membership"), ("/ceramic-coating/", "Ceramic coating"),
            ("/interior-detailing/", "Interior detailing"), ("/pet-hair-removal/", "Pet hair removal"), ("/exterior-wash/", "$59 Driveway Wash"),
-           ("/semi-truck-interior/", "Semi truck interior"), ("/fleet-detailing/", "Fleet detailing"), ("/engine-bay-cleaning/", "Engine bay cleaning"), ("/headlight-restoration/", "Headlight restoration"), ("/golf-cart-atv-detailing/", "Golf cart &amp; ATV"), ("/upholstery-cleaning/", "Couch &amp; upholstery"), ("/window-tint-removal/", "Window tint removal"), ("/rv-detailing/", "RV detailing"), ("/heavy-equipment-detailing/", "Heavy equipment"), ("/pressure-washing/", "Pressure washing")]
+           ("/semi-truck-interior/", "Semi truck interior"), ("/fleet-detailing/", "Fleet detailing"), ("/commercial-vehicle-detailing/", "Commercial vans &amp; trucks"), ("/engine-bay-cleaning/", "Engine bay cleaning"), ("/headlight-restoration/", "Headlight restoration"), ("/golf-cart-atv-detailing/", "Golf cart &amp; ATV"), ("/upholstery-cleaning/", "Couch &amp; upholstery"), ("/window-tint-removal/", "Window tint removal"), ("/rv-detailing/", "RV detailing"), ("/heavy-equipment-detailing/", "Heavy equipment"), ("/pressure-washing/", "Pressure washing")]
     more = [("/gift-cards/", "Gift cards"), ("/#quote", "Get a quote"), ("/#reviews", "Reviews"), ("/#work", "Our work"), ("/#area", "Service areas map")]
     col = lambda t, items: f'<div class="mcol"><p class="mh">{t}</p>' + "".join(f'<a href="{h}">{n}</a>' for h, n in items) + "</div>"
     areas = [(f"/{c['slug']}/", e(c["name"])) for c in CITIES]
@@ -1035,6 +1035,22 @@ SERVICES = [
               ("How much does fleet detailing cost?", "It depends on the number of vehicles, their size and how often we come. Send a quote request and we'll reply, usually the same day."),
               ("Can you set up a regular schedule?", "Yes. Weekly, every 2 weeks or monthly, whatever keeps your fleet clean."),
               ("Do you detail dealer and rental lots?", "Yes. Send us the number of vehicles and what they need.")]),
+    dict(slug="commercial-vehicle-detailing", name="Commercial van, truck & car detailing", kicker="Commercial vehicle detailing",
+         title="Commercial Van, Truck & Car Detailing in Houston, Tomball & Spring | Glossline",
+         desc="Mobile detailing for work vans, box and utility trucks, shuttles, wrapped vehicles and company cars at your shop or yard. Wrap-safe washing, interiors cleaned out. Book one or get a fleet quote.",
+         h1="Your work vehicle is your billboard.", sub="Work vans, trucks, shuttles and company cars detailed at your shop or yard. Wrap-safe, with our own water and power.",
+         go=("Get a commercial quote", "#quote"), photo="com-wrapped-shuttle", alt="A company-wrapped shuttle bus after a Glossline commercial detail",
+         gallery=[("com-sprinters", "Two Mercedes Sprinter vans detailed on site"), ("com-shuttle-fleet", "A row of company shuttles washed at the lot"), ("com-wrapped-carts", "Company-wrapped electric shuttles after a wash"), ("com-wrapped-transit", "A wrapped Ford Transit work van after a detail"), ("com-wrapped-van-kia", "A wrapped company van and car detailed together"), ("com-black-sprinter", "A black Sprinter passenger van after an interior and exterior detail"), ("com-transit-highroof", "A white high-roof Ford Transit after a wash"), ("com-utility-van", "A white utility body service truck after a detail"), ("fleet-wrapped-truck", "A company-wrapped Chevy work truck after a detail")],
+         lead="Customers see your vehicle before they meet your crew. We wash wraps and logos safely by hand, clean out cabs and cargo areas, and keep work vans, trucks and company cars looking sharp without pulling them off the road for long.",
+         items=["Work vans: cargo, high-roof Transits, Sprinters and ProMasters", "Utility body, box and service trucks", "Shuttles and passenger vans", "Company cars and pickups", "Wrap-safe hand wash: no harsh brushes, no high pressure on edges", "Cabs vacuumed and wiped down, cargo areas swept and rinsed", "One vehicle or the whole fleet, on a schedule or one time"],
+         price="Book or quote", prices="Single vehicles book online by size. Wrapped vans, shuttles and multiple vehicles get a custom quote, usually the same day.",
+         extra="We work at your shop, yard or job site with our own water and power, early mornings included, so vehicles are ready when your crew rolls out.",
+         cta=("Get a commercial quote", "#quote"),
+         faq=[("Do you wash wrapped vehicles?", "Yes. We hand wash wraps with pH-neutral soap and keep high pressure away from the edges so they don't lift."),
+              ("Can you come before my crew leaves?", "Yes. We can start early at your shop or yard so vehicles are clean before the workday."),
+              ("Do you clean out cargo areas?", "Yes. We sweep, wipe and rinse cargo areas and clean the cab inside."),
+              ("How much does it cost?", "Single vehicles can be booked online by size. Wrapped vans, shuttles and multiple vehicles get a custom quote, usually the same day."),
+              ("Do you do recurring service?", "Yes. Weekly, every 2 weeks or monthly, with one invoice for all your vehicles.")]),
     dict(slug="engine-bay-cleaning", name="Engine bay cleaning", kicker="Engine bay detailing",
          title="Engine Bay Cleaning in Houston, Tomball & Cypress | From $100 | Glossline",
          desc="Mobile engine bay cleaning and detailing at your home: degrease, safe rinse, dress plastics and hoses. From $100, or add it to any detail. 700+ five-star reviews.",
@@ -1242,6 +1258,8 @@ def service_page(v):
     out += review_cards(offset=[x["slug"] for x in SERVICES].index(v["slug"]) + 1)
     if v["slug"] == "ceramic-coating":
         out += membership("Get the coating free", "Join every 2 weeks for 12 months and we coat your car for free.")
+    elif v["slug"] == "commercial-vehicle-detailing":
+        out += packages("Single vehicle prices") + quote()
     elif v["slug"] in ("fleet-detailing", "rv-detailing", "heavy-equipment-detailing", "pressure-washing"):
         out += quote()
     elif v["slug"] in ("upholstery-cleaning", "window-tint-removal", "engine-bay-cleaning", "headlight-restoration", "golf-cart-atv-detailing"):
