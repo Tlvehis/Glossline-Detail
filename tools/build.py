@@ -1151,7 +1151,7 @@ def semi_page():
   <div class="sh-l"><div class="crumbs"><a href="/">Home</a> / Semi truck interior</div>
     <h1><span class="h1k">Semi truck interior detail</span>Your cab and sleeper, like new.</h1>
     <p class="sh-sub">Fridge, microwave, bunk, cabinets, floors and dash, all cleaned where your truck is parked. ${SEMI['price']} for the interior.</p>
-    <div class="ctas"><a class="btn pri" data-phone="sms" href="#">Text us to book</a><a class="btn line" data-phone="tel" href="#">Call <span class="num"></span></a></div>
+    <div class="ctas"><a class="btn pri book-link" href="#book">Book online</a><a class="btn line" data-phone="sms" href="#">Text us</a><a class="btn line" data-phone="tel" href="#">Call <span class="num"></span></a></div>
     <p class="grate"><span class="rstars">{STAR*5}</span><b>5.0</b> from 700+ Google reviews · You pay after</p>
   </div>
   <div class="sh-r"><img src="/img/work/semi-cab-1200.webp" srcset="/img/work/semi-cab-700.webp 700w, /img/work/semi-cab-1200.webp 1200w" sizes="(max-width:800px) 100vw, 50vw" alt="A clean Freightliner semi truck cab after a Glossline interior detail: dash, steering wheel, seat and floor mat" width="1200" height="750" fetchpriority="high"></div>
@@ -1164,12 +1164,14 @@ def semi_page():
     <ul class="mlist">{inc}</ul>
     <p class="feeline">Very heavy jobs (lots of trash, mold or spills) may cost more. Text us photos and we'll confirm your price before we start.</p>
     <p>Running more than one truck? Ask about <a href="/fleet-detailing/">fleet pricing</a>.</p>
-    <div class="ctas"><a class="btn pri" data-phone="sms" href="#">Text us photos to book</a><a class="btn line" href="#quote">Get a quote online</a></div>
+    <div class="ctas"><a class="btn pri book-link" href="#book">Book online now</a><a class="btn line" data-phone="sms" href="#">Text us photos</a></div>
+    <p class="feeline">Booking online? Pick <b>Interior only</b>, then <b>Semi Truck Interior Detail</b>.</p>
   </div>
   <img src="/img/work/tech-windshield.webp" alt="A Glossline technician hand-drying a truck windshield" loading="lazy" width="960" height="715">
 </div></section>
 """
-    out += review_cards() + why() + steps() + quote() + faq(SEMI_FAQ) + foot()
+    out += review_cards() + why() + steps() + quote() + faq(SEMI_FAQ)
+    out += book(f"Book your ${SEMI['price']} semi truck interior online in about a minute. Pick Interior only, then Semi Truck Interior Detail.") + foot()
     return out
 
 
