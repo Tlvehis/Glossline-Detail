@@ -1167,7 +1167,7 @@ def semi_page():
     <div class="ctas"><a class="btn pri book-link" href="#book">Book online now</a><a class="btn line" data-phone="sms" href="#">Text us photos</a></div>
     <p class="feeline">Booking online? Pick <b>Interior only</b>, then <b>Semi Truck Interior Detail</b>.</p>
   </div>
-  <img src="/img/work/tech-windshield.webp" alt="A Glossline technician hand-drying a truck windshield" loading="lazy" width="960" height="715">
+  <img src="/img/work/semi-peterbilt-1200.webp" srcset="/img/work/semi-peterbilt-700.webp 700w, /img/work/semi-peterbilt-1200.webp 1200w" sizes="(max-width:800px) 100vw, 50vw" alt="A white Peterbilt semi truck at a truck yard, ready for a Glossline interior detail" loading="lazy" width="1200" height="900">
 </div></section>
 """
     out += review_cards() + why() + steps() + quote() + faq(SEMI_FAQ)
