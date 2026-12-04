@@ -554,3 +554,11 @@ nav .logo small{color:var(--mute)}
 .extlink a{color:#0b5cd5;text-decoration:none}
 .glic{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:14px;color:var(--ink)}
 .glic svg{width:16px;height:16px;color:#1a7fb8;flex:0 0 auto}
+/* Recent work gallery */
+.wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(220px,28vw,380px);gap:12px}
+.wk-i{margin:0;overflow:hidden;border-radius:14px;background:#e9edf1}
+.wk-i img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.wk-i:hover img{transform:scale(1.03)}
+.wk-i.big{grid-column:span 2}
+@media(max-width:700px){.wk{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(180px,58vw,300px);gap:8px}.wk-i.big{grid-column:span 2}}
+@media(prefers-reduced-motion:reduce){.wk-i img{transition:none}}
