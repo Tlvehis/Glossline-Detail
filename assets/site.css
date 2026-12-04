@@ -631,3 +631,13 @@ nav .logo small{color:var(--mute)}
 @media(max-width:800px){.shero .sh-r .gc-hero{display:grid}}
 @media(max-width:600px){.gcards{grid-template-columns:1fr 1fr;gap:10px}.gcard{padding:14px;gap:8px}.gcard b{font-size:26px}.gc-custom{grid-column:1/-1;aspect-ratio:3.2}.gc-brand{font-size:13px}}
 body:has(nav details.menu[open]) .mbar{display:none}
+.pbox{background:var(--blk);color:var(--wht);border-radius:16px;padding:28px 26px}
+.pbox .mh{color:var(--blue);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;margin:0 0 10px}
+.pbox p{margin:0;padding:12px 0;border-bottom:1px solid #263040;font-weight:600}
+.pbox p:last-child{border-bottom:0}
+.calc .calc-out{margin-top:18px;background:var(--blk);color:var(--wht);border-radius:14px;padding:20px 22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.calc .calc-out span{color:var(--mute-d);font-size:14px;width:100%}
+.calc .calc-out b{font-size:40px;line-height:1.1;color:var(--blue)}
+.calc .calc-out small{color:var(--mute-d)}
+.qchk{display:flex;align-items:center;gap:10px;font-weight:600;padding-top:28px}
+.qchk input{width:20px;height:20px}

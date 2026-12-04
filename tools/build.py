@@ -353,7 +353,7 @@ GIFT_URL = "https://app.urable.com/virtual-shop/HjsLaeZbSEwOreS89EKc/T8lMlb1LsTJ
 def menu_panel():
     svc = [("/#packages", "Prices &amp; packages"), ("/#membership", "Membership"), ("/ceramic-coating/", "Ceramic coating"),
            ("/interior-detailing/", "Interior detailing"), ("/pet-hair-removal/", "Pet hair removal"), ("/exterior-wash/", "$59 Driveway Wash"),
-           ("/semi-truck-interior/", "Semi truck interior"), ("/fleet-detailing/", "Fleet detailing")]
+           ("/semi-truck-interior/", "Semi truck interior"), ("/fleet-detailing/", "Fleet detailing"), ("/engine-bay-cleaning/", "Engine bay cleaning"), ("/upholstery-cleaning/", "Couch &amp; upholstery"), ("/window-tint-removal/", "Window tint removal"), ("/rv-detailing/", "RV detailing"), ("/heavy-equipment-detailing/", "Heavy equipment")]
     more = [("/gift-cards/", "Gift cards"), ("/#quote", "Get a quote"), ("/#reviews", "Reviews"), ("/#work", "Our work"), ("/#area", "Service areas map")]
     col = lambda t, items: f'<div class="mcol"><p class="mh">{t}</p>' + "".join(f'<a href="{h}">{n}</a>' for h, n in items) + "</div>"
     areas = [(f"/{c['slug']}/", e(c["name"])) for c in CITIES]
@@ -1024,7 +1024,7 @@ SERVICES = [
          title="Mobile Fleet Detailing in Houston | Company Vehicles & Dealer Lots | Glossline",
          desc="Mobile fleet detailing for company cars, trucks and vans in Houston, Tomball, Spring and Cypress. We detail on site with our own water and power. Get a custom quote.",
          h1="Fleet detailing on your lot.", sub="Company cars, work trucks and vans, cleaned on site. Custom quotes, usually same day.",
-         go=("Get a fleet quote", "#quote"), photo="tesla-lot", alt="Cars lined up in a lot for on-site detailing",
+         go=("Get a fleet quote", "#quote"), photo="fleet-trucks", alt="A group of white company pickup trucks detailed by Glossline",
          lead="Clean vehicles make your company look good. We come to your office, yard or lot with our own water and power, so your vehicles never leave.",
          items=["Company cars, work trucks and vans", "Exterior washes and full details", "Weekly, every-2-weeks or monthly schedules", "One invoice for the whole fleet"],
          price="Custom quote", prices="Pricing depends on the number of vehicles, their size and how often we come.",
@@ -1034,7 +1034,116 @@ SERVICES = [
               ("How much does fleet detailing cost?", "It depends on the number of vehicles, their size and how often we come. Send a quote request and we'll reply, usually the same day."),
               ("Can you set up a regular schedule?", "Yes. Weekly, every 2 weeks or monthly, whatever keeps your fleet clean."),
               ("Do you detail dealer and rental lots?", "Yes. Send us the number of vehicles and what they need.")]),
+    dict(slug="engine-bay-cleaning", name="Engine bay cleaning", kicker="Engine bay detailing",
+         title="Engine Bay Cleaning in Houston, Tomball & Cypress | From $100 | Glossline",
+         desc="Mobile engine bay cleaning and detailing at your home: degrease, safe rinse, dress plastics and hoses. From $100, or add it to any detail. 700+ five-star reviews.",
+         h1="A clean engine bay, done safely.", sub="Degreased, rinsed and dressed at your home or office. From $100, or add it to any detail.",
+         go=("See engine bay prices", "#svc"), photo="engine-bay", alt="A Nissan V6 engine bay after a Glossline engine detail",
+         lead="Dust, leaves and grease build up under the hood. We cover sensitive parts, degrease, rinse with low pressure and dress the plastics and hoses so it looks close to new.",
+         items=["Sensitive electronics covered first", "Degreaser on the engine, hoses and fender wells", "Brush agitation in the tight spots", "Low-pressure rinse", "Blow-dry with compressed air", "Plastics and hoses dressed with a no-shine protectant"],
+         price="From $100", prices="Engine bay cleaning from $100 · Very greasy or neglected engines may cost more. Text us a photo for an exact price.",
+         extra="Book it on its own or add it to any package as an add-on when you book.",
+         cta=("Book engine bay cleaning", "#book"), ba=[("engine-nissan", "Nissan Maxima engine bay"), ("engine-toyota", "Toyota engine bay"), ("engine-corolla", "Corolla engine bay")],
+         faq=[("How much is an engine bay cleaning?", "It starts at $100. Very greasy or neglected engines can cost more. Text us a photo and we'll confirm the price."),
+              ("Is it safe to wash my engine?", "Yes, when it's done right. We cover the alternator, fuse box and air intake, use low pressure and dry everything with compressed air."),
+              ("Can I add it to a detail?", "Yes. It's available as an add-on with any package when you book online."),
+              ("Do you do it at my home?", "Yes. We bring our own water and power.")]),
+    dict(slug="upholstery-cleaning", name="Couch & upholstery cleaning", kicker="In-home upholstery cleaning",
+         title="Couch & Upholstery Cleaning at Your Home in Houston, Tomball & Spring | Glossline",
+         desc="Couch, sectional, chair and carpeted stair cleaning at your home with hot water extraction. Sofa from $150, loveseat $110, sectional from $250, stairs included with a couch. 700+ five-star reviews.",
+         h1="Couch cleaning at your home.", sub="Hot water extraction for sofas, sectionals, chairs and carpeted stairs. Sofa from $150.",
+         go=("See upholstery prices", "#svc"), photo="couch-clean", alt="A cream fabric chaise lounge after a Glossline upholstery cleaning",
+         lead="The same deep shampoo we use on car seats works on your furniture. We come to your home, pre-treat stains, scrub and extract the dirt out of the fabric, then leave it to dry.",
+         items=["Stains pre-treated", "Fabric scrubbed with a soft brush", "Hot water extraction until the water runs clear", "Cushions done front and back", "Carpeted staircase cleaned (included with a sofa or sectional)", "Furniture left to air dry, usually 4 to 8 hours"],
+         price="Sofa from $150", prices="Loveseat $110 · Sofa from $150 · Sectional from $250 · Chair or ottoman $50 · Carpeted staircase included with any sofa or sectional",
+         extra="Heavy pet stains, urine or very large sectionals may cost more. Text us photos and we'll confirm your price before we come out.",
+         cta=("Book couch cleaning", "#book"), ba=[("couch-chaise", "Fabric chaise lounge"), ("couch-cushion", "Couch cushion")],
+         faq=[("How much does couch cleaning cost?", "A loveseat is $110, a sofa starts at $150, a sectional starts at $250 and a chair or ottoman is $50. Heavy pet stains or very large pieces may cost more."),
+              ("Do you clean stairs?", "Yes. Carpeted stairs are included when you book a sofa or sectional cleaning."),
+              ("Do you come to my home?", "Yes. We clean your furniture where it sits, in your home."),
+              ("How long does it take to dry?", "Usually 4 to 8 hours. Fans and open windows help."),
+              ("Can you get pet stains out?", "Most stains lift out with hot water extraction. Text us photos so we can tell you what to expect.")]),
+    dict(slug="window-tint-removal", name="Window tint removal", kicker="Window tint removal",
+         title="Window Tint Removal in Tomball & Spring | At Our Shop | Glossline",
+         desc="Old, bubbled or purple window tint removed at our Tomball shop: film and glue gone, glass cleaned, rear defroster lines protected. Sedan $150, SUV or truck $199.",
+         h1="Bubbled tint, gone.", sub="Old film and glue removed at our shop on Spring Cypress Rd. Sedan $150, SUV or truck $199.",
+         go=("See tint removal prices", "#svc"), photo="", alt="",
+         lead="Old tint turns purple, bubbles and peels. We steam the film off, take off every bit of glue and clean the glass, taking care with the rear defroster lines.",
+         items=["Film steamed and peeled off", "All adhesive removed", "Rear defroster lines protected", "Glass cleaned inside and out", "Done at our shop: 11424 Spring Cypress Rd, Unit A3, Tomball"],
+         price="From $45", prices="Sedan or coupe, all windows $150 · SUV or truck, all windows $199 · Back windshield only $85 · Single side window $45",
+         extra="Tint removal is done at our shop only, not at your home. Most cars take about 1.5 to 2 hours.",
+         cta=("Book at our shop", "#book"),
+         faq=[("How much is window tint removal?", "$150 for all windows on a sedan or coupe, $199 for an SUV or truck, $85 for the back windshield only and $45 for a single side window."),
+              ("Do you do tint removal at my home?", "No. Tint removal is done at our shop at 11424 Spring Cypress Rd, Unit A3, Tomball, TX 77377."),
+              ("Will it damage my rear defroster?", "We take care with the defroster lines and use steam, not razors, on the back glass."),
+              ("How long does it take?", "About 1.5 hours for a sedan and about 2 hours for an SUV or truck.")]),
+    dict(slug="rv-detailing", name="RV detailing", kicker="Mobile RV exterior detailing",
+         title="Mobile RV Washing & Waxing in Houston, Tomball & Cypress | Priced per Foot | Glossline",
+         desc="Mobile RV exterior wash from $12 per foot, or wash and hand wax for $25 per foot. Instant quote by length. We come to your home or storage lot. 700+ five-star reviews.",
+         h1="RV washing and waxing, by the foot.", sub="Exterior only, at your home or storage lot. Wash $12/ft, wash and hand wax $25/ft.",
+         go=("Get my RV price", "#calc"), photo="", alt="",
+         lead="Your RV takes a beating from sun, road film and black streaks. We wash it top to bottom by hand and, with the wax package, hand wax every painted and gelcoat panel.",
+         items=["Roof rinse and black streak removal", "Hand wash, top to bottom", "Wheels, tires and tire shine", "Windows and mirrors", "Wash + Wax adds a hand-applied wax on all painted and gelcoat sides"],
+         price="From $12 per foot", prices="RV Exterior Wash $12 per foot · RV Wash + Hand Wax $25 per foot · $250 minimum",
+         extra="Measure from the front bumper to the back bumper. Exterior only, interiors not included.",
+         cta=("Get my RV price", "#calc"),
+         calc=dict(kind="rv", rates=[["RV Exterior Wash", 12], ["RV Wash + Hand Wax", 25]], minimum=250),
+         faq=[("How much does it cost to wash an RV?", "The RV Exterior Wash is $12 per foot and the Wash + Hand Wax is $25 per foot, with a $250 minimum. A 30-foot RV is $360 to wash or $750 to wash and hand wax."),
+              ("How do I measure my RV?", "Measure from the front bumper to the back bumper, or use the length on your registration or spec sheet."),
+              ("Do you clean RV interiors?", "No, RV detailing is exterior only."),
+              ("Where do you wash my RV?", "At your home or your storage lot, as long as we're allowed to wash there.")]),
+    dict(slug="heavy-equipment-detailing", name="Heavy equipment detailing", kicker="Heavy equipment cleaning",
+         title="Heavy Equipment Cleaning & Detailing in Houston | Excavators, Loaders, Skid Steers | Glossline",
+         desc="Mobile heavy equipment cleaning on your jobsite or yard: excavators, loaders, dozers, skid steers, backhoes and forklifts. Degrease, wash and cab detail. Get an instant quote.",
+         h1="Heavy equipment, cleaned on site.", sub="Excavators, loaders, dozers, skid steers and more, degreased and washed at your jobsite or yard.",
+         go=("Get an instant quote", "#calc"), photo="", alt="",
+         lead="Clean equipment lasts longer, is easier to inspect and holds its resale value. We degrease and wash it where it's parked, and detail the cab if you want.",
+         items=["Mud and caked dirt removed", "Degreaser on the engine area, tracks and arms", "Hand and pressure wash", "Glass and mirrors cleaned", "Optional cab interior detail"],
+         price="From $350 per machine", prices="Skid steer or forklift from $350 · Mini excavator or tractor from $450 · Backhoe from $650 · Wheel loader or dozer from $850 · Full-size excavator from $1,000",
+         extra="Prices are per machine for a standard clean. Heavy mud or grease adds to the price. 3 or more machines in one visit get 10% off.",
+         cta=("Get an instant quote", "#calc"),
+         calc=dict(kind="equip", types=[["Skid steer", 350], ["Forklift", 350], ["Compact track loader", 400], ["Mini excavator", 450], ["Tractor", 450], ["Backhoe", 650], ["Wheel loader", 850], ["Dozer", 850], ["Full-size excavator", 1000]],
+                   cond=[["Light dirt", 1], ["Moderate mud or grease", 1.25], ["Heavy, caked-on mud or grease", 1.5]], cab=175, bulk=0.1),
+         faq=[("How much does heavy equipment cleaning cost?", "It starts at $350 for a skid steer or forklift and goes up to $1,000+ for a full-size excavator. Heavy mud or grease adds to the price. Use the instant quote for your machines."),
+              ("Do you come to the jobsite?", "Yes. We clean your equipment where it's parked, at your jobsite or yard."),
+              ("Do you clean the cab?", "Yes. Add a cab interior detail to any machine."),
+              ("Do you offer discounts for fleets?", "Yes. 3 or more machines in one visit get 10% off, and we can set up a regular schedule.")]),
 ]
+
+
+def calc_section(v):
+    c = v["calc"]
+    data = e(json.dumps(c, separators=(",", ":")))
+    if c["kind"] == "rv":
+        opts = "".join(f'<option value="{r}">{e(n)} (${r}/ft)</option>' for n, r in c["rates"])
+        fields = f"""<div class="qrow"><label>RV length (feet)<input type="number" min="15" max="50" value="30" data-c="len"></label>
+      <label>Package<select data-c="rate">{opts}</select></label></div>"""
+        note = f"Price = length × rate per foot. ${c['minimum']} minimum."
+    else:
+        opts = "".join(f'<option value="{p}">{e(n)}</option>' for n, p in c["types"])
+        conds = "".join(f'<option value="{m}">{e(n)}</option>' for n, m in c["cond"])
+        fields = f"""<div class="qrow"><label>Machine<select data-c="type">{opts}</select></label>
+      <label>Condition<select data-c="cond">{conds}</select></label></div>
+    <div class="qrow"><label>Number of machines<input type="number" min="1" max="50" value="1" data-c="qty"></label>
+      <label class="qchk"><input type="checkbox" data-c="cab"> Add cab interior detail (+${c['cab']} each)</label></div>"""
+        note = "Per machine price × condition. 3 or more machines get 10% off. We confirm the final price from photos."
+    return f"""<section class="band paper" id="calc"><div class="wrap qwrap">
+  <div class="qintro"><span class="eyebrow">Instant quote</span><h2>Your price in seconds</h2>
+    <p class="lede">{e(note)}</p><p class="qalt">Ready to book or have questions? <a data-phone="sms" href="#">Text us</a> or <a href="#quote">send a quote request</a>.</p></div>
+  <div class="qform calc" data-calc="{data}">
+    {fields}
+    <div class="calc-out"><span>Your estimate</span><b data-c="out">$0</b><small data-c="detail"></small></div>
+  </div>
+</div></section>
+<script>(function(){{var b=document.querySelector('[data-calc]');if(!b)return;var c=JSON.parse(b.dataset.calc);
+function g(k){{return b.querySelector('[data-c="'+k+'"]')}}function f(n){{return '$'+Math.round(n).toLocaleString()}}
+function run(){{var t,d;if(c.kind==='rv'){{var L=Math.max(0,+g('len').value||0),r=+g('rate').value;t=Math.max(c.minimum,L*r);d=L+' ft × $'+r+'/ft'+(L*r<c.minimum?' (minimum applies)':'');}}
+else{{var p=+g('type').value,m=+g('cond').value,q=Math.max(1,+g('qty').value||1),cab=g('cab').checked?c.cab:0,u=p*m+cab;t=u*q;var off=q>=3?t*c.bulk:0;t-=off;d=q+' × '+f(u)+(off?' − 10% fleet discount':'');}}
+g('out').textContent=f(t);g('detail').textContent=d;}}
+b.addEventListener('input',run);b.addEventListener('change',run);run();}})();</script>
+"""
+
+
 
 
 def svc_links(cur=None):
@@ -1055,20 +1164,23 @@ def service_page(v):
     if v["slug"] == "ceramic-coating":
         out += coat_banner()
     cta = f'<a class="btn pri{" book-link" if v["cta"][1] == "#book" else ""}" href="{v["cta"][1]}">{e(v["cta"][0])}</a>'
+    img_html = f'<img src="/img/work/{v["photo"]}.webp" alt="{e(v["alt"])}" loading="lazy" width="900" height="675">' if v.get("photo") else '<div class="pbox"><p class="mh">Prices</p>' + "".join(f"<p>{e(x)}</p>" for x in v["prices"].split(" · ")) + "</div>"
     out += f"""<section class="band" id="svc"><div class="wrap twocol">
   <div class="prose">
     <span class="eyebrow">{e(v['name'])}</span>
     <h2>{e(v['price'])}</h2>
     <p>{e(v['lead'])}</p>
     <ul class="mlist">{inc}</ul>
-    <p class="feeline">{e(v['prices'])}</p>
+    {"" if not v.get("photo") else f'<p class="feeline">{e(v["prices"])}</p>'}
     <p>{e(v['extra'])}</p>
     <div class="ctas">{cta}<a class="btn line" href="/#packages">See all packages</a></div>
     {svc_links(v['slug'])}
   </div>
-  <img src="/img/work/{v['photo']}.webp" alt="{e(v['alt'])}" loading="lazy" width="900" height="675">
+  {img_html}
 </div></section>
 """
+    if v.get("calc"):
+        out += calc_section(v)
     if v.get("ba"):
         out += f"""<section class="band" id="results"><div class="wrap">
   <div class="head"><span class="eyebrow">Real results</span><h2>Before and after</h2><p class="lede">Drag the slider. Real cars, no filters.</p></div>
@@ -1077,8 +1189,10 @@ def service_page(v):
     out += review_cards(offset=[x["slug"] for x in SERVICES].index(v["slug"]) + 1)
     if v["slug"] == "ceramic-coating":
         out += membership("Get the coating free", "Join every 2 weeks for 12 months and we coat your car for free.")
-    elif v["slug"] == "fleet-detailing":
+    elif v["slug"] in ("fleet-detailing", "rv-detailing", "heavy-equipment-detailing"):
         out += quote()
+    elif v["slug"] in ("upholstery-cleaning", "window-tint-removal", "engine-bay-cleaning"):
+        pass
     else:
         out += packages(f"{v['name']} prices")
     out += why() + steps() + area() + faq(v["faq"]) + email_offer()
