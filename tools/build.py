@@ -1081,7 +1081,8 @@ SERVICES = [
          title="Mobile RV Washing & Waxing in Houston, Tomball & Cypress | Priced per Foot | Glossline",
          desc="Mobile RV exterior wash from $12 per foot, or wash and hand wax for $25 per foot. Instant quote by length. We come to your home or storage lot. 700+ five-star reviews.",
          h1="RV washing and waxing, by the foot.", sub="Exterior only, at your home or storage lot. Wash $12/ft, wash and hand wax $25/ft.",
-         go=("Get my RV price", "#calc"), photo="", alt="",
+         go=("Get my RV price", "#calc"), photo="rv-class-a", alt="A Class A motorhome after a Glossline exterior wash and hand wax",
+         gallery=[("rv-tech-ladder", "Glossline technician washing a fifth wheel from a ladder"), ("rv-fifth-wheel", "Fifth wheel RV after an exterior wash"), ("rv-motorhome", "Motorhome detailed on site"), ("rv-side", "Motorhome side panels with a fresh hand wax"), ("rv-awning", "Fifth wheel with the awning out after a wash"), ("rv-shade", "Toy hauler RV washed in a shaded driveway")],
          lead="Your RV takes a beating from sun, road film and black streaks. We wash it top to bottom by hand and, with the wax package, hand wax every painted and gelcoat panel.",
          items=["Roof rinse and black streak removal", "Hand wash, top to bottom", "Wheels, tires and tire shine", "Windows and mirrors", "Wash + Wax adds a hand-applied wax on all painted and gelcoat sides"],
          price="From $12 per foot", prices="RV Exterior Wash $12 per foot · RV Wash + Hand Wax $25 per foot · $250 minimum",
@@ -1202,6 +1203,8 @@ def service_page(v):
 """
     if v.get("calc"):
         out += calc_section(v)
+    if v.get("gallery"):
+        out += '<section class="band" id="work"><div class="wrap"><div class="head"><span class="eyebrow">Real jobs</span><h2>Our recent work</h2></div><div class="wk">' + "".join(f'<figure class="wk-i"><img src="/img/work/{st}.webp" alt="{e(al)}" loading="lazy" width="900" height="675"></figure>' for st, al in v["gallery"]) + "</div></div></section>"
     if v.get("ba"):
         out += f"""<section class="band" id="results"><div class="wrap">
   <div class="head"><span class="eyebrow">Real results</span><h2>Before and after</h2><p class="lede">Drag the slider. Real cars, no filters.</p></div>
