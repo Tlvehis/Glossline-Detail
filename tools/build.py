@@ -396,7 +396,7 @@ def foot():
     return f"""</main>
 <footer><div class="wrap">
   <div class="fbrand"><a class="logo" href="/" aria-label="Glossline home"><span class="wm">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a><div class="social"><a href="https://www.instagram.com/glosslinetx/" target="_blank" rel="noopener" aria-label="Glossline on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.8v3.1c-1.5 0-2.9-.4-4-1.2v6.1c0 3.3-2.6 5.7-5.8 5.7S5 18.1 5 15s2.6-5.6 5.8-5.6c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 0 0-.9-.2c-1.4 0-2.6 1.1-2.6 2.5s1.2 2.5 2.6 2.5 2.6-1.1 2.6-2.6V3z"/></svg></a><a href="https://www.facebook.com/glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg></a></div></div>
-  <div class="fl">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for v in SERVICES)}{city_links}<a href="/exterior-wash/">$59 Driveway Wash</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
+  <div class="fl">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for v in SERVICES)}{city_links}<a href="/exterior-wash/">$59 Driveway Wash</a><a href="/semi-truck-interior/">Semi truck interior</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
   <div class="legal">© <span id="yr">2026</span> Glossline Mobile Detailing. Formerly CarPlay Mobile Detailing. <a href="/terms/">Terms of Service</a> · <a href="/privacy/">Privacy Policy</a></div>
 </div></footer>
 """ + email_popup() + f"""<div class="mbar"><a class="btn pri book-link" href="#book">Book online now</a></div>
@@ -642,11 +642,11 @@ MEMBER_SIGNUP = 99
 
 def quote():
     pk = "".join(f'<option>{e(p["name"])}</option>' for p in PACKAGES)
-    est = {"sizes": SIZES, "fee": TRAVEL_FEE, "towns": TRAVEL_TOWNS, "signup": MEMBER_SIGNUP,
+    est = {"sizes": SIZES, "semi": SEMI["price"], "fee": TRAVEL_FEE, "towns": TRAVEL_TOWNS, "signup": MEMBER_SIGNUP,
            "plans": [PLANS[0][1], PLANS[0][1], PLANS[1][1], PLANS[2][1]],  # by vehicle size: car, SUV, 3rd-row/truck, minivan
            "pkgs": {p["name"]: [float(x) for x in p["prices"]] for p in PACKAGES},
            "adds": [{"id": a["id"], "name": a["name"], "price": a["price"], "no": a.get("no", []), "group": a.get("group", "")} for a in ADDONS]}
-    sizes = "".join(f'<option value="{i}">{e(n)}</option>' for i, n in enumerate(SIZES)) + '<option value="9">Large van (Sprinter, Transit)</option>'
+    sizes = "".join(f'<option value="{i}">{e(n)}</option>' for i, n in enumerate(SIZES)) + '<option value="9">Large van (Sprinter, Transit)</option><option value="8">Semi truck</option>'
     chips = "".join(f'<label class="qchip"><input type="checkbox" name="extras" value="{e(a["name"])}" data-id="{a["id"]}"><span>{e(a["name"])} <i>+${a["price"]}</i></span></label>' for a in ADDONS)
     return f"""<section class="band paper" id="quote"><div class="wrap qwrap">
   <div class="qintro">
@@ -1024,7 +1024,7 @@ SERVICES = [
 
 
 def svc_links(cur=None):
-    return '<p class="nearby"><b>Other services:</b> ' + ", ".join(f'<a href="/{x["slug"]}/">{e(x["name"])}</a>' for x in SERVICES if x["slug"] != cur) + ', <a href="/exterior-wash/">Driveway Wash</a></p>'
+    return '<p class="nearby"><b>Other services:</b> ' + ", ".join(f'<a href="/{x["slug"]}/">{e(x["name"])}</a>' for x in SERVICES if x["slug"] != cur) + ', <a href="/exterior-wash/">Driveway Wash</a>, <a href="/semi-truck-interior/">Semi truck interior</a></p>'
 
 
 def service_page(v):
@@ -1116,6 +1116,60 @@ def exterior_page():
 """
     out += review_cards() + why() + steps() + faq(EXT_FAQ) + email_offer()
     out += book(f"Book your ${EXT['price']} Driveway Wash in about a minute.") + foot()
+    return out
+
+
+SEMI = dict(price=350, items=[
+    "Fridge cleaned inside and out", "Microwave cleaned inside and out", "Sleeper bunk and mattress vacuumed",
+    "Cabinets, shelves and storage wiped down", "Dashboard, console and steering wheel detailed",
+    "Seats cleaned and vacuumed", "Floors and mats vacuumed and scrubbed", "Door panels and steps cleaned",
+    "Interior windows and mirrors, no streaks", "Cup holders, vents and crevices blown out"])
+SEMI_FAQ = [
+    ("How much is a semi truck interior detail?", "$350 for the full cab and sleeper interior. Very heavy jobs (lots of trash, mold or spills) may cost more. Text us photos and we'll confirm the price first."),
+    ("Do you clean the fridge and microwave?", "Yes. We clean the fridge and microwave inside and out, plus the cabinets and storage in the sleeper."),
+    ("Where do you do the detail?", "We come to you: your yard, your home or a truck stop parking spot where we're allowed to work. We bring our own water and power."),
+    ("How long does it take?", "Most semi interiors take 3 to 5 hours depending on size and condition."),
+    ("Do you detail fleets?", "Yes. If you have more than one truck, ask about fleet pricing and a regular schedule."),
+]
+
+
+def semi_page():
+    path = "/semi-truck-interior/"
+    inc = "".join(f"<li><b>{e(i)}</b></li>" for i in SEMI["items"])
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Semi truck interior detail", "item": SITE + path}]}
+    svc = {"@context": "https://schema.org", "@type": "Service", "serviceType": "Mobile semi truck interior detailing",
+           "name": "Semi Truck Interior Detail", "provider": {"@id": SITE + "/#business"},
+           "description": "Full cab and sleeper interior detail for semi trucks, including the fridge and microwave inside and out. We come to you.",
+           "areaServed": [{"@type": "City", "name": c["name"] + ", TX"} for c in CITIES],
+           "offers": {"@type": "Offer", "price": SEMI["price"], "priceCurrency": "USD"}}
+    out = head("Semi Truck Interior Detailing $350 | Mobile Cab & Sleeper Cleaning | Glossline",
+               f"Mobile semi truck interior detail for ${SEMI['price']}: cab and sleeper, fridge and microwave cleaned inside and out, bunk, cabinets, floors and windows. Houston, Tomball, Spring, Cypress.",
+               path, [crumbs, faq_ld(SEMI_FAQ), svc])
+    out += f"""<header class="shero" id="top"><div class="wrap">
+  <div class="sh-l"><div class="crumbs"><a href="/">Home</a> / Semi truck interior</div>
+    <h1><span class="h1k">Semi truck interior detail</span>Your cab and sleeper, like new.</h1>
+    <p class="sh-sub">Fridge, microwave, bunk, cabinets, floors and dash, all cleaned where your truck is parked. ${SEMI['price']} for the interior.</p>
+    <div class="ctas"><a class="btn pri" data-phone="sms" href="#">Text us to book</a><a class="btn line" data-phone="tel" href="#">Call <span class="num"></span></a></div>
+    <p class="grate"><span class="rstars">{STAR*5}</span><b>5.0</b> from 700+ Google reviews · You pay after</p>
+  </div>
+  <div class="sh-r"><img src="/img/work/lambo-interior.webp" alt="A vehicle interior after a deep Glossline interior detail" width="900" height="675" fetchpriority="high"></div>
+</div></header>
+<section class="band" id="included"><div class="wrap twocol">
+  <div class="prose">
+    <span class="eyebrow">What's included</span>
+    <h2>${SEMI['price']} interior detail</h2>
+    <p>You live in your truck, so we clean it like a home. We come to your yard, home or a spot where we're allowed to work, with our own water and power.</p>
+    <ul class="mlist">{inc}</ul>
+    <p class="feeline">Very heavy jobs (lots of trash, mold or spills) may cost more. Text us photos and we'll confirm your price before we start.</p>
+    <p>Running more than one truck? Ask about <a href="/fleet-detailing/">fleet pricing</a>.</p>
+    <div class="ctas"><a class="btn pri" data-phone="sms" href="#">Text us photos to book</a><a class="btn line" href="#quote">Get a quote online</a></div>
+  </div>
+  <img src="/img/work/tech-windshield.webp" alt="A Glossline technician hand-drying a truck windshield" loading="lazy" width="960" height="715">
+</div></section>
+"""
+    out += review_cards() + why() + steps() + quote() + faq(SEMI_FAQ) + foot()
     return out
 
 
@@ -1217,6 +1271,7 @@ def main():
     for v in SERVICES:
         (ROOT / v["slug"]).mkdir(exist_ok=True); (ROOT / v["slug"] / "index.html").write_text(service_page(v))
     (ROOT / "exterior-wash").mkdir(exist_ok=True); (ROOT / "exterior-wash" / "index.html").write_text(exterior_page())
+    (ROOT / "semi-truck-interior").mkdir(exist_ok=True); (ROOT / "semi-truck-interior" / "index.html").write_text(semi_page())
     # Short link for yard signs / QR codes: /book/ forwards to the Urable booking page.
     BOOK_URL = "https://app.urable.com/virtual-shop/HjsLaeZbSEwOreS89EKc"
     (ROOT / "book").mkdir(exist_ok=True)
@@ -1229,7 +1284,7 @@ def main():
     for slug, t, d, secs in (("terms", "Terms of Service", "Terms of service for Glossline Mobile Detailing: booking, pricing, payment, travel fee, cancellations, membership and ceramic coating offer.", TERMS),
                              ("privacy", "Privacy Policy", "How Glossline Mobile Detailing collects, uses and protects your information.", PRIVACY)):
         (ROOT / slug).mkdir(exist_ok=True); (ROOT / slug / "index.html").write_text(legal_page(slug, t, d, secs))
-    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES] + [f"/{h['slug']}/" for h in HOODS] + [f"/{v['slug']}/" for v in SERVICES] + ["/exterior-wash/", "/terms/", "/privacy/"]
+    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES] + [f"/{h['slug']}/" for h in HOODS] + [f"/{v['slug']}/" for v in SERVICES] + ["/exterior-wash/", "/semi-truck-interior/", "/terms/", "/privacy/"]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",

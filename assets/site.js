@@ -251,7 +251,8 @@ function track(ev, params) { try { if (window.fbq) window.fbq("track", ev, param
     }
   }
   function detect(text) {
-    const t = norm(text); let best = null, bl = 0;
+    const t = norm(text);
+    if (/ (semi|freightliner|peterbilt|kenworth|cascadia|volvo vnl|vnl|mack anthem|international lt|lonestar|w900|t680|579|389) /.test(t)) return { label: "Semi truck", size: 8 }; let best = null, bl = 0;
     for (const v of VL) for (const k of v.keys) {
       if (t.includes(k)) { const l = k.length + (t.includes(v.make) ? 50 : 0); if (l > bl) { bl = l; best = v; } }
     }
@@ -262,7 +263,7 @@ function track(ev, params) { try { if (window.fbq) window.fbq("track", ev, param
   try { const s0 = localStorage.getItem("gl-size"); if (s0 != null && sizeSel.querySelector(`option[value="${s0}"]`)) sizeSel.value = s0; } catch (_) {}
   veh.addEventListener("input", () => {
     const m = detect(veh.value);
-    if (m && autoSize) { sizeSel.value = String(m.size); hint.innerHTML = `<b>${esc(m.label)}</b> is priced as a <b>${esc(sizeSel.selectedOptions[0].text)}</b>.`; }
+    if (m && autoSize) { sizeSel.value = String(m.size); hint.innerHTML = m.size === 8 ? `Priced as a <b>Semi truck</b> interior.` : `<b>${esc(m.label)}</b> is priced as a <b>${esc(sizeSel.selectedOptions[0].text)}</b>.`; }
     else if (!m && autoSize && veh.value.trim().length > 3) hint.textContent = "Not sure of the size? Pick the closest one.";
     calc();
   });
@@ -293,6 +294,14 @@ function track(ev, params) { try { if (window.fbq) window.fbq("track", ev, param
     let html = "", summary = "";
     const foot = `<div class="qest-cta"><a class="btn ink" data-qbook href="${BOOK_URL}" target="_blank" rel="noopener">Book online now</a><span>or send it below with photos and we'll confirm.</span></div>`;
 
+    if (size === 8) {
+      html = `<p class="qest-k">Instant estimate</p><p class="qest-t">${money(D.semi * n)}</p>
+        <p class="qest-s">Semi truck interior detail${n > 1 ? " for " + n + " trucks" : ""}: cab and sleeper, fridge and microwave inside and out, bunk, cabinets, floors and windows.</p>
+        <p class="qest-alt"><a href="/semi-truck-interior/">See everything included &rarr;</a></p>`;
+      summary = `Semi truck interior x${n} = ${money(D.semi * n)}`;
+      box.innerHTML = html + `<p class="qest-n">Very heavy jobs may cost more. Send photos below and we'll confirm before we start.</p>`;
+      out.value = summary; return;
+    }
     if (size === 9) {
       html = `<p class="qest-k">Instant estimate</p><p class="qest-t qest-sm">Custom price</p><p class="qest-s">Large vans are priced one by one. Send the form with a few photos and we'll reply with an exact price, usually same day.</p>`;
       summary = "Large van: custom price";
