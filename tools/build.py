@@ -353,7 +353,7 @@ GIFT_URL = "https://app.urable.com/virtual-shop/HjsLaeZbSEwOreS89EKc/T8lMlb1LsTJ
 def menu_panel():
     svc = [("/#packages", "Prices &amp; packages"), ("/#membership", "Membership"), ("/ceramic-coating/", "Ceramic coating"),
            ("/interior-detailing/", "Interior detailing"), ("/pet-hair-removal/", "Pet hair removal"), ("/exterior-wash/", "$59 Driveway Wash"),
-           ("/semi-truck-interior/", "Semi truck interior"), ("/fleet-detailing/", "Fleet detailing"), ("/commercial-vehicle-detailing/", "Commercial vans &amp; trucks"), ("/paint-correction/", "Paint correction"), ("/engine-bay-cleaning/", "Engine bay cleaning"), ("/headlight-restoration/", "Headlight restoration"), ("/golf-cart-atv-detailing/", "Golf cart &amp; ATV"), ("/upholstery-cleaning/", "Couch &amp; upholstery"), ("/window-tint-removal/", "Window tint removal"), ("/rv-detailing/", "RV detailing"), ("/heavy-equipment-detailing/", "Heavy equipment"), ("/pressure-washing/", "Pressure washing")]
+           ("/semi-truck-interior/", "Semi truck interior"), ("/fleet-detailing/", "Fleet detailing"), ("/commercial-vehicle-detailing/", "Commercial vans &amp; trucks"), ("/paint-correction/", "Paint correction"), ("/engine-bay-cleaning/", "Engine bay cleaning"), ("/headlight-restoration/", "Headlight restoration"), ("/golf-cart-atv-detailing/", "Golf cart &amp; ATV"), ("/upholstery-cleaning/", "Couch &amp; upholstery"), ("/window-tinting/", "Window tinting"), ("/ceramic-tint/", "Ceramic tint"), ("/window-tint-removal/", "Window tint removal"), ("/rv-detailing/", "RV detailing"), ("/heavy-equipment-detailing/", "Heavy equipment"), ("/pressure-washing/", "Pressure washing")]
     more = [("/gift-cards/", "Gift cards"), ("/#quote", "Get a quote"), ("/#reviews", "Reviews"), ("/#work", "Our work"), ("/#area", "Service areas map")]
     col = lambda t, items: f'<div class="mcol"><p class="mh">{t}</p>' + "".join(f'<a href="{h}">{n}</a>' for h, n in items) + "</div>"
     areas = [(f"/{c['slug']}/", e(c["name"])) for c in CITIES]
@@ -1053,18 +1053,18 @@ SERVICES = [
               ("Do you do recurring service?", "Yes. Weekly, every 2 weeks or monthly, with one invoice for all your vehicles.")]),
     dict(slug="paint-correction", name="Paint correction", kicker="Paint correction",
          title="Paint Correction in Houston, Tomball & Cypress | Swirl & Scratch Removal | Glossline",
-         desc="Machine paint correction that removes swirls, water spots and light scratches. 1-step from $699, 2-step from $1,199. Add a 5-year ceramic coating to lock it in. 700+ five-star reviews.",
-         h1="Swirls out. Gloss back.", sub="Machine polishing that removes swirls, water spots and light scratches. 1-step from $699, 2-step from $1,199.",
+         desc="2-step machine paint correction that removes swirls, water spots and light scratches. Small cars from $750, mid-size from $1,200, large trucks and SUVs from $1,500. Add a 5-year ceramic coating to lock it in. 700+ five-star reviews.",
+         h1="Swirls out. Gloss back.", sub="Machine polishing that removes swirls, water spots and light scratches. Full 2-step correction from $750.",
          go=("See paint correction prices", "#svc"), photo="", alt="",
          lead="Automatic car washes and dirty towels leave fine scratches that make paint look dull and hazy in the sun. We measure the paint, then machine-polish the damage out panel by panel so the finish looks deep and glossy again.",
-         items=["Hand wash, iron and clay bar decontamination", "Paint thickness checked before we polish", "Trim and rubber taped off", "1-step: one polish that removes most light swirls and haze", "2-step: heavy compound, then a finishing polish for the best clarity", "3-step: wet sanding where needed for a show-car finish", "Inspected panel by panel under swirl-finder lights", "Finished with a paint sealant (or upgrade to ceramic coating)"],
-         price="From $699", prices="1-step, sedan $699 · 1-step, SUV $799 · 1-step, truck or 3rd-row SUV $899 · 2-step, sedan $1,199 · 2-step, SUV $1,349 · 2-step, truck or 3rd-row SUV $1,499 · 3-step show-car finish from $1,899 · Add a 5-year ceramic coating to a 2-step for $700",
-         extra="Deep scratches you can catch with a fingernail can be improved but not always removed. 1-step takes most of a day; 2-step can take up to 2 days. Text us photos for an exact price.",
+         items=["Hand wash, iron and clay bar decontamination", "Paint thickness checked before we polish", "Trim and rubber taped off", "Step 1: machine compound to cut out swirls and scratches", "Step 2: finishing polish for full clarity and gloss", "Inspected panel by panel under swirl-finder lights", "Finished with a paint sealant (or upgrade to ceramic coating)"],
+         price="From $750", prices="Small (Mustang, Camry, sedans) from $750 · Medium (F-150, Range Rover, mid-size SUVs) from $1,200 · Large (full-size trucks and SUVs) from $1,500 · Add a 5-year ceramic coating for $700",
+         extra="Deep scratches you can catch with a fingernail can be improved but not always removed. Most cars take 1 to 2 days. Text us photos for an exact price.",
          cta=("Book paint correction", "#book"),
-         faq=[("How much does paint correction cost?", "A 1-step correction starts at $699 for a sedan, a 2-step starts at $1,199 and a 3-step show-car finish starts at $1,899. Trucks and 3rd-row SUVs cost more."),
-              ("What's the difference between 1-step and 2-step?", "1-step is one machine polish that removes most light swirls and haze. 2-step adds a heavy compound first to cut deeper defects, then a finishing polish for maximum gloss."),
+         faq=[("How much does paint correction cost?", "Every job is a full 2-step correction. Small cars start at $750, mid-size vehicles at $1,200 and full-size trucks and SUVs at $1,500. Paint condition and clear coat hardness can raise the price."),
+              ("What is a 2-step correction?", "First we machine-compound the paint to cut out swirls and scratches. Then we polish it to bring back full clarity and gloss."),
               ("Will it remove all scratches?", "It removes swirls, water spots and light scratches. Scratches deep enough to catch a fingernail can be improved but not always fully removed."),
-              ("Should I get a ceramic coating after?", "It's the best way to protect the corrected paint. Add a 5-year ceramic coating to a 2-step correction for $700."),
+              ("Should I get a ceramic coating after?", "It's the best way to protect the corrected paint. Add a 5-year ceramic coating for $700."),
               ("Do you do it at my home?", "Yes, in a garage or shaded driveway. We bring our own power and lights.")]),
     dict(slug="engine-bay-cleaning", name="Engine bay cleaning", kicker="Engine bay detailing",
          title="Engine Bay Cleaning in Houston, Tomball & Cypress | From $100 | Glossline",
@@ -1123,6 +1123,34 @@ SERVICES = [
               ("Do you come to my home?", "Yes. We clean your furniture where it sits, in your home."),
               ("How long does it take to dry?", "Usually 4 to 8 hours. Fans and open windows help."),
               ("Can you get pet stains out?", "Most stains lift out with hot water extraction. Text us photos so we can tell you what to expect.")]),
+    dict(slug="window-tinting", name="Window tinting", kicker="Window tinting",
+         title="Window Tinting in Tomball, Spring & Cypress | Carbon Tint | Glossline",
+         desc="Professional window tint installed at our Tomball shop: color-stable carbon film that won't turn purple, cuts glare and blocks 99% of UV. Sedan $399, SUV or truck $449.",
+         h1="Clean, legal window tint.", sub="Carbon film installed at our Tomball shop. Sedan $399, SUV or truck $449.",
+         go=("See tint prices", "#svc"), photo="", alt="",
+         lead="Tint keeps your car cooler, cuts glare and protects your interior from the sun. We use a carbon film that won't fade or turn purple, cut it to fit your car and install it in a clean shop.",
+         items=["Color-stable carbon film that won't turn purple", "Blocks 99% of UV rays", "Cut to fit your exact windows", "Glass deep cleaned before install", "Installed at our shop: 11424 Spring Cypress Rd, Unit A3, Tomball", "Texas-legal shades explained before we start"],
+         price="From $399", prices="Sedan or coupe, all sides and back $399 · SUV or truck, all sides and back $449 · Front 2 windows $179 · Windshield sun strip $69 · Old tint removal +$85 to $199",
+         extra="Want the best heat rejection? See our ceramic tint. Install usually takes 2 to 3 hours. Don't roll the windows down for 3 to 5 days.",
+         cta=("Book window tint", "#book"),
+         faq=[("How much is window tint?", "$399 for a sedan or coupe and $449 for an SUV or truck, all side windows and the back glass. Front 2 windows only are $179."),
+              ("What tint is legal in Texas?", "Front side windows must let in at least 25% of light. The windshield can have a strip above the AS-1 line or the top 5 inches. We'll go over your options before we install."),
+              ("Do you tint at my home?", "No. Tint is installed at our shop in Tomball, where it's clean and dust-free."),
+              ("Can you remove my old tint first?", "Yes. Old tint removal is added to the price. See our window tint removal page.")]),
+    dict(slug="ceramic-tint", name="Ceramic window tint", kicker="Ceramic tint",
+         title="Ceramic Window Tint in Tomball, Spring & Cypress | Best Heat Rejection | Glossline",
+         desc="Premium ceramic window tint installed at our Tomball shop: blocks heat and 99% of UV without dark film or signal interference. Sedan $649, SUV or truck $749, ceramic windshield $349.",
+         h1="Cooler car. Same clear view.", sub="Ceramic film that blocks heat, not your view. Sedan $649, SUV or truck $749.",
+         go=("See ceramic tint prices", "#svc"), photo="", alt="",
+         lead="Ceramic tint uses nano-ceramic particles to block infrared heat, so your car stays cooler in the Houston sun even with a lighter shade. It won't fade or turn purple and doesn't interfere with phone, GPS or radio signals.",
+         items=["Nano-ceramic film with top heat rejection", "Blocks 99% of UV rays", "Stays cooler even in lighter, legal shades", "No signal interference with phone, GPS or radio", "Won't fade or turn purple", "Installed at our shop: 11424 Spring Cypress Rd, Unit A3, Tomball"],
+         price="From $649", prices="Sedan or coupe, all sides and back $649 · SUV or truck, all sides and back $749 · Clear ceramic windshield $349 · Front 2 windows $279 · Sunroof $149 · Old tint removal +$85 to $199",
+         extra="The clear ceramic windshield film blocks heat without darkening your view. Install usually takes 3 to 4 hours. Don't roll the windows down for 3 to 5 days.",
+         cta=("Book ceramic tint", "#book"),
+         faq=[("How much is ceramic tint?", "$649 for a sedan or coupe and $749 for an SUV or truck, all side windows and the back glass. A clear ceramic windshield is $349."),
+              ("Is ceramic tint worth it?", "In Houston heat, yes. It blocks far more heat than regular tint, even in a lighter shade, so your car stays cooler and your A/C works less."),
+              ("Can I tint my windshield in Texas?", "A clear ceramic film that keeps the windshield light is popular because it blocks heat without darkening your view. We'll go over Texas rules before we install."),
+              ("Do you tint at my home?", "No. Tint is installed at our shop in Tomball, where it's clean and dust-free.")]),
     dict(slug="window-tint-removal", name="Window tint removal", kicker="Window tint removal",
          title="Window Tint Removal in Tomball & Spring | At Our Shop | Glossline",
          desc="Old, bubbled or purple window tint removed at our Tomball shop: film and glue gone, glass cleaned, rear defroster lines protected. Sedan $150, SUV or truck $199.",
@@ -1277,7 +1305,7 @@ def service_page(v):
         out += packages("Single vehicle prices") + quote()
     elif v["slug"] in ("fleet-detailing", "rv-detailing", "heavy-equipment-detailing", "pressure-washing"):
         out += quote()
-    elif v["slug"] in ("upholstery-cleaning", "window-tint-removal", "engine-bay-cleaning", "headlight-restoration", "golf-cart-atv-detailing", "paint-correction"):
+    elif v["slug"] in ("upholstery-cleaning", "window-tint-removal", "engine-bay-cleaning", "headlight-restoration", "golf-cart-atv-detailing", "paint-correction", "window-tinting", "ceramic-tint"):
         pass
     else:
         out += packages(f"{v['name']} prices")
