@@ -592,3 +592,42 @@ nav .logo small{color:var(--mute)}
 .qest-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px}
 .qest-cta .btn{background:#5CC8FF;color:#0d1620}
 .qest-cta span{font-size:13px;color:#9fb0c2}
+/* Nav menu dropdown */
+.menu{position:relative}
+.menu summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font:600 15px/1 Inter,sans-serif;color:var(--ink);cursor:pointer;background:#fff;user-select:none}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary svg{width:20px;height:20px}
+.menu summary:hover,.menu[open] summary{background:var(--paper);border-color:#cdd6e0}
+.menu summary:focus-visible{outline:3px solid rgba(29,111,168,.35);outline-offset:2px}
+.mpanel{position:absolute;right:0;top:calc(100% + 10px);width:min(640px,calc(100vw - 32px));background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 48px rgba(11,13,16,.16);padding:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 18px;z-index:40}
+.mcol{display:grid;align-content:start;gap:2px}
+.mh{margin:0 0 6px;font:700 12px/1.2 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-d)}
+.mcol a{text-decoration:none;color:var(--ink);font-size:15px;font-weight:500;padding:8px 10px;margin:0 -10px;border-radius:8px}
+.mcol a:hover{background:var(--paper);color:var(--blue-d)}
+.mfoot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);padding-top:16px;margin-top:10px}
+.mfoot .btn{min-height:42px;font-size:14px}
+@media(max-width:700px){
+  .menu summary span{display:none}.menu summary{padding:0 11px}
+  .mpanel{position:fixed;left:12px;right:12px;top:68px;width:auto;max-height:calc(100vh - 84px);overflow:auto;grid-template-columns:1fr 1fr}
+  .mcol:nth-child(3){grid-column:1/-1;grid-template-columns:1fr 1fr;column-gap:18px}.mcol:nth-child(3) .mh{grid-column:1/-1}
+}
+/* Gift cards */
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.gcard{position:relative;display:grid;align-content:space-between;gap:16px;aspect-ratio:1.6;padding:18px 20px;border-radius:16px;text-decoration:none;color:#fff;background:radial-gradient(120% 140% at 100% 0,#1d6fa8 0,#0d1620 55%);box-shadow:0 10px 26px rgba(11,13,16,.16);transition:transform .2s,box-shadow .2s;overflow:hidden}
+.gcard::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.12) 50%,transparent 60%)}
+.gcard:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(11,13,16,.22)}
+.gc-brand{font:italic 800 16px/1 Archivo,Inter,sans-serif;font-stretch:125%;letter-spacing:.02em}
+.gcard b{font:italic 800 clamp(30px,4vw,40px)/1 Archivo,Inter,sans-serif;font-stretch:125%}
+.gc-go{font-size:14px;font-weight:600;color:#5CC8FF}
+.gc-custom{background:radial-gradient(120% 140% at 100% 0,#5CC8FF 0,#1d6fa8 60%)}.gc-custom .gc-go{color:#fff}.gc-custom b{font-size:clamp(24px,3vw,30px)}
+.gc-hero{max-width:440px;width:100%;margin-inline:auto;padding:28px 30px;transform:rotate(-4deg)}
+.gc-hero small{font:600 9px/1 Inter,sans-serif;letter-spacing:.32em;color:#c9d2dc;margin-top:-10px}
+.gc-hero b{font-size:clamp(40px,5vw,56px)}
+.gc-hero:hover{transform:rotate(-4deg)}
+.gsteps{list-style:none;counter-reset:g;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.gsteps li{counter-increment:g;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:6px}
+.gsteps li::before{content:counter(g);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e6f6ff;color:var(--blue-d);font-weight:800}
+.gsteps span{color:var(--mute)}
+@media(max-width:800px){.shero .sh-r .gc-hero{display:grid}}
+@media(max-width:600px){.gcards{grid-template-columns:1fr 1fr;gap:10px}.gcard{padding:14px;gap:8px}.gcard b{font-size:26px}.gc-custom{grid-column:1/-1;aspect-ratio:3.2}.gc-brand{font-size:13px}}
+body:has(nav details.menu[open]) .mbar{display:none}

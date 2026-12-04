@@ -424,3 +424,14 @@ function track(ev, params) { try { if (window.fbq) window.fbq("track", ev, param
   } catch (e) {}
   document.querySelectorAll("input[data-src]").forEach(i => { i.value = src || "direct / unknown"; });
 })();
+
+/* ---------- nav menu: close on outside click, link click or Escape ---------- */
+(function () {
+  const m = document.querySelector("nav details.menu");
+  if (!m) return;
+  document.addEventListener("click", ev => { if (m.open && !m.contains(ev.target)) m.open = false; });
+  m.addEventListener("click", ev => { if (ev.target.closest(".mpanel a")) m.open = false; });
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && m.open) { m.open = false; m.querySelector("summary").focus(); } });
+})();
+/* gift card purchase clicks */
+for (const a of document.querySelectorAll('a[href*="T8lMlb1LsTJZRPt7BKAV"]')) a.addEventListener("click", () => track("InitiateCheckout", { content_name: "Gift card" }));

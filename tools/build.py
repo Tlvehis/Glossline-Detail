@@ -347,6 +347,20 @@ def business_ld():
     }
 
 
+GIFT_URL = "https://app.urable.com/virtual-shop/HjsLaeZbSEwOreS89EKc/T8lMlb1LsTJZRPt7BKAV"  # Urable eGift Cards (private category link)
+
+
+def menu_panel():
+    svc = [("/#packages", "Prices &amp; packages"), ("/#membership", "Membership"), ("/ceramic-coating/", "Ceramic coating"),
+           ("/interior-detailing/", "Interior detailing"), ("/pet-hair-removal/", "Pet hair removal"), ("/exterior-wash/", "$59 Driveway Wash"),
+           ("/semi-truck-interior/", "Semi truck interior"), ("/fleet-detailing/", "Fleet detailing")]
+    more = [("/gift-cards/", "Gift cards"), ("/#quote", "Get a quote"), ("/#reviews", "Reviews"), ("/#work", "Our work"), ("/#area", "Service areas map")]
+    col = lambda t, items: f'<div class="mcol"><p class="mh">{t}</p>' + "".join(f'<a href="{h}">{n}</a>' for h, n in items) + "</div>"
+    areas = [(f"/{c['slug']}/", e(c["name"])) for c in CITIES]
+    return ('<div class="mpanel">' + col("Services", svc) + col("Areas", areas) + col("More", more)
+            + '<div class="mfoot"><a class="btn pri book-link" href="#book">Book online</a><a class="btn line" data-phone="tel" href="#">Call <span class="num"></span></a><a class="btn line" data-phone="sms" href="#">Text us</a></div></div>')
+
+
 def head(title, desc, path, extra_ld=None):
     url = SITE + path
     ld = business_ld()
@@ -383,9 +397,9 @@ def head(title, desc, path, extra_ld=None):
 <nav aria-label="Main"><div class="wrap">
   <a class="logo" href="/" aria-label="Glossline home"><span class="wm">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a>
   <div class="links">
-    <a href="/#packages">Prices</a><a href="/#membership">Membership</a><a href="/#reviews">Reviews</a><a href="/#area">Areas</a><a href="/#quote">Quote</a>
+    <a href="/#packages">Prices</a><a href="/#membership">Membership</a><a href="/#reviews">Reviews</a><a href="/#area">Areas</a><a href="/gift-cards/">Gift cards</a>
   </div>
-  <div class="navcta"><a class="btn pri book-link" href="#book">Book online</a></div>
+  <div class="navcta"><details class="menu"><summary aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Menu</span></summary>{menu_panel()}</details><a class="btn pri book-link" href="#book">Book online</a></div>
 </div></nav>
 <main id="main">
 """
@@ -396,7 +410,7 @@ def foot():
     return f"""</main>
 <footer><div class="wrap">
   <div class="fbrand"><a class="logo" href="/" aria-label="Glossline home"><span class="wm">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a><div class="social"><a href="https://www.instagram.com/glosslinetx/" target="_blank" rel="noopener" aria-label="Glossline on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.8v3.1c-1.5 0-2.9-.4-4-1.2v6.1c0 3.3-2.6 5.7-5.8 5.7S5 18.1 5 15s2.6-5.6 5.8-5.6c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 0 0-.9-.2c-1.4 0-2.6 1.1-2.6 2.5s1.2 2.5 2.6 2.5 2.6-1.1 2.6-2.6V3z"/></svg></a><a href="https://www.facebook.com/glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg></a></div></div>
-  <div class="fl">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for v in SERVICES)}{city_links}<a href="/exterior-wash/">$59 Driveway Wash</a><a href="/semi-truck-interior/">Semi truck interior</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
+  <div class="fl">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for v in SERVICES)}{city_links}<a href="/exterior-wash/">$59 Driveway Wash</a><a href="/semi-truck-interior/">Semi truck interior</a><a href="/gift-cards/">Gift cards</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
   <div class="legal">© <span id="yr">2026</span> Glossline Mobile Detailing. Formerly CarPlay Mobile Detailing. <a href="/terms/">Terms of Service</a> · <a href="/privacy/">Privacy Policy</a></div>
 </div></footer>
 """ + email_popup() + f"""<div class="mbar"><a class="btn pri book-link" href="#book">Book online now</a></div>
@@ -1175,6 +1189,50 @@ def semi_page():
     return out
 
 
+GIFT_AMOUNTS = [50, 100, 150, 250]
+GIFT_FAQ = [
+    ("How do gift cards work?", "Pick an amount and a card design, then choose to send it to yourself or straight to the person you're gifting. It's delivered by email with a code they use when paying for their detail."),
+    ("What can the gift card be used for?", "Any Glossline service: the Essential, Deluxe and Supreme Details, Express Detail, Interior Only, Wash & Wax, add-ons, ceramic coating and the maintenance membership."),
+    ("Can I choose my own amount?", "Yes. Pick one of the set amounts or choose Custom and enter any amount."),
+    ("How fast is it delivered?", "Right after checkout, by email. Great for last-minute gifts."),
+    ("Which amount covers a full detail?", "The Essential Detail starts at $250 and the Deluxe Detail at $300 for a small car. A $250 card covers an Essential Detail on most cars, and smaller cards go toward any service."),
+]
+
+
+def gift_page():
+    path = "/gift-cards/"
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Gift cards", "item": SITE + path}]}
+    cards = "".join(f'<a class="gcard" href="{GIFT_URL}" target="_blank" rel="noopener"><span class="gc-brand">GLOSSLINE</span><b>${a}</b><span class="gc-go">Buy &rarr;</span></a>' for a in GIFT_AMOUNTS)
+    cards += f'<a class="gcard gc-custom" href="{GIFT_URL}" target="_blank" rel="noopener"><span class="gc-brand">GLOSSLINE</span><b>Any amount</b><span class="gc-go">Choose custom &rarr;</span></a>'
+    out = head("Car Detailing Gift Cards | Glossline Mobile Detailing Houston",
+               "Give the gift of a clean car. Glossline eGift cards for mobile detailing in Houston, Tomball, Spring and Cypress. $50, $100, $150, $250 or any amount, delivered by email.",
+               path, [crumbs, faq_ld(GIFT_FAQ)])
+    out += f"""<header class="shero" id="top"><div class="wrap">
+  <div class="sh-l"><div class="crumbs"><a href="/">Home</a> / Gift cards</div>
+    <h1><span class="h1k">Gift cards</span>Give the gift of a clean car.</h1>
+    <p class="sh-sub">A Glossline detail at their driveway. Sent by email in minutes, good for any service.</p>
+    <div class="ctas"><a class="btn pri gift-link" href="{GIFT_URL}" target="_blank" rel="noopener">Buy a gift card</a><a class="btn line" href="#amounts">See amounts</a></div>
+    <p class="grate"><span class="rstars">{STAR*5}</span><b>5.0</b> from 700+ Google reviews</p>
+  </div>
+  <div class="sh-r"><div class="gcard gc-hero"><span class="gc-brand">GLOSSLINE</span><small>MOBILE DETAILING</small><b>Gift Card</b><span class="gc-go">Good for any detail</span></div></div>
+</div></header>
+<section class="band" id="amounts"><div class="wrap">
+  <div class="head"><span class="eyebrow">Pick an amount</span><h2>Gift cards from $50</h2><p class="lede">Tap an amount to buy. You'll pick a card design and who it goes to at checkout.</p></div>
+  <div class="gcards">{cards}</div>
+  <p class="feeline" style="text-align:center;margin-top:18px">A $250 card covers an Essential Detail on most cars. See <a href="/#packages">all prices</a>.</p>
+</div></section>
+<section class="band paper" id="how"><div class="wrap">
+  <div class="head"><span class="eyebrow">How it works</span><h2>Easy to give, easy to use</h2></div>
+  <ol class="gsteps"><li><b>Pick an amount and design</b><span>Birthday, holiday, thank you and more.</span></li><li><b>Send it by email</b><span>To yourself or straight to them, with a message.</span></li><li><b>They book a detail</b><span>We come to their home or office, and the card pays for it.</span></li></ol>
+  <div class="ctas" style="justify-content:center;margin-top:26px"><a class="btn pri gift-link" href="{GIFT_URL}" target="_blank" rel="noopener">Buy a gift card</a></div>
+</div></section>
+"""
+    out += review_cards() + faq(GIFT_FAQ) + foot()
+    return out
+
+
 def llms_txt():
     L = ["# Glossline Mobile Detailing", "",
          "> Mobile car detailing in the Houston, Texas area. Formerly CarPlay Mobile Detailing. Technicians come to the customer's home or office "
@@ -1274,6 +1332,7 @@ def main():
         (ROOT / v["slug"]).mkdir(exist_ok=True); (ROOT / v["slug"] / "index.html").write_text(service_page(v))
     (ROOT / "exterior-wash").mkdir(exist_ok=True); (ROOT / "exterior-wash" / "index.html").write_text(exterior_page())
     (ROOT / "semi-truck-interior").mkdir(exist_ok=True); (ROOT / "semi-truck-interior" / "index.html").write_text(semi_page())
+    (ROOT / "gift-cards").mkdir(exist_ok=True); (ROOT / "gift-cards" / "index.html").write_text(gift_page())
     # Short link for yard signs / QR codes: /book/ forwards to the Urable booking page.
     BOOK_URL = "https://app.urable.com/virtual-shop/HjsLaeZbSEwOreS89EKc"
     (ROOT / "book").mkdir(exist_ok=True)
@@ -1286,7 +1345,7 @@ def main():
     for slug, t, d, secs in (("terms", "Terms of Service", "Terms of service for Glossline Mobile Detailing: booking, pricing, payment, travel fee, cancellations, membership and ceramic coating offer.", TERMS),
                              ("privacy", "Privacy Policy", "How Glossline Mobile Detailing collects, uses and protects your information.", PRIVACY)):
         (ROOT / slug).mkdir(exist_ok=True); (ROOT / slug / "index.html").write_text(legal_page(slug, t, d, secs))
-    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES] + [f"/{h['slug']}/" for h in HOODS] + [f"/{v['slug']}/" for v in SERVICES] + ["/exterior-wash/", "/semi-truck-interior/", "/terms/", "/privacy/"]
+    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES] + [f"/{h['slug']}/" for h in HOODS] + [f"/{v['slug']}/" for v in SERVICES] + ["/exterior-wash/", "/semi-truck-interior/", "/gift-cards/", "/terms/", "/privacy/"]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
