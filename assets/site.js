@@ -213,7 +213,7 @@ function track(ev, params) { try { if (window.fbq) window.fbq("track", ev, param
   }
 })();
 
-/* ---------- custom quote form ---------- */
+/* ---------- custom quote form + instant estimate ---------- */
 (function () {
   const f = document.getElementById("qform");
   if (!f) return;
@@ -229,6 +229,105 @@ function track(ev, params) { try { if (window.fbq) window.fbq("track", ev, param
     else if ([...file.files].some(x => x.size > 8 * 1024 * 1024)) { note.textContent = "Each photo must be under 8 MB."; file.value = ""; }
     else note.textContent = "";
   });
+
+  // ---- instant estimate ----
+  let D; try { D = JSON.parse(f.dataset.est || ""); } catch (_) { return; }
+  const box = f.querySelector("[data-qest]"), out = f.querySelector("[data-qestv]");
+  const sizeSel = f.querySelector("[data-qsize]"), hint = f.querySelector("[data-qhint]");
+  const veh = f.elements.vehicle, cnt = f.elements.vehicles, svc = f.elements.service, loc = f.elements.location;
+  const chips = [...f.querySelectorAll(".qchip input")];
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const money = n => "$" + (Math.round(n * 100) / 100).toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  const norm = t => " " + String(t).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
+  const HEAVY = ["stained", "hl-stains", "miracle", "vomit", "bedbugs", "sand", "pet-heavy"];
+
+  // vehicle text -> size, using the same list as the price lookup
+  const VL = [];
+  if (typeof VEHICLE_GROUPS !== "undefined") {
+    for (const [size, block] of Object.entries(VEHICLE_GROUPS)) for (const line of block.trim().split("\n")) {
+      const [make, model, extra] = line.split("|");
+      const keys = [model, ...(extra ? extra.split(",") : [])].map(k => norm(k)).filter(k => k.trim().length > 1);
+      VL.push({ label: make + " " + model, size: +size, keys, make: norm(make) });
+    }
+  }
+  function detect(text) {
+    const t = norm(text); let best = null, bl = 0;
+    for (const v of VL) for (const k of v.keys) {
+      if (t.includes(k)) { const l = k.length + (t.includes(v.make) ? 50 : 0); if (l > bl) { bl = l; best = v; } }
+    }
+    return best;
+  }
+  let autoSize = true;
+  sizeSel.addEventListener("change", () => { autoSize = false; hint.textContent = "Size picked by you."; calc(); });
+  try { const s0 = localStorage.getItem("gl-size"); if (s0 != null && sizeSel.querySelector(`option[value="${s0}"]`)) sizeSel.value = s0; } catch (_) {}
+  veh.addEventListener("input", () => {
+    const m = detect(veh.value);
+    if (m && autoSize) { sizeSel.value = String(m.size); hint.innerHTML = `<b>${esc(m.label)}</b> is priced as a <b>${esc(sizeSel.selectedOptions[0].text)}</b>.`; }
+    else if (!m && autoSize && veh.value.trim().length > 3) hint.textContent = "Not sure of the size? Pick the closest one.";
+    calc();
+  });
+
+  function travel() {
+    const t = norm(loc.value);
+    for (const [town, zips] of Object.entries(D.towns)) {
+      if (t.includes(norm(town)) || zips.some(z => t.includes(" " + z + " "))) return town;
+    }
+    return null;
+  }
+  // pet hair: only one of light/heavy
+  chips.forEach(c => c.addEventListener("change", () => {
+    const a = D.adds.find(x => x.id === c.dataset.id);
+    if (c.checked && a && a.group) chips.forEach(o => { if (o !== c && D.adds.find(x => x.id === o.dataset.id)?.group === a.group) o.checked = false; });
+    calc();
+  }));
+  [cnt, svc].forEach(el => el.addEventListener("change", calc));
+  box.addEventListener("click", ev => { if (ev.target.closest("[data-qbook]")) { gconv(); track("Lead", { content_name: "Booking", content_category: "Instant quote" }); } });
+  loc.addEventListener("input", calc);
+
+  function calc() {
+    const size = +sizeSel.value, n = cnt.value.startsWith("4") ? 4 : +cnt.value || 1, fleet = cnt.value.startsWith("4");
+    const picked = chips.filter(c => c.checked).map(c => D.adds.find(a => a.id === c.dataset.id)).filter(Boolean);
+    let service = svc.value, rec = false;
+    if (/^Not sure/.test(service)) { rec = true; service = picked.some(a => HEAVY.includes(a.id)) ? "Supreme Detail" : "Deluxe Detail"; }
+    const town = travel(), fee = town && n < 2 ? D.fee : 0;
+    let html = "", summary = "";
+    const foot = `<div class="qest-cta"><a class="btn ink" data-qbook href="${BOOK_URL}" target="_blank" rel="noopener">Book online now</a><span>or send it below with photos and we'll confirm.</span></div>`;
+
+    if (size === 9) {
+      html = `<p class="qest-k">Instant estimate</p><p class="qest-t qest-sm">Custom price</p><p class="qest-s">Large vans are priced one by one. Send the form with a few photos and we'll reply with an exact price, usually same day.</p>`;
+      summary = "Large van: custom price";
+    } else if (service === "Maintenance membership") {
+      const m = D.plans[size];
+      html = `<p class="qest-k">Instant estimate</p><p class="qest-t">${money(m * n)}<small>/month</small></p>
+        <p class="qest-s">Membership for ${n > 1 ? n + " vehicles" : "a " + esc(D.sizes[size])}: 2 details a month, every 2 weeks.</p>
+        <ul class="qest-l"><li><span>${money(m)}/month per vehicle</span><span></span></li><li><span>One-time sign-up fee</span><span>${money(D.signup)}</span></li>
+        <li><span>Free 5-year ceramic coating + no sign-up fee</span><span>with 12 months</span></li><li><span>Add-ons</span><span>15% off</span></li></ul>`;
+      summary = `Membership ${money(m * n)}/month (${n} x ${D.sizes[size]}), $${D.signup} sign-up unless 12-month`;
+    } else if (service === "5-year ceramic coating") {
+      html = `<p class="qest-k">Instant estimate</p><p class="qest-t qest-sm">Free with membership</p>
+        <p class="qest-s">The 5-year ceramic coating is free when you join the every-2-weeks membership for 12 months. On its own, we price it after seeing photos of the paint.</p>
+        <p class="qest-alt"><a href="#membership">See membership prices &rarr;</a></p>`;
+      summary = "Ceramic coating: price after photos (free with 12-month membership)";
+    } else {
+      const base = D.pkgs[service][size];
+      const blocked = picked.filter(a => a.no.includes(service)), ok = picked.filter(a => !a.no.includes(service));
+      const per = base + ok.reduce((t, a) => t + a.price, 0);
+      const total = per * n + fee;
+      const lines = [[service + (rec ? " (our pick)" : ""), base], ...ok.map(a => ["+ " + a.name, a.price])];
+      let li = lines.map(([t, v]) => `<li><span>${esc(t)}</span><span>${money(v)}</span></li>`).join("");
+      if (n > 1) li += `<li><span>&times; ${n} vehicles${fleet ? " (4+)" : ""}</span><span>${money(per * n)}</span></li>`;
+      if (town) li += `<li><span>Travel fee, ${esc(town)}</span><span>${fee ? money(fee) : "Waived (2+ cars)"}</span></li>`;
+      if (blocked.length) li += `<li class="qest-x"><span>${esc(blocked.map(a => a.name).join(", "))}: not part of ${esc(service)}</span><span></span></li>`;
+      const why = rec ? (service === "Supreme Detail" ? "Based on the extras you picked, the Supreme Detail (seat shampoo, clay bar, hand wax) is the right fit." : "Our most-booked detail, inside and out. Want it cheaper? The Essential Detail starts at " + money(D.pkgs["Essential Detail"][size]) + ".") : "";
+      html = `<p class="qest-k">Instant estimate</p><p class="qest-t">${money(total)}</p>
+        <p class="qest-s">${esc(service)} for ${n > 1 ? n + " vehicles" : "a " + esc(D.sizes[size])}${fleet ? ". Fleet discounts confirmed with your quote" : n > 1 ? ". Ask about our multi-car discount" : ""}.</p>
+        ${why ? `<p class="qest-why">${esc(why)}</p>` : ""}<ul class="qest-l">${li}</ul>`;
+      summary = `${service} x${n} (${D.sizes[size]})${ok.length ? " + " + ok.map(a => a.name).join(", ") : ""}${fee ? " + travel fee" : ""} = ${money(total)}${rec ? " [recommended]" : ""}`;
+    }
+    box.innerHTML = html + `<p class="qest-n">Final price confirmed on site before we start. Photos help us lock it in.</p>` + foot;
+    out.value = summary;
+  }
+  calc();
 })();
 
 /* ---------- 10% off email signup ---------- */

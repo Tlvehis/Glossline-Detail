@@ -559,6 +559,26 @@ def gallery(items):
 </div></section>"""
 
 
+RECENT = [  # (file stem, alt, width, height, css class, object-position) - newest customer photos, home page
+    ("urus-black", "A black Lamborghini Urus with a deep gloss after a Glossline exterior detail", 2576, 1932, "big", ""),
+    ("corvette-c8-black", "A black C8 Corvette detailed on site, with the Glossline van behind it", 1932, 2576, "", "50% 62%"),
+    ("amg-gle-black", "A black Mercedes-AMG GLE detailed in a customer's driveway", 1932, 2576, "", "40% 72%"),
+    ("acura-integra-black", "A black Acura Integra after a driveway detail, with the Glossline van parked behind", 1932, 2576, "", "40% 68%"),
+    ("corvette-c8-interior", "A Corvette interior with suede and red leather seats, cleaned and conditioned", 2576, 1862, "", "45% 50%"),
+]
+
+
+def recent_work():
+    figs = "".join(
+        f'<figure class="wk-i {c}"><img{f' style="object-position:{pos}"' if pos else ""} src="/img/work/{n}-1200.webp" '
+        f'srcset="/img/work/{n}-640.webp 640w, /img/work/{n}-1200.webp 1200w" sizes="(max-width:700px) 50vw, 33vw" '
+        f'alt="{e(a)}" loading="lazy" width="{w}" height="{h}"></figure>' for n, a, w, h, c, pos in RECENT)
+    return f"""<section class="band paper" id="work"><div class="wrap">
+  <div class="head"><span class="eyebrow">Recent work</span><h2>Fresh off the driveway</h2><p class="lede">Real customer cars, detailed where they park.</p></div>
+  <div class="wk">{figs}</div>
+</div></section>"""
+
+
 def crew():
     stars = STAR * 5
     happy = "".join(f'<img src="/img/crew/c{n}.webp" alt="Glossline technicians with a happy customer and their detailed car" loading="lazy" width="700" height="875">'
@@ -612,45 +632,63 @@ def why(heading="Detailing made easy"):
 </div></section>"""
 
 
+TRAVEL_TOWNS = {  # $50 travel fee areas: names and ZIP codes, used by the instant estimate
+    "Magnolia": ["77354", "77355"], "The Woodlands": ["77380", "77381", "77382", "77384", "77385", "77387"],
+    "Katy": ["77449", "77450", "77491", "77492", "77493", "77494"], "Humble": ["77338", "77339", "77345", "77346", "77347", "77396"],
+    "Sugar Land": ["77478", "77479", "77487", "77496", "77498"], "Pearland": ["77581", "77584", "77588"]}
+TRAVEL_FEE = 50
+MEMBER_SIGNUP = 99
+
+
 def quote():
     pk = "".join(f'<option>{e(p["name"])}</option>' for p in PACKAGES)
+    est = {"sizes": SIZES, "fee": TRAVEL_FEE, "towns": TRAVEL_TOWNS, "signup": MEMBER_SIGNUP,
+           "plans": [PLANS[0][1], PLANS[0][1], PLANS[1][1], PLANS[2][1]],  # by vehicle size: car, SUV, 3rd-row/truck, minivan
+           "pkgs": {p["name"]: [float(x) for x in p["prices"]] for p in PACKAGES},
+           "adds": [{"id": a["id"], "name": a["name"], "price": a["price"], "no": a.get("no", []), "group": a.get("group", "")} for a in ADDONS]}
+    sizes = "".join(f'<option value="{i}">{e(n)}</option>' for i, n in enumerate(SIZES)) + '<option value="9">Large van (Sprinter, Transit)</option>'
+    chips = "".join(f'<label class="qchip"><input type="checkbox" name="extras" value="{e(a["name"])}" data-id="{a["id"]}"><span>{e(a["name"])} <i>+${a["price"]}</i></span></label>' for a in ADDONS)
     return f"""<section class="band paper" id="quote"><div class="wrap qwrap">
   <div class="qintro">
-    <span class="eyebrow">Custom quote</span>
-    <h2>Get a quote for your vehicle</h2>
-    <p class="lede">Stains, pet hair, several cars or a fleet? Send photos and get an exact price, usually same day. No obligation.</p>
+    <span class="eyebrow">Instant quote</span>
+    <h2>Get your price in seconds</h2>
+    <p class="lede">Enter your vehicle and what it needs. Your estimate updates as you go. Send it to us with photos and we'll lock in an exact price, usually same day.</p>
     <p class="qalt">Prefer to text? <a data-phone="sms" href="#">Send photos by text</a></p>
   </div>
-  <form class="qform" id="qform" action="https://formsubmit.co/{QUOTE_EMAIL}" method="POST" enctype="multipart/form-data">
+  <form class="qform" id="qform" action="https://formsubmit.co/{QUOTE_EMAIL}" method="POST" enctype="multipart/form-data" data-est="{e(json.dumps(est, separators=(',', ':')))}">
     <input type="hidden" name="_subject" value="New quote request from glosslinetx.com">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="came_from" data-src>
     <input type="hidden" name="_next" value="{SITE}/?quote=sent#quote">
+    <input type="hidden" name="instant_estimate" data-qestv>
     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="qrow">
+      <label>Vehicle (year, make, model)<input name="vehicle" placeholder="e.g. 2021 Toyota Highlander" autocomplete="off" required></label>
+      <label>Number of vehicles<select name="vehicles"><option>1</option><option>2</option><option>3</option><option>4+ / fleet</option></select></label>
+    </div>
+    <div class="qrow">
+      <label>Vehicle size<select name="vehicle_size" data-qsize>{sizes}</select><small class="qhint" data-qhint>Type your vehicle and we'll pick this for you.</small></label>
+      <label>Service<select name="service">{pk}<option>Maintenance membership</option><option>5-year ceramic coating</option><option selected>Not sure, recommend one</option></select></label>
+    </div>
+    <fieldset class="qx"><legend>Anything extra? <span>(optional)</span></legend><div class="qchips">{chips}</div></fieldset>
+    <label>ZIP code or city<input name="location" autocomplete="postal-code" placeholder="e.g. 77379 or Spring" required></label>
+    <div class="qest" data-qest aria-live="polite"></div>
     <div class="qrow">
       <label>Full name<input name="name" autocomplete="name" required></label>
       <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
     </div>
     <div class="qrow">
       <label>Email<input name="email" type="email" autocomplete="email"></label>
-      <label>ZIP code or city<input name="location" autocomplete="postal-code" required></label>
-    </div>
-    <div class="qrow">
-      <label>Vehicle (year, make, model)<input name="vehicle" placeholder="e.g. 2021 Toyota Highlander" required></label>
-      <label>Number of vehicles<select name="vehicles"><option>1</option><option>2</option><option>3</option><option>4+ / fleet</option></select></label>
-    </div>
-    <div class="qrow">
-      <label>Service you're interested in<select name="service">{pk}<option>Maintenance membership</option><option>5-year ceramic coating</option><option selected>Not sure, recommend one</option></select></label>
       <label>Preferred date<input name="preferred_date" type="date"></label>
     </div>
-    <label>Tell us about the condition<textarea name="details" rows="4" placeholder="Stains, pet hair, smells, scratches, anything we should know"></textarea></label>
+    <label>Tell us about the condition<textarea name="details" rows="3" placeholder="Stains, pet hair, smells, scratches, anything we should know"></textarea></label>
     <label class="qfile">Photos (optional, up to 5)<input name="attachment" type="file" accept="image/*" multiple></label>
     <fieldset class="qpref"><legend>Best way to reach you</legend>
       <label><input type="radio" name="contact_by" value="Text" checked> Text</label>
       <label><input type="radio" name="contact_by" value="Call"> Call</label>
       <label><input type="radio" name="contact_by" value="Email"> Email</label>
     </fieldset>
-    <button class="btn pri" type="submit">Request my quote</button>
+    <button class="btn pri" type="submit">Send my quote</button>
     <p class="qnote" role="status" aria-live="polite"></p>
     <p class="qfine">We only use your details to send your quote. No spam.</p>
   </form>
@@ -833,7 +871,7 @@ def homepage():
                "/", [faq_ld(FAQS)])
     out += hero("Mobile car detailing in Houston, TX", "We come to you.",
                 "Showroom-level detailing at your home or office. We bring water and power.")
-    out += coat_banner() + why() + review_cards() + showcase() + packages() + membership() + steps() + quote() + area() + faq(FAQS) + email_offer() + book() + foot()
+    out += coat_banner() + why() + review_cards() + showcase() + recent_work() + packages() + membership() + steps() + quote() + area() + faq(FAQS) + email_offer() + book() + foot()
     return out
 
 
