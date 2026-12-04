@@ -5,6 +5,7 @@ const INSTAGRAM = "glosslinetx"; // handle without the @
 /* ================================== */
 
 /* Meta Pixel events (base code + PageView are in each page's <head>) */
+function gcontact() { try { if (window.gtag) window.gtag("event", "conversion", { send_to: "AW-17873053982/UfN3CLWkx-4bEJ7SxMpC" }); } catch (e) {} }
 function gconv() { try { if (window.gtag) window.gtag("event", "conversion", { send_to: "AW-17873053982/w9jrCNjpvsQdEJ7SxMpC" }); } catch (e) {} }
 function track(ev, params) { try { if (window.fbq) window.fbq("track", ev, params || {}); } catch (e) {} }
 
@@ -23,7 +24,7 @@ function track(ev, params) { try { if (window.fbq) window.fbq("track", ev, param
       el.href = (el.dataset.phone === "sms" ? "sms:+1" : "tel:+1") + PHONE;
       const t = el.querySelector(".num"); if (t) t.textContent = pretty;
       el.classList.add("on");
-      el.addEventListener("click", () => track("Contact", { content_name: el.dataset.phone === "sms" ? "Text" : "Call" }));
+      el.addEventListener("click", () => { gcontact(); track("Contact", { content_name: el.dataset.phone === "sms" ? "Text" : "Call" }); });
     }
   }
   for (const a of document.querySelectorAll("[data-ig]")) {
@@ -218,7 +219,7 @@ function track(ev, params) { try { if (window.fbq) window.fbq("track", ev, param
   const f = document.getElementById("qform");
   if (!f) return;
   const note = f.querySelector(".qnote");
-  f.addEventListener("submit", () => track("Lead", { content_name: "Custom quote" }));
+  f.addEventListener("submit", () => { gcontact(); track("Lead", { content_name: "Custom quote" }); });
   if (/[?&]quote=sent/.test(location.search)) {
     note.textContent = "Thanks! Your quote request was sent. We'll get back to you shortly.";
     note.classList.add("ok");
@@ -435,3 +436,5 @@ function track(ev, params) { try { if (window.fbq) window.fbq("track", ev, param
 })();
 /* gift card purchase clicks */
 for (const a of document.querySelectorAll('a[href*="T8lMlb1LsTJZRPt7BKAV"]')) a.addEventListener("click", () => track("InitiateCheckout", { content_name: "Gift card" }));
+
+for (const a of document.querySelectorAll('a[href^="mailto:"]')) a.addEventListener("click", () => gcontact());
