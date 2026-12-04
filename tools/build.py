@@ -353,7 +353,7 @@ GIFT_URL = "https://app.urable.com/virtual-shop/HjsLaeZbSEwOreS89EKc/T8lMlb1LsTJ
 def menu_panel():
     svc = [("/#packages", "Prices &amp; packages"), ("/#membership", "Membership"), ("/ceramic-coating/", "Ceramic coating"),
            ("/interior-detailing/", "Interior detailing"), ("/pet-hair-removal/", "Pet hair removal"), ("/exterior-wash/", "$59 Driveway Wash"),
-           ("/semi-truck-interior/", "Semi truck interior"), ("/fleet-detailing/", "Fleet detailing"), ("/engine-bay-cleaning/", "Engine bay cleaning"), ("/upholstery-cleaning/", "Couch &amp; upholstery"), ("/window-tint-removal/", "Window tint removal"), ("/rv-detailing/", "RV detailing"), ("/heavy-equipment-detailing/", "Heavy equipment")]
+           ("/semi-truck-interior/", "Semi truck interior"), ("/fleet-detailing/", "Fleet detailing"), ("/engine-bay-cleaning/", "Engine bay cleaning"), ("/upholstery-cleaning/", "Couch &amp; upholstery"), ("/window-tint-removal/", "Window tint removal"), ("/rv-detailing/", "RV detailing"), ("/heavy-equipment-detailing/", "Heavy equipment"), ("/pressure-washing/", "Pressure washing")]
     more = [("/gift-cards/", "Gift cards"), ("/#quote", "Get a quote"), ("/#reviews", "Reviews"), ("/#work", "Our work"), ("/#area", "Service areas map")]
     col = lambda t, items: f'<div class="mcol"><p class="mh">{t}</p>' + "".join(f'<a href="{h}">{n}</a>' for h, n in items) + "</div>"
     areas = [(f"/{c['slug']}/", e(c["name"])) for c in CITIES]
@@ -1108,6 +1108,21 @@ SERVICES = [
               ("Do you come to the jobsite?", "Yes. We clean your equipment where it's parked, at your jobsite or yard."),
               ("Do you clean the cab?", "Yes. Add a cab interior detail to any machine."),
               ("Do you offer discounts for fleets?", "Yes. 3 or more machines in one visit get 10% off, and we can set up a regular schedule.")]),
+    dict(slug="pressure-washing", name="Driveway & sidewalk pressure washing", kicker="Driveway and sidewalk pressure washing",
+         title="Driveway & Sidewalk Pressure Washing in Tomball, Spring & Cypress | Glossline",
+         desc="Driveway, sidewalk and patio pressure washing with a surface cleaner: oil, mildew and dirt lifted, edges and joints rinsed. 2-car driveway $225, 3-car $299. Instant quote or custom quote.",
+         h1="Driveways that look brand new.", sub="Driveways, sidewalks and patios surface-cleaned and rinsed. 2-car driveway $225.",
+         go=("Get my price", "#calc"), photo="", alt="",
+         lead="Mildew, tire marks, oil spots and dirt make concrete look old. We pre-treat, clean with a rotary surface cleaner for an even, streak-free finish, then rinse the edges and joints.",
+         items=["Oil and rust spots pre-treated", "Rotary surface cleaner for even, no-stripe results", "Edges, joints and curbs detailed", "Mildew and algae treated", "Full rinse and cleanup"],
+         price="2-car driveway $225", prices="2-car driveway $225 · 3-car driveway $299 · Front sidewalk and walkway $99 · Patio or pool deck from $175 · Large or custom areas $0.40 per sq ft · $199 minimum",
+         extra="Big jobs, commercial lots, heavy oil stains or house washing? Send us a custom quote request with photos.",
+         cta=("Book pressure washing", "#book"),
+         calc=dict(kind="pw", items=[["2-car driveway", 225], ["3-car driveway", 299], ["Front sidewalk and walkway", 99], ["Patio or pool deck", 175]], sqft=0.40, minimum=199),
+         faq=[("How much does driveway pressure washing cost?", "A 2-car driveway is $225 and a 3-car driveway is $299. A front sidewalk and walkway is $99. Larger areas are $0.40 per square foot, with a $199 minimum."),
+              ("Can you remove oil stains?", "We pre-treat oil and rust spots. Old, deep stains often fade a lot but may not come out completely. Send a photo and we'll tell you what to expect."),
+              ("Do I need to be home?", "No. We need access to the area and an outside water spigot."),
+              ("Do you do commercial pressure washing?", "Yes. Send a custom quote request with the size and photos.")]),
 ]
 
 
@@ -1119,6 +1134,11 @@ def calc_section(v):
         fields = f"""<div class="qrow"><label>RV length (feet)<input type="number" min="15" max="50" value="30" data-c="len"></label>
       <label>Package<select data-c="rate">{opts}</select></label></div>"""
         note = f"Price = length × rate per foot. ${c['minimum']} minimum."
+    elif c["kind"] == "pw":
+        chips = "".join(f'<label class="qchip"><input type="checkbox" data-pi="{p}"{" checked" if i == 0 else ""}><span>{e(n)} <i>${p}</i></span></label>' for i, (n, p) in enumerate(c["items"]))
+        fields = f"""<fieldset class="qx"><legend>What needs cleaning?</legend><div class="qchips">{chips}</div></fieldset>
+    <div class="qrow"><label>Extra area (sq ft, optional)<input type="number" min="0" step="50" value="0" data-c="sq"></label><label>&nbsp;<small class="qhint">Patios, side yards or larger areas at ${c['sqft']:.2f}/sq ft</small></label></div>"""
+        note = f"Pick your areas. ${c['minimum']} minimum. We confirm the final price on site or from photos."
     else:
         opts = "".join(f'<option value="{p}">{e(n)}</option>' for n, p in c["types"])
         conds = "".join(f'<option value="{m}">{e(n)}</option>' for n, m in c["cond"])
@@ -1138,6 +1158,7 @@ def calc_section(v):
 <script>(function(){{var b=document.querySelector('[data-calc]');if(!b)return;var c=JSON.parse(b.dataset.calc);
 function g(k){{return b.querySelector('[data-c="'+k+'"]')}}function f(n){{return '$'+Math.round(n).toLocaleString()}}
 function run(){{var t,d;if(c.kind==='rv'){{var L=Math.max(0,+g('len').value||0),r=+g('rate').value;t=Math.max(c.minimum,L*r);d=L+' ft × $'+r+'/ft'+(L*r<c.minimum?' (minimum applies)':'');}}
+else if(c.kind==='pw'){{var sum=0,n=0;b.querySelectorAll('[data-pi]').forEach(function(x){{if(x.checked){{sum+=+x.dataset.pi;n++;}}}});var sq=Math.max(0,+g('sq').value||0);sum+=sq*c.sqft;t=Math.max(c.minimum,sum);d=(n?n+' area'+(n>1?'s':''):'')+(sq?(n?' + ':'')+sq+' sq ft':'')+(sum<c.minimum?' ($'+c.minimum+' minimum)':'');}}
 else{{var p=+g('type').value,m=+g('cond').value,q=Math.max(1,+g('qty').value||1),cab=g('cab').checked?c.cab:0,u=p*m+cab;t=u*q;var off=q>=3?t*c.bulk:0;t-=off;d=q+' × '+f(u)+(off?' − 10% fleet discount':'');}}
 g('out').textContent=f(t);g('detail').textContent=d;}}
 b.addEventListener('input',run);b.addEventListener('change',run);run();}})();</script>
@@ -1189,7 +1210,7 @@ def service_page(v):
     out += review_cards(offset=[x["slug"] for x in SERVICES].index(v["slug"]) + 1)
     if v["slug"] == "ceramic-coating":
         out += membership("Get the coating free", "Join every 2 weeks for 12 months and we coat your car for free.")
-    elif v["slug"] in ("fleet-detailing", "rv-detailing", "heavy-equipment-detailing"):
+    elif v["slug"] in ("fleet-detailing", "rv-detailing", "heavy-equipment-detailing", "pressure-washing"):
         out += quote()
     elif v["slug"] in ("upholstery-cleaning", "window-tint-removal", "engine-bay-cleaning"):
         pass
