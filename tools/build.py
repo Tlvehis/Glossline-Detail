@@ -1025,6 +1025,7 @@ SERVICES = [
          desc="Mobile fleet detailing for company cars, trucks and vans in Houston, Tomball, Spring and Cypress. We detail on site with our own water and power. Get a custom quote.",
          h1="Fleet detailing on your lot.", sub="Company cars, work trucks and vans, cleaned on site. Custom quotes, usually same day.",
          go=("Get a fleet quote", "#quote"), photo="fleet-trucks", alt="A group of white company pickup trucks detailed by Glossline",
+         gallery=[("fleet-f150s", "A row of white company Ford F-150s after an on-site fleet wash"), ("fleet-wrapped-truck", "A company-wrapped Chevy work truck after a detail"), ("fleet-service-van", "A white utility service van cleaned on site"), ("fleet-ram", "A white Ram work truck detailed at the yard"), ("fleet-flatbed", "A flatbed work truck with a headache rack after a wash"), ("rv-tech-ladder", "Glossline technician washing a large trailer from a ladder")],
          lead="Clean vehicles make your company look good. We come to your office, yard or lot with our own water and power, so your vehicles never leave.",
          items=["Company cars, work trucks and vans", "Exterior washes and full details", "Weekly, every-2-weeks or monthly schedules", "One invoice for the whole fleet"],
          price="Custom quote", prices="Pricing depends on the number of vehicles, their size and how often we come.",
