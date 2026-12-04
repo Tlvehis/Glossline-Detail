@@ -1154,7 +1154,7 @@ def semi_page():
     <div class="ctas"><a class="btn pri" data-phone="sms" href="#">Text us to book</a><a class="btn line" data-phone="tel" href="#">Call <span class="num"></span></a></div>
     <p class="grate"><span class="rstars">{STAR*5}</span><b>5.0</b> from 700+ Google reviews · You pay after</p>
   </div>
-  <div class="sh-r"><img src="/img/work/lambo-interior.webp" alt="A vehicle interior after a deep Glossline interior detail" width="900" height="675" fetchpriority="high"></div>
+  <div class="sh-r"><img src="/img/work/semi-cab-1200.webp" srcset="/img/work/semi-cab-700.webp 700w, /img/work/semi-cab-1200.webp 1200w" sizes="(max-width:800px) 100vw, 50vw" alt="A clean Freightliner semi truck cab after a Glossline interior detail: dash, steering wheel, seat and floor mat" width="1200" height="750" fetchpriority="high"></div>
 </div></header>
 <section class="band" id="included"><div class="wrap twocol">
   <div class="prose">
