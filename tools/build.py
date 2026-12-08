@@ -561,7 +561,7 @@ def wash_membership():
   <div class="price">$<b class="pn">{w}</b><span>/month</span></div>
   <span class="visits">2 hand washes a month</span>
   <span class="per">${("%.2f" % (w / 2)).replace(".00", "")} a wash</span>
-  <a class="btn {'pri' if f else 'ink'} book-link" href="#book">Join the Hand Wash Membership</a></article>""" for v, w, f in WASH_PLANS)
+  <a class="btn {'pri' if f else 'ink'}" href="https://app.urable.com/virtual-shop/HjsLaeZbSEwOreS89EKc/x8ZRMHgSeLJXOkd5iNVb" target="_blank" rel="noopener">Join the Hand Wash Membership</a></article>""" for v, w, f in WASH_PLANS)
     perks = "".join(f"<div><b>{e(t)}</b>{e(d)}</div>" for t, d in WASH_PERKS)
     inc = ", ".join(WASH_ITEMS).lower().capitalize()
     return f"""<div class="head split" id="wash-membership" style="margin-top:56px">
