@@ -75,6 +75,13 @@ MEMBER_PERKS = [("Priority scheduling", "Members get first pick of times."),
                 ("$99 sign-up fee", "One time, for the deeper first clean. Waived with the free coating offer."),
                 ("Protects your coating", "Frequent cleaning helps preserve your 5-year ceramic coating."),
                 ("3-month minimum", "Then cancel any time.")]
+# Exterior-only hand wash membership: 2 hand washes a month, whole service area, no coating offer.
+WASH_PLANS = [("Cars & sedans", 89, False), ("SUVs & trucks", 99, True), ("3rd-row SUVs & minivans", 109, False)]
+WASH_ITEMS = ["Hand wash", "Spray wax", "Wheels cleaned", "Tire shine", "Exterior windows"]
+WASH_PERKS = [("Exterior only", "No interior work. Need the inside done? Add a one-time detail any time."),
+              ("No sign-up fee", "Start with your first wash."),
+              ("Priority scheduling", "Members get first pick of times."),
+              ("3-month minimum", "Then cancel any time.")]
 
 BA = [  # (file stem, caption)
     ("console-glossy", "Console and cupholders"),
@@ -123,6 +130,8 @@ FAQS = [
     ("Do you offer same-day service?", "Yes, when a spot is open. Text us and we'll fit you in if we can."),
     ("How does the membership work?",
      "2 details a month (every 2 weeks): $250 a month for cars, $275 for SUVs and trucks, $300 for 3rd-row SUVs and minivans. $99 one-time sign-up fee, 3-month minimum, then month to month. Members get priority scheduling and 15% off add-ons. A 12-month commitment adds a free 5-year ceramic coating and waives the sign-up fee. Frequent cleaning also helps preserve the 5-year ceramic coating."),
+    ("Do you have an exterior-only membership?",
+     "Yes. The Hand Wash Membership is 2 exterior hand washes a month (every 2 weeks): $89 a month for cars, $99 for SUVs and trucks, $109 for 3rd-row SUVs and minivans. Each wash includes a hand wash, spray wax, wheels cleaned, tire shine and exterior windows. No interior work, no sign-up fee, 3-month minimum, then month to month. It does not include the free ceramic coating."),
     ("Is this still CarPlay Mobile Detailing?", "Yes. CarPlay Mobile Detailing is now Glossline. Same owner, same team, same standards."),
 ]
 
@@ -543,7 +552,24 @@ def membership(heading="Maintenance membership", lede="2 details a month, every 
   <div class="plans">{plans}</div>
   {coating_offer()}
   <div class="incl">{perks}</div>
+  {wash_membership()}
 </div></section>"""
+
+
+def wash_membership():
+    plans = "".join(f"""<article class="plan{' feat' if f else ''}"><span class="veh">{e(v)}</span>
+  <div class="price">$<b class="pn">{w}</b><span>/month</span></div>
+  <span class="visits">2 hand washes a month</span>
+  <span class="per">${("%.2f" % (w / 2)).replace(".00", "")} a wash</span>
+  <a class="btn {'pri' if f else 'ink'} book-link" href="#book">Join the Hand Wash Membership</a></article>""" for v, w, f in WASH_PLANS)
+    perks = "".join(f"<div><b>{e(t)}</b>{e(d)}</div>" for t, d in WASH_PERKS)
+    inc = ", ".join(WASH_ITEMS).lower().capitalize()
+    return f"""<div class="head split" id="wash-membership" style="margin-top:56px">
+    <div style="display:grid;gap:14px"><span class="eyebrow">Exterior only</span><h2>Hand Wash Membership</h2>
+      <p class="lede">A hand wash every 2 weeks, at your home or office. {e(inc)}. No interior.</p></div>
+  </div>
+  <div class="plans">{plans}</div>
+  <div class="incl">{perks}</div>"""
 
 
 def ba_fig(stem, cap, eager=False):
@@ -682,7 +708,7 @@ def quote():
     </div>
     <div class="qrow">
       <label>Vehicle size<select name="vehicle_size" data-qsize>{sizes}</select><small class="qhint" data-qhint>Type your vehicle and we'll pick this for you.</small></label>
-      <label>Service<select name="service">{pk}<option>Maintenance membership</option><option>5-year ceramic coating</option><option selected>Not sure, recommend one</option></select></label>
+      <label>Service<select name="service">{pk}<option>Maintenance membership</option><option>Hand Wash Membership (exterior only)</option><option>5-year ceramic coating</option><option selected>Not sure, recommend one</option></select></label>
     </div>
     <fieldset class="qx"><legend>Anything extra? <span>(optional)</span></legend><div class="qchips">{chips}</div></fieldset>
     <label>ZIP code or city<input name="location" autocomplete="postal-code" placeholder="e.g. 77379 or Spring" required></label>
@@ -1351,6 +1377,7 @@ def exterior_page():
     <ul class="mlist">{inc}<li><b>Bug removal</b> +${EXT['bug']}</li></ul>
     <p class="feeline">Only available within {EXT['radius']} miles of our shop at <a href="https://www.google.com/maps/search/?api=1&amp;query={EXT['addr'].replace(' ', '+').replace(',', '%2C')}" target="_blank" rel="noopener">{e(EXT['addr'])}</a>. Not sure if you're in range? <a data-phone="sms" href="#">Text us your address</a>.</p>
     <p>Want wheel wells and door jambs too? See <a href="/#packages">Wash &amp; Wax</a>.</p>
+    <p>Want it every 2 weeks, anywhere we serve? Join the <a href="/#wash-membership">Hand Wash Membership</a> from $89 a month.</p>
     <div class="ctas"><a class="btn pri book-link" href="#book">Book the Driveway Wash</a><a class="btn line" href="/#packages">See all packages</a></div>
   </div>
   <img src="/img/work/045.webp" alt="Green BMW M4 after an exterior hand wash" loading="lazy" width="900" height="675">
@@ -1420,7 +1447,7 @@ def semi_page():
 GIFT_AMOUNTS = [50, 100, 150, 250]
 GIFT_FAQ = [
     ("How do gift cards work?", "Pick an amount and a card design, then choose to send it to yourself or straight to the person you're gifting. It's delivered by email with a code they use when paying for their detail."),
-    ("What can the gift card be used for?", "Any Glossline service: the Essential, Deluxe and Supreme Details, Express Detail, Interior Only, Wash & Wax, add-ons, ceramic coating and the maintenance membership."),
+    ("What can the gift card be used for?", "Any Glossline service: the Essential, Deluxe and Supreme Details, Express Detail, Interior Only, Wash & Wax, add-ons, ceramic coating, the maintenance membership and the Hand Wash Membership."),
     ("Can I choose my own amount?", "Yes. Pick one of the set amounts or choose Custom and enter any amount."),
     ("How fast is it delivered?", "Right after checkout, by email. Great for last-minute gifts."),
     ("Which amount covers a full detail?", "The Essential Detail starts at $250 and the Deluxe Detail at $300 for a small car. A $250 card covers an Essential Detail on most cars, and smaller cards go toward any service."),
@@ -1493,6 +1520,9 @@ def llms_txt():
           "- 2 details a month (every 2 weeks): " + " / ".join(f"${w}/month ({v})" for v, w, f in PLANS),
           "- $99 one-time sign-up fee, priority scheduling, 15% off add-ons, 3-month minimum",
           "- Free 5-year ceramic coating with the every-2-weeks plan on a 12-month commitment (sign-up fee waived)",
+          "", "## Hand Wash Membership (exterior only)",
+          "- 2 exterior hand washes a month (every 2 weeks): " + " / ".join(f"${w}/month ({v})" for v, w, f in WASH_PLANS),
+          "- Each wash: " + ", ".join(WASH_ITEMS) + ". No interior work. No sign-up fee, 3-month minimum, then month to month. Whole service area. No ceramic coating offer.",
           "", "## Pages", f"- Home: {SITE}/"] + [f"- Mobile car detailing in {c['name']}, TX: {SITE}/{c['slug']}/" for c in CITIES] + [f"- Mobile detailing and membership in {h.get('title', h['name'])}, {h['city']}: {SITE}/{h['slug']}/" for h in HOODS]
     L += ["", "## FAQ"] + [f"- Q: {q}\n  A: {a}" for q, a in FAQS]
     return "\n".join(L) + "\n"
@@ -1527,6 +1557,7 @@ TERMS = [
     ("Results and pre-existing conditions", ["We work hard to get every vehicle as clean as possible, but some stains, odors, scratches and wear may not come out completely. We are not responsible for pre-existing damage or conditions, including worn or damaged paint, trim, leather, upholstery, electronics or aftermarket parts. If you have a concern about the work, please contact us within 24 hours of the service so we can look at it."]),
     ("Same-day detailing", ["Same-day detailing depends on availability."]),
     ("Maintenance membership", ["Membership plans are billed monthly and renew automatically until cancelled. Plans include a one-time $99 sign-up fee and a 3-month minimum, after which the plan is month to month. Members receive priority scheduling and 15% off add-ons. Plan prices depend on vehicle size."]),
+    ("Hand Wash Membership", ["The Hand Wash Membership is exterior only: 2 hand washes a month, billed monthly and renewing automatically until cancelled. There is no sign-up fee and a 3-month minimum, after which the plan is month to month. Prices depend on vehicle size. It does not include the free ceramic coating offer. Travel fees apply per visit in travel-fee areas."]),
     ("Free 5-year ceramic coating offer", ["The free 5-year ceramic coating is available with the every-2-weeks membership plan on a 12-month commitment, billed monthly; the sign-up fee is waived. The coating includes a hand wash, wheels cleaned, clay bar treatment, 5-year ceramic coating and tire shine. Coating value: $999 small car, $1,149 mid-size SUV, $1,299 truck, $1,500 3rd-row SUV, $1,349 minivan. If the membership is cancelled before the 12 months are complete, you agree to pay the unused part of the coating value, prorated by month (for example, $83.25 for each month left for a small car). One vehicle per plan. The coating has no cash value."]),
     ("10% off email offer", ["The 10% off code is for a customer's first detail, one use per customer, and cannot be combined with other offers or applied to memberships unless we say otherwise. We may change or end the offer at any time."]),
     ("Photos", ["We may take before and after photos of the vehicle to document our work. We may use photos of the vehicle (not of you, your home address or license plate) in our marketing. If you'd prefer we don't, tell us before the service."]),
