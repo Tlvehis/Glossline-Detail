@@ -15,19 +15,11 @@ SIZES = ["Small car", "Mid-size SUV", "3rd-row SUV / truck", "Minivan"]
 
 # The four packages, in the order shown on the site.
 PACKAGES = [
-    dict(name="Express Detail", what="A quick refresh inside and out for a car that's already in good shape.",
-         prices=["125", "130", "137.50", "150"],
-         items=["Quick dusting", "Vacuum (trunk not included)", "Hand wash", "Tire shine", "Windows inside and out"]),
-    dict(name="Mini Interior Detail", what="An affordable inside-only clean to keep a daily driver fresh.",
-         prices=["157.50", "162.50", "187.50", "200"],
-         items=["Full vacuum, including under the seats", "Dash, console and door panels wiped down",
-                "Compressed-air blowout of cupholders and vents", "Floor mats cleaned", "Interior windows"
-                ]),
     dict(name="Wash & Wax", what="Exterior only. A premium hand wash finished with wax.",
          prices=["175", "200", "275", "300"],
          items=["Premium hand wash", "Spray wax", "Wheels and wheel wells detailed", "Tire shine", "Exterior windows", "Door jambs detailed"]),
     dict(name="Interior Only", what="Everything inside deep cleaned. No exterior work.",
-         prices=["315", "325", "375", "400"],
+         prices=["315", "325", "350", "400"],
          items=["Panels, dash and console dusted", "Compressed-air blowout of cupholders and crevices",
                 "Full interior vacuum", "Seat shampoo (hot water extraction)", "Leather seats exfoliated", "Floor mats cleaned", "Interior windows"]),
     dict(name="Essential Detail", what="Our popular inside-and-out detail for a car that needs a real clean.",
@@ -113,7 +105,7 @@ FAQS = [
     ("How long does it take?",
      "Usually 2 to 3 hours. A car in rough shape can take 4 to 5."),
     ("Which package is right for me?",
-     "Quick refresh: Express. Outside only: Wash & Wax. Inside only: Interior Only. Full inside and out: Essential or Deluxe. Kids, pets, stains or selling the car: Supreme."),
+     "Outside only: Wash & Wax. Inside only: Interior Only. Full inside and out: Essential or Deluxe. Kids, pets, stains or selling the car: Supreme."),
     ("Why does it cost more than a car wash?",
      "We take as long as the car needs and clean every crevice, so it lasts. If you want a quick 30-minute wash, we're not the right fit."),
     ("Can a detail help when I sell or trade in my car?",
@@ -361,7 +353,7 @@ GIFT_URL = "https://app.urable.com/virtual-shop/HjsLaeZbSEwOreS89EKc/T8lMlb1LsTJ
 
 def menu_panel():
     svc = [("/#packages", "Prices &amp; packages"), ("/#membership", "Membership"), ("/ceramic-coating/", "Ceramic coating"),
-           ("/interior-detailing/", "Interior detailing"), ("/pet-hair-removal/", "Pet hair removal"), ("/exterior-wash/", "$59 Driveway Wash"),
+           ("/interior-detailing/", "Interior detailing"), ("/pet-hair-removal/", "Pet hair removal"),
            ("/semi-truck-interior/", "Semi truck interior"), ("/fleet-detailing/", "Fleet detailing"), ("/commercial-vehicle-detailing/", "Commercial vans &amp; trucks"), ("/paint-correction/", "Paint correction"), ("/engine-bay-cleaning/", "Engine bay cleaning"), ("/headlight-restoration/", "Headlight restoration"), ("/golf-cart-atv-detailing/", "Golf cart &amp; ATV"), ("/upholstery-cleaning/", "Couch &amp; upholstery"), ("/window-tinting/", "Window tinting"), ("/ceramic-tint/", "Ceramic tint"), ("/window-tint-removal/", "Window tint removal"), ("/rv-detailing/", "RV detailing"), ("/heavy-equipment-detailing/", "Heavy equipment"), ("/pressure-washing/", "Pressure washing")]
     more = [("/gift-cards/", "Gift cards"), ("/#quote", "Get a quote"), ("/#reviews", "Reviews"), ("/#work", "Our work"), ("/#area", "Service areas map")]
     col = lambda t, items: f'<div class="mcol"><p class="mh">{t}</p>' + "".join(f'<a href="{h}">{n}</a>' for h, n in items) + "</div>"
@@ -419,7 +411,7 @@ def foot():
     return f"""</main>
 <footer><div class="wrap">
   <div class="fbrand"><a class="logo" href="/" aria-label="Glossline home"><span class="wm">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a><div class="social"><a href="https://www.instagram.com/glosslinetx/" target="_blank" rel="noopener" aria-label="Glossline on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.8v3.1c-1.5 0-2.9-.4-4-1.2v6.1c0 3.3-2.6 5.7-5.8 5.7S5 18.1 5 15s2.6-5.6 5.8-5.6c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 0 0-.9-.2c-1.4 0-2.6 1.1-2.6 2.5s1.2 2.5 2.6 2.5 2.6-1.1 2.6-2.6V3z"/></svg></a><a href="https://www.facebook.com/glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg></a></div></div>
-  <div class="fl">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for v in SERVICES)}{city_links}<a href="/exterior-wash/">$59 Driveway Wash</a><a href="/semi-truck-interior/">Semi truck interior</a><a href="/gift-cards/">Gift cards</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
+  <div class="fl">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for v in SERVICES)}{city_links}<a href="/semi-truck-interior/">Semi truck interior</a><a href="/gift-cards/">Gift cards</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
   <div class="legal">© <span id="yr">2026</span> Glossline Mobile Detailing. Formerly CarPlay Mobile Detailing. <a href="/terms/">Terms of Service</a> · <a href="/privacy/">Privacy Policy</a></div>
 </div></footer>
 """ + email_popup() + f"""<div class="mbar"><a class="btn pri book-link" href="#book">Book online now</a></div>
@@ -489,7 +481,6 @@ def packages(heading="Packages and prices"):
   <div class="head split"><div style="display:grid;gap:12px"><span class="eyebrow">Detail packages</span><h2>{e(heading)}</h2></div>
     <div class="sizes" role="group" aria-label="Vehicle size">{sizes}</div></div>
   <div class="pkgs four">{''.join(pkg_card(p) for p in PACKAGES)}</div>
-  <p class="extlink">Live within 5 miles of our shop? <a href="/exterior-wash/"><b>Get the $59 Driveway Wash</b> &rarr;</a></p>
   {builder()}
   {price_table()}
   <p class="note">Starting prices. We confirm the final price on site before we start, based on size and condition. You pay after.</p>
@@ -1019,15 +1010,15 @@ SERVICES = [
               ("Can you coat my car at home?", "Yes. We bring water and power and do the whole job in your driveway or garage.")]),
     dict(slug="interior-detailing", name="Interior detailing", kicker="Mobile interior detailing",
          title="Mobile Interior Car Detailing in Houston, Tomball & Spring | Glossline",
-         desc="Mobile interior car detailing at your home or office: seat shampoo, full vacuum, dash and console, leather, mats and windows. Mini Interior from $157.50, full Interior Only from $315. 700+ five-star reviews.",
-         h1="Interior detailing that feels new again.", sub="Every surface inside, deep cleaned at your home or office. Mini Interior from $157.50.",
+         desc="Mobile interior car detailing at your home or office: seat shampoo, full vacuum, dash and console, leather, mats and windows. Interior Only from $315. 700+ five-star reviews.",
+         h1="Interior detailing that feels new again.", sub="Every surface inside, deep cleaned at your home or office. From $315.",
          go=("See interior prices", "#svc"), photo="lambo-interior", alt="Glossline technician detailing a car interior",
          lead="Crumbs, dust, stains and smells, gone. We clean every surface inside your car without you leaving home.",
          items=["Panels, dash and console dusted", "Compressed-air blowout of cupholders and crevices", "Full interior vacuum", "Seat shampoo (hot water extraction)", "Leather seats exfoliated", "Floor mats cleaned", "Interior windows"],
-         price="From $315", prices="$315 small car · $325 mid-size SUV · $375 3rd-row SUV / truck · $400 minivan",
+         price="From $315", prices="$315 small car · $325 mid-size SUV · $350 3rd-row SUV / truck · $400 minivan",
          extra="Seat shampoo is included. Add pet hair removal (from $35) if you need it. Want the outside too? The Supreme Detail does both, shampoo included.",
          cta=("Book interior detailing", "#book"), ba=[("seat-tan", "Cloth seat, stain removal"), ("console-glossy", "Console and cupholders"), ("rear-bench", "Back seat shampoo")],
-         faq=[("How much is an interior detail?", "The Mini Interior Detail is half the Interior Only price, starting at $157.50. Interior Only, our deep clean with seat shampoo included, is $315 for a small car, $325 for a mid-size SUV, $375 for a 3rd-row SUV or truck and $400 for a minivan."),
+         faq=[("How much is an interior detail?", "Interior Only, our deep clean with seat shampoo included, is $315 for a small car, $325 for a mid-size SUV, $350 for a 3rd-row SUV or truck and $400 for a minivan."),
               ("Can you get stains out of my seats?", "Yes. Interior Only and the Supreme Detail include seat shampoo, a deep hot water extraction of cloth seats. For heavily stained seats, add the $100 heavy stain add-on and text us photos. Most stains and odors lift out."),
               ("Do you clean leather?", "Yes. Leather seats are exfoliated in every interior detail. Add leather conditioner ($50) to keep them soft."),
               ("How long does an interior detail take?", "Most take 2 to 3 hours, depending on size and condition."),
@@ -1040,7 +1031,7 @@ SERVICES = [
          lead="Dog and cat hair weaves into carpet and cloth seats, so a vacuum alone won't get it. We use rubber tools, brushes and a lot of patience to pull it out.",
          items=["Seats and carpets", "Cargo area and trunk", "Floor mats", "Seat seams and crevices"],
          price="From $35", prices="Light pet hair $35 · Heavy, woven-in fur $75",
-         extra="Pet hair removal is an add-on to Interior Only, Express Detail or Deluxe Detail.",
+         extra="Pet hair removal is an add-on to Interior Only and every inside-and-out detail.",
          cta=("Book pet hair removal", "#book"), ba=[("pet-hair", "Pet hair removal"), ("stained-bench", "Rear bench shampoo"), ("cloth-seat", "Water stains lifted")],
          faq=[("How much does pet hair removal cost?", "Light pet hair is $35. Heavy fur that's woven deep into carpet and seats is $75. It's added to an interior package."),
               ("Which package should I pair it with?", "Interior Only if the outside is fine, or the Deluxe Detail for inside and out."),
@@ -1283,7 +1274,7 @@ b.addEventListener('input',run);b.addEventListener('change',run);run();}})();</s
 
 
 def svc_links(cur=None):
-    return '<p class="nearby"><b>Other services:</b> ' + ", ".join(f'<a href="/{x["slug"]}/">{e(x["name"])}</a>' for x in SERVICES if x["slug"] != cur) + ', <a href="/exterior-wash/">Driveway Wash</a>, <a href="/semi-truck-interior/">Semi truck interior</a></p>'
+    return '<p class="nearby"><b>Other services:</b> ' + ", ".join(f'<a href="/{x["slug"]}/">{e(x["name"])}</a>' for x in SERVICES if x["slug"] != cur) + ', <a href="/semi-truck-interior/">Semi truck interior</a></p>'
 
 
 def service_page(v):
@@ -1447,7 +1438,7 @@ def semi_page():
 GIFT_AMOUNTS = [50, 100, 150, 250]
 GIFT_FAQ = [
     ("How do gift cards work?", "Pick an amount and a card design, then choose to send it to yourself or straight to the person you're gifting. It's delivered by email with a code they use when paying for their detail."),
-    ("What can the gift card be used for?", "Any Glossline service: the Essential, Deluxe and Supreme Details, Express Detail, Interior Only, Wash & Wax, add-ons, ceramic coating, the maintenance membership and the Hand Wash Membership."),
+    ("What can the gift card be used for?", "Any Glossline service: the Essential, Deluxe and Supreme Details, Interior Only, Wash & Wax, add-ons, ceramic coating, the maintenance membership and the Hand Wash Membership."),
     ("Can I choose my own amount?", "Yes. Pick one of the set amounts or choose Custom and enter any amount."),
     ("How fast is it delivered?", "Right after checkout, by email. Great for last-minute gifts."),
     ("Which amount covers a full detail?", "The Essential Detail starts at $250 and the Deluxe Detail at $300 for a small car. A $250 card covers an Essential Detail on most cars, and smaller cards go toward any service."),
@@ -1513,7 +1504,6 @@ def llms_txt():
          "## Packages (starting prices: " + " / ".join(SIZES) + ")"]
     for p in PACKAGES:
         L.append(f"- {p['name']}: " + " / ".join("$" + x for x in p["prices"]) + f". {p['what']} Includes: " + ", ".join(p["items"]) + ".")
-    L.append("- Driveway Wash (only within 5 miles of our shop at 11424 Spring Cypress Rd, Unit A3, Tomball, TX 77377): $59 any size. Hand wash, spray wax, wheels cleaned, tire shine, exterior windows. Bug removal +$10. " + SITE + "/exterior-wash/")
     L += ["", "## Service pages"] + [f"- {v['name']}: {SITE}/{v['slug']}/ ({v['prices']})" for v in SERVICES]
     L += ["", "## Add-ons"] + [f"- {a['name']}: ${a['price']}. {a['what']}" for a in ADDONS]
     L += ["", "## Maintenance membership",
@@ -1589,7 +1579,7 @@ def main():
         (d / "index.html").write_text(hood_page(h))
     for v in SERVICES:
         (ROOT / v["slug"]).mkdir(exist_ok=True); (ROOT / v["slug"] / "index.html").write_text(service_page(v))
-    (ROOT / "exterior-wash").mkdir(exist_ok=True); (ROOT / "exterior-wash" / "index.html").write_text(exterior_page())
+    (ROOT / "exterior-wash").mkdir(exist_ok=True); (ROOT / "exterior-wash" / "index.html").write_text('<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="' + SITE + '/#wash-membership"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/#wash-membership"><a href="/#wash-membership">See our hand wash options</a>')
     (ROOT / "semi-truck-interior").mkdir(exist_ok=True); (ROOT / "semi-truck-interior" / "index.html").write_text(semi_page())
     (ROOT / "gift-cards").mkdir(exist_ok=True); (ROOT / "gift-cards" / "index.html").write_text(gift_page())
     # Short link for yard signs / QR codes: /book/ forwards to the Urable booking page.
@@ -1604,7 +1594,7 @@ def main():
     for slug, t, d, secs in (("terms", "Terms of Service", "Terms of service for Glossline Mobile Detailing: booking, pricing, payment, travel fee, cancellations, membership and ceramic coating offer.", TERMS),
                              ("privacy", "Privacy Policy", "How Glossline Mobile Detailing collects, uses and protects your information.", PRIVACY)):
         (ROOT / slug).mkdir(exist_ok=True); (ROOT / slug / "index.html").write_text(legal_page(slug, t, d, secs))
-    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES] + [f"/{h['slug']}/" for h in HOODS] + [f"/{v['slug']}/" for v in SERVICES] + ["/exterior-wash/", "/semi-truck-interior/", "/gift-cards/", "/terms/", "/privacy/"]
+    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES] + [f"/{h['slug']}/" for h in HOODS] + [f"/{v['slug']}/" for v in SERVICES] + ["/semi-truck-interior/", "/gift-cards/", "/terms/", "/privacy/"]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
