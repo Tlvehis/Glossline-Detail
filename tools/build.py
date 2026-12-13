@@ -411,7 +411,7 @@ def foot():
     return f"""</main>
 <footer><div class="wrap">
   <div class="fbrand"><a class="logo" href="/" aria-label="Glossline home"><span class="wm">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a><div class="social"><a href="https://www.instagram.com/glosslinetx/" target="_blank" rel="noopener" aria-label="Glossline on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.8v3.1c-1.5 0-2.9-.4-4-1.2v6.1c0 3.3-2.6 5.7-5.8 5.7S5 18.1 5 15s2.6-5.6 5.8-5.6c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 0 0-.9-.2c-1.4 0-2.6 1.1-2.6 2.5s1.2 2.5 2.6 2.5 2.6-1.1 2.6-2.6V3z"/></svg></a><a href="https://www.facebook.com/glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg></a></div></div>
-  <div class="fl">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for v in SERVICES)}{city_links}<a href="/semi-truck-interior/">Semi truck interior</a><a href="/gift-cards/">Gift cards</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
+  <div class="fl">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for v in SERVICES)}{city_links}<a href="/car-detailing-cost-houston/">Price guide</a><a href="/semi-truck-interior/">Semi truck interior</a><a href="/gift-cards/">Gift cards</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
   <div class="legal">© <span id="yr">2026</span> Glossline Mobile Detailing. Formerly CarPlay Mobile Detailing. <a href="/terms/">Terms of Service</a> · <a href="/privacy/">Privacy Policy</a></div>
 </div></footer>
 """ + email_popup() + f"""<div class="mbar"><a class="btn pri book-link" href="#book">Book online now</a></div>
@@ -1379,6 +1379,76 @@ def exterior_page():
     return out
 
 
+
+PRICE_FAQ = [
+    ("How much does a full car detail cost in Houston?", "At Glossline, a full inside-and-out mobile detail is $250 to $525. The Essential Detail starts at $250 for a small car, the Deluxe at $300 and the Supreme at $425. SUVs, trucks and minivans cost more because there's more car to clean."),
+    ("Why does an SUV cost more than a car?", "More seats, more carpet, a bigger cargo area and more paint to wash and wax. A 3rd-row SUV or minivan can take an extra hour or more compared with a small car."),
+    ("Is there a travel fee?", "Only for Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland: $50 per visit, waived when you book 2 or more vehicles. Everywhere else in our area there's no travel fee."),
+    ("Do you charge extra for pet hair or stains?", "Only when there's a lot of it. Light pet hair removal is $35 and heavy is $75. Heavy seat stains, heavy headliner stains and excessive sand are $100 each. Text us photos and we'll tell you before we book."),
+    ("Is the price I see the price I pay?", "Yes, unless the car needs something you didn't book, like heavy pet hair. If we find that on site, we show you and ask before doing any extra work."),
+    ("Do I pay before or after?", "After. You pay when the detail is done and you're happy with it."),
+    ("How much is a ceramic coating?", "Our 5-year ceramic coating is $999 for a small car, $1,149 for a mid-size SUV, $1,299 for a truck, $1,349 for a minivan and $1,500 for a 3rd-row SUV. It's free with the every-2-weeks membership on a 12-month commitment."),
+]
+
+
+def price_page():
+    path = "/car-detailing-cost-houston/"
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Car detailing cost in Houston", "item": SITE + path}]}
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": "How much does car detailing cost in Houston? (2026 price guide)",
+           "author": {"@id": SITE + "/#business"}, "publisher": {"@id": SITE + "/#business"}, "datePublished": "2026-12-12", "dateModified": "2026-12-12"}
+    adds = "".join(f"<li><b>{e(a['name'])}</b>: ${a['price']}</li>" for a in ADDONS)
+    m = PLANS
+    out = head("How Much Does Car Detailing Cost in Houston? 2026 Price Guide | Glossline",
+               "Real 2026 car detailing prices in Houston: full details from $250, interior from $315, ceramic coating from $999. What changes the price, add-ons, travel fees and memberships.",
+               path, [crumbs, art, faq_ld(PRICE_FAQ)])
+    out += hero("Car detailing cost in Houston", "Every price, out in the open.",
+                "A full mobile detail costs $250 to $525 depending on your vehicle and package. Here's exactly what you get and what changes the price.",
+                "Houston", '<a href="/">Home</a> / Car detailing cost', ("See every price", "#packages"))
+    out += f"""<section class="band"><div class="wrap prose">
+  <span class="eyebrow">The short answer</span>
+  <h2>How much does a car detail cost?</h2>
+  <p>At Glossline, a full inside-and-out detail is <b>$250 to $525</b>. Inside only is <b>$315 to $400</b>, and outside only is <b>$175 to $300</b>. We come to your home or office, with our own water and power, and you pay after.</p>
+  <p>Most detailers make you call for a quote. We'd rather show you every price, so you can decide before you ever talk to us.</p>
+</div></section>
+"""
+    out += packages("Every package and price")
+    out += f"""<section class="band"><div class="wrap prose">
+  <span class="eyebrow">What changes the price</span>
+  <h2>Four things move the price</h2>
+  <p><b>1. The size of your vehicle.</b> A minivan or 3rd-row SUV has more seats, more carpet and more paint than a small car, so it takes longer. That's why each package has four prices.</p>
+  <p><b>2. The package.</b> The Essential is a solid inside-and-out clean. The Deluxe adds detail work like leather, headliner spots, door jambs and mats. The Supreme adds seat and carpet shampoo, a clay bar and hand wax.</p>
+  <p><b>3. How much extra work the car needs.</b> Most cars need nothing extra. If yours has a lot of pet hair, heavy stains or sand, these add-ons cover the extra time:</p>
+  <ul class="mlist">{adds}</ul>
+  <p><b>4. Where you are.</b> There's no travel fee in most of our area. {e(FEE_NOTE)}</p>
+  <p class="feeline">Not sure what your car needs? <a data-phone="sms" href="#">Text us a few photos</a> and we'll tell you the exact price before you book.</p>
+</div></section>
+<section class="band"><div class="wrap prose">
+  <span class="eyebrow">Membership vs. one-time</span>
+  <h2>Is a membership cheaper?</h2>
+  <p>If you like your car clean all the time, yes. The membership is 2 visits a month for <b>${m[0][1]} a month</b> for cars, <b>${m[1][1]}</b> for SUVs and trucks and <b>${m[2][1]}</b> for 3rd-row SUVs and minivans. A single one-time Essential Detail on a small car is $250, so members get two visits for about the price of one.</p>
+  <p>Sign up for 12 months and we add a <b>5-year ceramic coating free</b> and waive the $99 sign-up fee. <a href="/#membership">See the membership</a>.</p>
+</div></section>
+<section class="band"><div class="wrap prose">
+  <span class="eyebrow">Ceramic coating</span>
+  <h2>How much is a ceramic coating?</h2>
+  <p>Our 5-year ceramic coating is $999 for a small car, $1,149 for a mid-size SUV, $1,299 for a truck, $1,349 for a minivan and $1,500 for a 3rd-row SUV. It makes the paint easier to wash, helps it shed water and protects it from sun and stains.</p>
+  <p>It's worth it if you plan to keep the car for a few years and want it to stay glossy with less work. If you're selling soon, a Supreme Detail is usually the better spend. <a href="/ceramic-coating/">More about ceramic coating</a>.</p>
+</div></section>
+<section class="band"><div class="wrap prose">
+  <span class="eyebrow">Cheap vs. professional</span>
+  <h2>Why are some detailers so cheap?</h2>
+  <p>A very low price usually means something is left out: less time on the car, no insurance if something gets damaged, or no reviews to stand behind. Ask any detailer three questions before you book:</p>
+  <ul class="mlist"><li><b>Are you licensed and insured?</b> We are.</li><li><b>Can I see your reviews?</b> We have 700+ five-star Google reviews.</li><li><b>What exactly is included?</b> Every step of every package is listed on our site.</li></ul>
+  <p>We're not the cheapest detailer in Houston, and we don't try to be. We'd rather do the job right and show you the price up front.</p>
+  <div class="ctas"><a class="btn pri book-link" href="#book">Book online</a><a class="btn line" data-phone="sms" href="#">Text us photos</a></div>
+</div></section>
+"""
+    out += review_cards() + faq(PRICE_FAQ)
+    out += book("Book your detail online in about a minute. You'll see your exact price before you confirm.") + foot()
+    return out
+
 SEMI = dict(price=350, items=[
     "Fridge cleaned inside and out", "Microwave cleaned inside and out", "Sleeper bunk and mattress vacuumed",
     "Cabinets, shelves and storage wiped down", "Dashboard, console and steering wheel detailed",
@@ -1580,6 +1650,7 @@ def main():
     for v in SERVICES:
         (ROOT / v["slug"]).mkdir(exist_ok=True); (ROOT / v["slug"] / "index.html").write_text(service_page(v))
     (ROOT / "exterior-wash").mkdir(exist_ok=True); (ROOT / "exterior-wash" / "index.html").write_text('<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="' + SITE + '/#wash-membership"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/#wash-membership"><a href="/#wash-membership">See our hand wash options</a>')
+    (ROOT / "car-detailing-cost-houston").mkdir(exist_ok=True); (ROOT / "car-detailing-cost-houston" / "index.html").write_text(price_page())
     (ROOT / "semi-truck-interior").mkdir(exist_ok=True); (ROOT / "semi-truck-interior" / "index.html").write_text(semi_page())
     (ROOT / "gift-cards").mkdir(exist_ok=True); (ROOT / "gift-cards" / "index.html").write_text(gift_page())
     # Short link for yard signs / QR codes: /book/ forwards to the Urable booking page.
@@ -1594,7 +1665,7 @@ def main():
     for slug, t, d, secs in (("terms", "Terms of Service", "Terms of service for Glossline Mobile Detailing: booking, pricing, payment, travel fee, cancellations, membership and ceramic coating offer.", TERMS),
                              ("privacy", "Privacy Policy", "How Glossline Mobile Detailing collects, uses and protects your information.", PRIVACY)):
         (ROOT / slug).mkdir(exist_ok=True); (ROOT / slug / "index.html").write_text(legal_page(slug, t, d, secs))
-    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES] + [f"/{h['slug']}/" for h in HOODS] + [f"/{v['slug']}/" for v in SERVICES] + ["/semi-truck-interior/", "/gift-cards/", "/terms/", "/privacy/"]
+    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES] + [f"/{h['slug']}/" for h in HOODS] + [f"/{v['slug']}/" for v in SERVICES] + ["/car-detailing-cost-houston/", "/semi-truck-interior/", "/gift-cards/", "/terms/", "/privacy/"]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
