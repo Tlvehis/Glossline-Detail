@@ -427,7 +427,7 @@ def foot():
     return f"""</main>
 <footer><div class="wrap">
   <div class="fbrand"><a class="logo" href="/" aria-label="Glossline home"><span class="wm">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a><div class="social"><a href="https://www.instagram.com/glosslinetx/" target="_blank" rel="noopener" aria-label="Glossline on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.8v3.1c-1.5 0-2.9-.4-4-1.2v6.1c0 3.3-2.6 5.7-5.8 5.7S5 18.1 5 15s2.6-5.6 5.8-5.6c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 0 0-.9-.2c-1.4 0-2.6 1.1-2.6 2.5s1.2 2.5 2.6 2.5 2.6-1.1 2.6-2.6V3z"/></svg></a><a href="https://www.facebook.com/glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg></a></div></div>
-  <div class="fl">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for v in SERVICES)}{city_links}<a href="/car-detailing-cost-houston/">Price guide</a><a href="/how-often-to-detail-car-houston/">How often to detail</a><a href="/semi-truck-interior/">Semi truck interior</a><a href="/gift-cards/">Gift cards</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
+  <div class="fl">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for v in SERVICES)}{city_links}<a href="/car-detailing-cost-houston/">Price guide</a><a href="/how-often-to-detail-car-houston/">How often to detail</a><a href="/ceramic-coating-vs-wax/">Coating vs. wax</a><a href="/semi-truck-interior/">Semi truck interior</a><a href="/gift-cards/">Gift cards</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
   <div class="legal">© <span id="yr">2026</span> Glossline Mobile Detailing. Formerly CarPlay Mobile Detailing. <a href="/terms/">Terms of Service</a> · <a href="/privacy/">Privacy Policy</a></div>
 </div></footer>
 """ + email_popup() + f"""<div class="mbar"><a class="btn pri book-link" href="#book">Book online now</a></div>
@@ -1531,6 +1531,73 @@ def often_page():
     return out
 
 
+COATVWAX_PATH = "/ceramic-coating-vs-wax/"
+COATVWAX_FAQ = [
+    ("Is ceramic coating better than wax?", "For protection that lasts, yes. Wax sits on top of the paint and wears off in weeks to a few months, faster in Houston heat. A ceramic coating bonds to the paint and our coating is rated for 5 years with regular washes."),
+    ("How long does wax last in Texas?", "Spray wax lasts a few weeks. A hand wax lasts about 1 to 3 months. Strong sun, heat and frequent washing wear it off faster."),
+    ("Can you put wax on top of a ceramic coating?", "You don't need to. Wax can hide the coating's water beading for a while without adding protection. Regular hand washes are all a coated car needs."),
+    ("Does ceramic coating stop scratches and rock chips?", "No. It makes the paint easier to clean and helps it resist stains, but it won't stop rock chips or scratches from keys and brushes. Avoid automatic brush car washes."),
+    ("Is ceramic coating worth it if I'm selling my car?", "Usually not. If you're selling in the next few months, a Supreme Detail with clay bar and hand wax gets the car looking its best for less."),
+]
+
+
+def coatvwax_page():
+    path = COATVWAX_PATH
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Ceramic coating vs. wax", "item": SITE + path}]}
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": "Ceramic coating vs. wax in Texas heat: which is better?",
+           "author": {"@id": SITE + "/#business"}, "publisher": {"@id": SITE + "/#business"}, "datePublished": "2026-12-15", "dateModified": "2026-12-15"}
+    pk = {p["name"]: p for p in PACKAGES}
+    rows = [("Spray wax", "A few weeks", f"In Wash & Wax, from ${pk['Wash & Wax']['prices'][0]}"),
+            ("Hand wax", "1 to 3 months", f"In the Supreme Detail, from ${pk['Supreme Detail']['prices'][0]}"),
+            ("Ceramic coating", "5 years, with regular washes", "From $999, or free with membership")]
+    table = "".join(f"<tr><th scope=\"row\">{e(a)}</th><td>{e(b)}</td><td>{e(c)}</td></tr>" for a, b, c in rows)
+    out = head("Ceramic Coating vs. Wax in Texas Heat | Glossline",
+               "Wax lasts weeks to a few months in Houston heat. A ceramic coating lasts years. How they compare on protection, cost and upkeep, and which one fits your car.",
+               path, [crumbs, art, faq_ld(COATVWAX_FAQ)])
+    out += hero("Ceramic coating vs. wax", "Which one holds up in Texas heat?",
+                "Wax looks great but wears off in weeks to months. A ceramic coating lasts years. Here's how to choose.",
+                "Houston", '<a href="/">Home</a> / Ceramic coating vs. wax', ("Compare them", "#compare"))
+    out += f"""<section class="band"><div class="wrap prose">
+  <span class="eyebrow">The short answer</span>
+  <h2>Which is better, ceramic coating or wax?</h2>
+  <p>If you plan to keep your car for a few years, a <b>ceramic coating</b> is the better protection. It bonds to the paint, lasts years instead of weeks and makes every wash faster.</p>
+  <p>If you're selling soon or just want a quick shine, <b>wax</b> does the job for less. It looks great, it just doesn't last, especially in Houston sun.</p>
+</div></section>
+<section class="band" id="compare"><div class="wrap prose">
+  <span class="eyebrow">Side by side</span>
+  <h2>How they compare</h2>
+  <div class="ptable sched"><div class="ptwrap"><table><caption>Wax and ceramic coating at Glossline</caption>
+  <thead><tr><th scope="col">Protection</th><th scope="col">Lasts</th><th scope="col">Price</th></tr></thead><tbody>{table}</tbody></table></div></div>
+</div></section>
+<section class="band"><div class="wrap prose">
+  <span class="eyebrow">The difference</span>
+  <h2>What wax does, and what a coating does</h2>
+  <p><b>Wax</b> is a thin layer that sits on top of the paint. It adds gloss and helps water bead off, but heat, sun and washing wear it away. In a Houston summer, that happens fast.</p>
+  <p><b>A ceramic coating</b> is a liquid that bonds to the paint and hardens into a tough, glossy layer. Water, pollen, sap and grime have a harder time sticking to it, so the car stays cleaner and rinses off easier. Our coating is rated for 5 years with regular washes.</p>
+  <p>Before we coat, we wash, decontaminate with iron remover and a clay bar, and do a single-stage paint correction. That prep is included in the price, because a coating locks in whatever the paint looks like underneath.</p>
+</div></section>
+<section class="band"><div class="wrap prose">
+  <span class="eyebrow">Be realistic</span>
+  <h2>What a ceramic coating won't do</h2>
+  <ul class="mlist"><li><b>It won't stop rock chips or scratches.</b> It makes paint easier to keep clean, not bulletproof.</li><li><b>It doesn't replace washing.</b> A coated car still needs regular hand washes. They just go faster.</li><li><b>It won't fix heavy swirls on its own.</b> If your paint is badly swirled, <a href="/paint-correction/">2-step paint correction</a> first gives the best result.</li></ul>
+  <p>Avoid automatic brush car washes on a coated car. Hand washes keep the coating, and the paint under it, in the best shape.</p>
+</div></section>
+<section class="band"><div class="wrap prose">
+  <span class="eyebrow">How to choose</span>
+  <h2>Which one is right for you?</h2>
+  <p><b>Selling in the next few months?</b> Get the <b>Supreme Detail</b>. The clay bar and hand wax get the car looking its best for less.</p>
+  <p><b>Keeping the car for years?</b> Get the <b>ceramic coating</b>. It costs more up front but saves you from waxing over and over. <a href="/ceramic-coating/">See ceramic coating prices</a>.</p>
+  <p><b>Want it clean all the time?</b> Join the <b>every-2-weeks membership</b> for 12 months and the ceramic coating is <b>free</b>. Then we keep it washed on schedule. <a href="/#membership">See the membership</a>.</p>
+  <div class="ctas"><a class="btn pri book-link" href="#book">Book online</a><a class="btn line" data-phone="sms" href="#">Text us photos</a></div>
+</div></section>
+"""
+    out += review_cards() + faq(COATVWAX_FAQ)
+    out += book("Book a detail or ceramic coating online in about a minute. We come to you.") + foot()
+    return out
+
+
 SEMI = dict(price=350, items=[
     "Fridge cleaned inside and out", "Microwave cleaned inside and out", "Sleeper bunk and mattress vacuumed",
     "Cabinets, shelves and storage wiped down", "Dashboard, console and steering wheel detailed",
@@ -1740,6 +1807,7 @@ def main():
     (ROOT / "exterior-wash").mkdir(exist_ok=True); (ROOT / "exterior-wash" / "index.html").write_text('<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="' + SITE + '/#wash-membership"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/#wash-membership"><a href="/#wash-membership">See our hand wash options</a>')
     (ROOT / "car-detailing-cost-houston").mkdir(exist_ok=True); (ROOT / "car-detailing-cost-houston" / "index.html").write_text(price_page())
     (ROOT / OFTEN_PATH.strip("/")).mkdir(exist_ok=True); (ROOT / OFTEN_PATH.strip("/") / "index.html").write_text(often_page())
+    (ROOT / COATVWAX_PATH.strip("/")).mkdir(exist_ok=True); (ROOT / COATVWAX_PATH.strip("/") / "index.html").write_text(coatvwax_page())
     (ROOT / "semi-truck-interior").mkdir(exist_ok=True); (ROOT / "semi-truck-interior" / "index.html").write_text(semi_page())
     (ROOT / "gift-cards").mkdir(exist_ok=True); (ROOT / "gift-cards" / "index.html").write_text(gift_page())
     # Short link for yard signs / QR codes: /book/ forwards to the Urable booking page.
@@ -1754,7 +1822,7 @@ def main():
     for slug, t, d, secs in (("terms", "Terms of Service", "Terms of service for Glossline Mobile Detailing: booking, pricing, payment, travel fee, cancellations, membership and ceramic coating offer.", TERMS),
                              ("privacy", "Privacy Policy", "How Glossline Mobile Detailing collects, uses and protects your information.", PRIVACY)):
         (ROOT / slug).mkdir(exist_ok=True); (ROOT / slug / "index.html").write_text(legal_page(slug, t, d, secs))
-    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES] + [f"/{h['slug']}/" for h in HOODS] + [f"/{v['slug']}/" for v in SERVICES] + ["/car-detailing-cost-houston/", OFTEN_PATH, "/semi-truck-interior/", "/gift-cards/", "/terms/", "/privacy/"]
+    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES] + [f"/{h['slug']}/" for h in HOODS] + [f"/{v['slug']}/" for v in SERVICES] + ["/car-detailing-cost-houston/", OFTEN_PATH, COATVWAX_PATH, "/semi-truck-interior/", "/gift-cards/", "/terms/", "/privacy/"]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
