@@ -292,6 +292,16 @@ HOODS = [
 FEE_NOTE = "$50 travel fee for Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland. Waived when you book 2 or more vehicles."
 
 QUOTE_EMAIL = "info@glosslinetx.com"
+LOW_PRICE = min(int(p["prices"][0]) for p in PACKAGES)  # lowest one-time package price, used in meta descriptions
+PHONE_DIGITS = "7133025350"  # keep in sync with PHONE in assets/site.js
+PHONE_PRETTY = f"({PHONE_DIGITS[:3]}) {PHONE_DIGITS[3:6]}-{PHONE_DIGITS[6:]}"
+
+
+def fill_phone(html):
+    """Put the phone number in the HTML itself (not only via JS), so search engines and no-JS visitors see it."""
+    html = html.replace('data-phone="tel" href="#"', f'data-phone="tel" href="tel:+1{PHONE_DIGITS}"')
+    html = html.replace('data-phone="sms" href="#"', f'data-phone="sms" href="sms:+1{PHONE_DIGITS}"')
+    return html.replace('<span class="num"></span>', f'<span class="num">{PHONE_PRETTY}</span>')
 import datetime
 TODAY = datetime.date.today().isoformat()
 import hashlib as _h
@@ -898,7 +908,7 @@ def hero(kicker, h1, sub, place="Houston", crumbs=None, go=("See my price", "#pa
 
 def homepage():
     out = head("Mobile Car Detailing Houston, TX | We Come to You | Glossline",
-               "Mobile car detailing at your home or office in Houston, Spring, Cypress, Tomball and Katy. We bring water and power. From $125. 700+ five-star reviews.",
+               f"Mobile car detailing at your home or office in Houston, Spring, Cypress, Tomball and Katy. We bring water and power. Packages from ${LOW_PRICE}. 700+ five-star reviews.",
                "/", [faq_ld(FAQS)])
     out += hero("Mobile car detailing in Houston, TX", "We come to you.",
                 "Showroom-level detailing at your home or office. We bring water and power.")
@@ -913,7 +923,7 @@ def city_page(c):
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": f"Mobile detailing in {n}", "item": SITE + path}]}
     out = head(f"Mobile Car Detailing in {n}, TX | Glossline",
-               f"Mobile car detailing in {n}, TX at your home or office. We bring water and power. Packages from $125, see prices and book online. 700+ five-star reviews.",
+               f"Mobile car detailing in {n}, TX at your home or office. We bring water and power. Packages from ${LOW_PRICE}, see prices and book online. 700+ five-star reviews.",
                path, [crumbs])
     out += hero(f"Mobile car detailing in {n}, TX", "We come to you.", c["intro"], n, f'<a href="/">Home</a> / {e(n)}')
     out += coat_banner(n)
@@ -966,7 +976,7 @@ def hood_page(h):
     svc = {"@context": "https://schema.org", "@type": "Service", "serviceType": "Mobile car detailing",
            "name": f"Mobile car detailing and maintenance membership in {t}, {h['city']}, TX", "provider": {"@id": SITE + "/#business"},
            "areaServed": {"@type": "Place", "name": f"{t}, {h['city']}, TX"}}
-    out = head(f"Mobile Detailing in {t}, {h['city']} | Free Ceramic Coating with Membership | Glossline",
+    out = head(f"Mobile Detailing in {t}, {h['city']} | Glossline",
                f"Mobile car detailing in {t}, {h['city']}, TX. Join the every-2-weeks membership and get a free 5-year ceramic coating. Plans from ${lo_w} a month. 5.0 stars, 700+ reviews.",
                path, [crumbs, faq_ld(hfaq), svc])
     out += hero(f"Mobile detailing in {t}", h.get("h1", f"Free ceramic coating for {t} members."),
@@ -994,7 +1004,7 @@ def hood_page(h):
 
 SERVICES = [
     dict(slug="ceramic-coating", name="Ceramic coating", kicker="Mobile ceramic coating",
-         title="Mobile Ceramic Coating in Houston, Tomball & Cypress | 5-Year Coating | Glossline",
+         title="Mobile Ceramic Coating in Houston | 5-Year Coating | Glossline",
          desc="5-year ceramic coating applied at your home in Houston, Tomball, Spring and Cypress. From $999, or free with the every-2-weeks membership. 700+ five-star reviews.",
          h1="5-year ceramic coating at your home.", sub="Long-lasting gloss and protection. From $999, or free with the every-2-weeks membership.",
          go=("See coating prices", "#svc"), photo="066", alt="Blue Corvette Stingray with a glossy ceramic-coated finish",
@@ -1009,7 +1019,7 @@ SERVICES = [
               ("Do you correct the paint first?", "Yes. Every coating includes decontamination and a single-stage paint correction before the coating goes on."),
               ("Can you coat my car at home?", "Yes. We bring water and power and do the whole job in your driveway or garage.")]),
     dict(slug="interior-detailing", name="Interior detailing", kicker="Mobile interior detailing",
-         title="Mobile Interior Car Detailing in Houston, Tomball & Spring | Glossline",
+         title="Mobile Interior Car Detailing in Houston | Glossline",
          desc="Mobile interior car detailing at your home or office: seat shampoo, full vacuum, dash and console, leather, mats and windows. Interior Only from $315. 700+ five-star reviews.",
          h1="Interior detailing that feels new again.", sub="Every surface inside, deep cleaned at your home or office. From $315.",
          go=("See interior prices", "#svc"), photo="lambo-interior", alt="Glossline technician detailing a car interior",
@@ -1024,7 +1034,7 @@ SERVICES = [
               ("How long does an interior detail take?", "Most take 2 to 3 hours, depending on size and condition."),
               ("Do I need to be home?", "No. Leave the car unlocked or leave the keys where we agree, and we'll text you when it's done.")]),
     dict(slug="pet-hair-removal", name="Pet hair removal", kicker="Pet hair removal",
-         title="Car Pet Hair Removal in Houston, Tomball & Cypress | Mobile | Glossline",
+         title="Car Pet Hair Removal in Houston | Mobile | Glossline",
          desc="Dog and cat hair removed from your car's seats and carpet at your home. Light pet hair $35, heavy $75. Add to any interior detail. 700+ five-star reviews.",
          h1="Dog hair out. For good.", sub="Fur pulled out of seats and carpet at your home. From $35.",
          go=("See pet hair prices", "#svc"), photo="003", alt="Clean SUV after a full Glossline detail",
@@ -1038,7 +1048,7 @@ SERVICES = [
               ("Can you remove all the hair?", "We get out nearly all of it. Very old, deeply woven fur can take extra time, which is what the heavy option covers."),
               ("Do you also remove pet smells?", "Interior Only and the Supreme Detail include seat shampoo, which lifts odors from cloth seats along with the hair.")]),
     dict(slug="fleet-detailing", name="Fleet detailing", kicker="Fleet and multi-car detailing",
-         title="Mobile Fleet Detailing in Houston | Company Vehicles & Dealer Lots | Glossline",
+         title="Mobile Fleet Detailing in Houston | Glossline",
          desc="Mobile fleet detailing for company cars, trucks and vans in Houston, Tomball, Spring and Cypress. We detail on site with our own water and power. Get a custom quote.",
          h1="Fleet detailing on your lot.", sub="Company cars, work trucks and vans, cleaned on site. Custom quotes, usually same day.",
          go=("Get a fleet quote", "#quote"), photo="fleet-trucks", alt="A group of white company pickup trucks detailed by Glossline",
@@ -1053,7 +1063,7 @@ SERVICES = [
               ("Can you set up a regular schedule?", "Yes. Weekly, every 2 weeks or monthly, whatever keeps your fleet clean."),
               ("Do you detail dealer and rental lots?", "Yes. Send us the number of vehicles and what they need.")]),
     dict(slug="commercial-vehicle-detailing", name="Commercial van, truck & car detailing", kicker="Commercial vehicle detailing",
-         title="Commercial Van, Truck & Car Detailing in Houston, Tomball & Spring | Glossline",
+         title="Commercial Van & Truck Detailing in Houston | Glossline",
          desc="Mobile detailing for work vans, box and utility trucks, shuttles, wrapped vehicles and company cars at your shop or yard. Wrap-safe washing, interiors cleaned out. Book one or get a fleet quote.",
          h1="Your work vehicle is your billboard.", sub="Work vans, trucks, shuttles and company cars detailed at your shop or yard. Wrap-safe, with our own water and power.",
          go=("Get a commercial quote", "#quote"), photo="com-wrapped-shuttle", alt="A company-wrapped shuttle bus after a Glossline commercial detail",
@@ -1069,7 +1079,7 @@ SERVICES = [
               ("How much does it cost?", "Single vehicles can be booked online by size. Wrapped vans, shuttles and multiple vehicles get a custom quote, usually the same day."),
               ("Do you do recurring service?", "Yes. Weekly, every 2 weeks or monthly, with one invoice for all your vehicles.")]),
     dict(slug="paint-correction", name="Paint correction", kicker="Paint correction",
-         title="Paint Correction in Houston, Tomball & Cypress | Swirl & Scratch Removal | Glossline",
+         title="Paint Correction in Houston | Swirl Removal | Glossline",
          desc="2-step machine paint correction that removes swirls, water spots and light scratches. Small cars from $750, mid-size from $1,200, large trucks and SUVs from $1,500. Add a 5-year ceramic coating to lock it in. 700+ five-star reviews.",
          h1="Swirls out. Gloss back.", sub="Machine polishing that removes swirls, water spots and light scratches. Full 2-step correction from $750.",
          go=("See paint correction prices", "#svc"), photo="", alt="",
@@ -1084,7 +1094,7 @@ SERVICES = [
               ("Should I get a ceramic coating after?", "It's the best way to protect the corrected paint. Add a 5-year ceramic coating for $700."),
               ("Do you do it at my home?", "Yes, in a garage or shaded driveway. We bring our own power and lights.")]),
     dict(slug="engine-bay-cleaning", name="Engine bay cleaning", kicker="Engine bay detailing",
-         title="Engine Bay Cleaning in Houston, Tomball & Cypress | From $100 | Glossline",
+         title="Engine Bay Cleaning in Houston | From $100 | Glossline",
          desc="Mobile engine bay cleaning and detailing at your home: degrease, safe rinse, dress plastics and hoses. From $100, or add it to any detail. 700+ five-star reviews.",
          h1="A clean engine bay, done safely.", sub="Degreased, rinsed and dressed at your home or office. From $100, or add it to any detail.",
          go=("See engine bay prices", "#svc"), photo="engine-bay", alt="A Nissan V6 engine bay after a Glossline engine detail",
@@ -1098,7 +1108,7 @@ SERVICES = [
               ("Can I add it to a detail?", "Yes. It's available as an add-on with any package when you book online."),
               ("Do you do it at my home?", "Yes. We bring our own water and power.")]),
     dict(slug="golf-cart-atv-detailing", name="Golf cart, ATV & side-by-side", kicker="Powersports detailing",
-         title="Golf Cart, ATV & Side-by-Side Detailing in Houston, Tomball & Spring | Glossline",
+         title="Golf Cart, ATV & UTV Detailing in Houston | Glossline",
          desc="Mobile golf cart, 4-wheeler and side-by-side (UTV) detailing at your home: mud removed, seats and dash cleaned, plastics dressed. Golf cart $99, ATV $125, side-by-side $175.",
          h1="Mud off. Shine back.", sub="Golf carts, 4-wheelers and side-by-sides detailed at your home. Golf cart $99, ATV $125, side-by-side $175.",
          go=("See powersports prices", "#svc"), photo="utv-canam", alt="A muddy Can-Am side-by-side before a Glossline powersports detail",
@@ -1112,7 +1122,7 @@ SERVICES = [
               ("Can you clean my cart and my car on the same visit?", "Yes. Add a vehicle detail on the same visit and we take $20 off."),
               ("Do you clean very muddy side-by-sides?", "Yes. Heavy mud and clay adds $50. Text us a photo if it's extreme.")]),
     dict(slug="headlight-restoration", name="Headlight restoration", kicker="Headlight restoration",
-         title="Headlight Restoration in Houston, Tomball & Cypress | $125 a Pair | Glossline",
+         title="Headlight Restoration in Houston | $125 a Pair | Glossline",
          desc="Mobile headlight restoration at your home: yellow, foggy headlights wet-sanded, polished and UV sealed. $125 for the pair. 700+ five-star reviews.",
          h1="Clear headlights again.", sub="Yellow, foggy headlights sanded, polished and UV sealed at your home. $125 for the pair.",
          go=("See headlight pricing", "#svc"), photo="", alt="",
@@ -1126,7 +1136,7 @@ SERVICES = [
               ("Can you fix fog inside the headlight?", "No. Restoration fixes the outside of the lens. Moisture inside means the seal has failed."),
               ("Can I add it to a detail?", "Yes. Add it to any package when you book.")]),
     dict(slug="upholstery-cleaning", name="Couch & upholstery cleaning", kicker="In-home upholstery cleaning",
-         title="Couch & Upholstery Cleaning at Your Home in Houston, Tomball & Spring | Glossline",
+         title="Couch & Upholstery Cleaning in Houston | Glossline",
          desc="Couch, sectional, chair and carpeted stair cleaning at your home with hot water extraction. Sofa from $150, loveseat $110, sectional from $250, stairs included with a couch. 700+ five-star reviews.",
          h1="Couch cleaning at your home.", sub="Hot water extraction for sofas, sectionals, chairs and carpeted stairs. Sofa from $150.",
          go=("See upholstery prices", "#svc"), photo="couch-clean", alt="A cream fabric chaise lounge after a Glossline upholstery cleaning",
@@ -1141,7 +1151,7 @@ SERVICES = [
               ("How long does it take to dry?", "Usually 4 to 8 hours. Fans and open windows help."),
               ("Can you get pet stains out?", "Most stains lift out with hot water extraction. Text us photos so we can tell you what to expect.")]),
     dict(slug="window-tinting", name="Window tinting", kicker="Window tinting",
-         title="Window Tinting in Tomball, Spring & Cypress | Carbon Tint | Glossline",
+         title="Window Tinting in Tomball | Carbon Tint | Glossline",
          desc="Professional window tint installed at our Tomball shop: color-stable carbon film that won't turn purple, cuts glare and blocks 99% of UV. Sedan $399, SUV or truck $449.",
          h1="Clean, legal window tint.", sub="Carbon film installed at our Tomball shop. Sedan $399, SUV or truck $449.",
          go=("See tint prices", "#svc"), photo="", alt="",
@@ -1155,7 +1165,7 @@ SERVICES = [
               ("Do you tint at my home?", "No. Tint is installed at our shop in Tomball, where it's clean and dust-free."),
               ("Can you remove my old tint first?", "Yes. Old tint removal is added to the price. See our window tint removal page.")]),
     dict(slug="ceramic-tint", name="Ceramic window tint", kicker="Ceramic tint",
-         title="Ceramic Window Tint in Tomball, Spring & Cypress | Best Heat Rejection | Glossline",
+         title="Ceramic Window Tint in Tomball | Glossline",
          desc="Premium ceramic window tint installed at our Tomball shop: blocks heat and 99% of UV without dark film or signal interference. Sedan $649, SUV or truck $749, ceramic windshield $349.",
          h1="Cooler car. Same clear view.", sub="Ceramic film that blocks heat, not your view. Sedan $649, SUV or truck $749.",
          go=("See ceramic tint prices", "#svc"), photo="", alt="",
@@ -1169,7 +1179,7 @@ SERVICES = [
               ("Can I tint my windshield in Texas?", "A clear ceramic film that keeps the windshield light is popular because it blocks heat without darkening your view. We'll go over Texas rules before we install."),
               ("Do you tint at my home?", "No. Tint is installed at our shop in Tomball, where it's clean and dust-free.")]),
     dict(slug="window-tint-removal", name="Window tint removal", kicker="Window tint removal",
-         title="Window Tint Removal in Tomball & Spring | At Our Shop | Glossline",
+         title="Window Tint Removal in Tomball | Glossline",
          desc="Old, bubbled or purple window tint removed at our Tomball shop: film and glue gone, glass cleaned, rear defroster lines protected. Sedan $150, SUV or truck $199.",
          h1="Bubbled tint, gone.", sub="Old film and glue removed at our shop on Spring Cypress Rd. Sedan $150, SUV or truck $199.",
          go=("See tint removal prices", "#svc"), photo="", alt="",
@@ -1183,7 +1193,7 @@ SERVICES = [
               ("Will it damage my rear defroster?", "We take care with the defroster lines and use steam, not razors, on the back glass."),
               ("How long does it take?", "About 1.5 hours for a sedan and about 2 hours for an SUV or truck.")]),
     dict(slug="rv-detailing", name="RV detailing", kicker="Mobile RV exterior detailing",
-         title="Mobile RV Washing & Waxing in Houston, Tomball & Cypress | Priced per Foot | Glossline",
+         title="Mobile RV Washing & Waxing in Houston | Glossline",
          desc="Mobile RV exterior wash from $12 per foot, or wash and hand wax for $25 per foot. Instant quote by length. We come to your home or storage lot. 700+ five-star reviews.",
          h1="RV washing and waxing, by the foot.", sub="Exterior only, at your home or storage lot. Wash $12/ft, wash and hand wax $25/ft.",
          go=("Get my RV price", "#calc"), photo="rv-class-a", alt="A Class A motorhome after a Glossline exterior wash and hand wax",
@@ -1199,7 +1209,7 @@ SERVICES = [
               ("Do you clean RV interiors?", "No, RV detailing is exterior only."),
               ("Where do you wash my RV?", "At your home or your storage lot, as long as we're allowed to wash there.")]),
     dict(slug="heavy-equipment-detailing", name="Heavy equipment detailing", kicker="Heavy equipment cleaning",
-         title="Heavy Equipment Cleaning & Detailing in Houston | Excavators, Loaders, Skid Steers | Glossline",
+         title="Heavy Equipment Cleaning in Houston | Glossline",
          desc="Mobile heavy equipment cleaning on your jobsite or yard: excavators, loaders, dozers, skid steers, backhoes and forklifts. Degrease, wash and cab detail. Get an instant quote.",
          h1="Heavy equipment, cleaned on site.", sub="Excavators, loaders, dozers, skid steers and more, degreased and washed at your jobsite or yard.",
          go=("Get an instant quote", "#calc"), photo="", alt="",
@@ -1215,7 +1225,7 @@ SERVICES = [
               ("Do you clean the cab?", "Yes. Add a cab interior detail to any machine."),
               ("Do you offer discounts for fleets?", "Yes. 3 or more machines in one visit get 10% off, and we can set up a regular schedule.")]),
     dict(slug="pressure-washing", name="Driveway & sidewalk pressure washing", kicker="Driveway and sidewalk pressure washing",
-         title="Driveway & Sidewalk Pressure Washing in Tomball, Spring & Cypress | Glossline",
+         title="Driveway Pressure Washing in Tomball & Spring | Glossline",
          desc="Driveway, sidewalk and patio pressure washing with a surface cleaner: oil, mildew and dirt lifted, edges and joints rinsed. 2-car driveway $225, 3-car $299. Instant quote or custom quote.",
          h1="Driveways that look brand new.", sub="Driveways, sidewalks and patios surface-cleaned and rinsed. 2-car driveway $225.",
          go=("Get my price", "#calc"), photo="", alt="",
@@ -1400,7 +1410,7 @@ def price_page():
            "author": {"@id": SITE + "/#business"}, "publisher": {"@id": SITE + "/#business"}, "datePublished": "2026-12-12", "dateModified": "2026-12-12"}
     adds = "".join(f"<li><b>{e(a['name'])}</b>: ${a['price']}</li>" for a in ADDONS)
     m = PLANS
-    out = head("How Much Does Car Detailing Cost in Houston? 2026 Price Guide | Glossline",
+    out = head("Car Detailing Cost in Houston: 2026 Price Guide | Glossline",
                "Real 2026 car detailing prices in Houston: full details from $250, interior from $315, ceramic coating from $999. What changes the price, add-ons, travel fees and memberships.",
                path, [crumbs, art, faq_ld(PRICE_FAQ)])
     out += hero("Car detailing cost in Houston", "Every price, out in the open.",
@@ -1474,7 +1484,7 @@ def semi_page():
            "description": "Full cab and sleeper interior detail for semi trucks, including the fridge and microwave inside and out. We come to you.",
            "areaServed": [{"@type": "City", "name": c["name"] + ", TX"} for c in CITIES],
            "offers": {"@type": "Offer", "price": SEMI["price"], "priceCurrency": "USD"}}
-    out = head("Semi Truck Interior Detailing $350 | Mobile Cab & Sleeper Cleaning | Glossline",
+    out = head("Semi Truck Interior Detailing $350 | Glossline",
                f"Mobile semi truck interior detail for ${SEMI['price']}: cab and sleeper, fridge and microwave cleaned inside and out, bunk, cabinets, floors and windows. Houston, Tomball, Spring, Cypress.",
                path, [crumbs, faq_ld(SEMI_FAQ), svc])
     out += f"""<header class="shero" id="top"><div class="wrap">
@@ -1672,6 +1682,8 @@ def main():
             "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended", "DuckAssistBot", "Meta-ExternalAgent"]
     (ROOT / "robots.txt").write_text("".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     (ROOT / "llms.txt").write_text(llms_txt())
+    for f in [ROOT / "index.html"] + sorted(ROOT.glob("*/index.html")):
+        f.write_text(fill_phone(f.read_text()))
     print("built", len(urls), "pages")
 
 

@@ -46,7 +46,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px)}
 .btn.line{border-color:var(--line);color:var(--ink);background:var(--wht)}
 .btn.line:hover{border-color:var(--ink)}
 nav .btn{min-height:44px;padding:0 18px;font-size:15px}
-[data-phone]:not(.on){display:none!important}
+[data-phone][href="#"]:not(.on){display:none!important}
 
 /* hero */
 .hero{padding-bottom:0;position:relative}
