@@ -460,6 +460,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #1a1f26;padding-top:18px}
 .ptable th,.ptable td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
 .ptable thead th{font-size:13px;color:var(--mute);font-weight:600}
 .ptable td{font-variant-numeric:tabular-nums}
+.ptable.sched{padding-top:16px}.ptable.sched table{min-width:0}.ptable.sched tr:last-child>*{border-bottom:0}
 .ptadds{padding:16px 20px 4px;margin:0}
 .ptaddl{margin:0;padding:0 20px 20px 40px;columns:2;color:var(--mute);font-size:15px}
 @media(max-width:560px){.ptaddl{columns:1}}

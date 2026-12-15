@@ -427,7 +427,7 @@ def foot():
     return f"""</main>
 <footer><div class="wrap">
   <div class="fbrand"><a class="logo" href="/" aria-label="Glossline home"><span class="wm">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a><div class="social"><a href="https://www.instagram.com/glosslinetx/" target="_blank" rel="noopener" aria-label="Glossline on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.8v3.1c-1.5 0-2.9-.4-4-1.2v6.1c0 3.3-2.6 5.7-5.8 5.7S5 18.1 5 15s2.6-5.6 5.8-5.6c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 0 0-.9-.2c-1.4 0-2.6 1.1-2.6 2.5s1.2 2.5 2.6 2.5 2.6-1.1 2.6-2.6V3z"/></svg></a><a href="https://www.facebook.com/glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg></a></div></div>
-  <div class="fl">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for v in SERVICES)}{city_links}<a href="/car-detailing-cost-houston/">Price guide</a><a href="/semi-truck-interior/">Semi truck interior</a><a href="/gift-cards/">Gift cards</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
+  <div class="fl">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for v in SERVICES)}{city_links}<a href="/car-detailing-cost-houston/">Price guide</a><a href="/how-often-to-detail-car-houston/">How often to detail</a><a href="/semi-truck-interior/">Semi truck interior</a><a href="/gift-cards/">Gift cards</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
   <div class="legal">© <span id="yr">2026</span> Glossline Mobile Detailing. Formerly CarPlay Mobile Detailing. <a href="/terms/">Terms of Service</a> · <a href="/privacy/">Privacy Policy</a></div>
 </div></footer>
 """ + email_popup() + f"""<div class="mbar"><a class="btn pri book-link" href="#book">Book online now</a></div>
@@ -1468,6 +1468,69 @@ def price_page():
     out += book("Book your detail online in about a minute. You'll see your exact price before you confirm.") + foot()
     return out
 
+OFTEN_PATH = "/how-often-to-detail-car-houston/"
+OFTEN_FAQ = [
+    ("How often should I detail my car in Houston?", "For most drivers, a full interior and exterior detail every 3 to 4 months, with a wash every 2 weeks in between. Pets, kids, rideshare driving or parking outside under trees mean more often."),
+    ("How often should I wash my car in Texas?", "About every 2 weeks. Houston sun and heat make bird droppings, bug splatter and tree sap harder to remove the longer they sit, so wash those off within a few days."),
+    ("Is it bad to detail a car too often?", "Not if it's done right. Gentle hand washing and the right products don't hurt paint or interiors. What wears a car out is dirt, sun and spills left too long."),
+    ("Does ceramic coating mean I can detail less often?", "It makes each wash faster and easier, and helps paint shed water, pollen and grime. You still need regular washes, but the car stays glossy with less work."),
+    ("What's the easiest way to stay on schedule?", "A membership. We come every 2 weeks on a set schedule, so the car never gets to the point of needing a big rescue detail."),
+]
+
+
+def often_page():
+    path = OFTEN_PATH
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "How often to detail your car in Houston", "item": SITE + path}]}
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": "How often should you detail your car in Houston?",
+           "author": {"@id": SITE + "/#business"}, "publisher": {"@id": SITE + "/#business"}, "datePublished": "2026-12-15", "dateModified": "2026-12-15"}
+    m = PLANS; w = WASH_PLANS
+    rows = [("Most commuters", "Every 3 to 4 months", "Every 2 weeks"),
+            ("Pets or kids in the car", "Every 2 to 3 months", "Every 2 weeks, plus a vacuum"),
+            ("Parked outside under trees", "Every 3 months", "Weekly in spring"),
+            ("Rideshare or work vehicle", "Every 1 to 2 months", "Weekly"),
+            ("Weekend or garage-kept car", "Every 6 months", "Monthly")]
+    table = "".join(f"<tr><th scope=\"row\">{e(a)}</th><td>{e(b)}</td><td>{e(c)}</td></tr>" for a, b, c in rows)
+    out = head("How Often Should You Detail Your Car in Houston? | Glossline",
+               "Most Houston drivers need a full detail every 3 to 4 months and a wash every 2 weeks. A simple schedule by driver type, and why sun, heat and pollen change it.",
+               path, [crumbs, art, faq_ld(OFTEN_FAQ)])
+    out += hero("How often to detail your car in Houston", "Every 3 to 4 months, for most drivers.",
+                "Plus a wash every 2 weeks. Here's a simple schedule, and what makes Houston cars need it more often.",
+                "Houston", '<a href="/">Home</a> / How often to detail', ("See prices", "#packages"))
+    out += f"""<section class="band"><div class="wrap prose">
+  <span class="eyebrow">The short answer</span>
+  <h2>How often should you detail your car?</h2>
+  <p>For most Houston drivers, a <b>full detail every 3 to 4 months</b> and a <b>wash every 2 weeks</b> keeps a car clean, protects the paint and stops the inside from getting to the point where stains and odors set in.</p>
+  <p>That's a starting point. How you use the car, where it's parked and who rides in it all change the answer.</p>
+</div></section>
+<section class="band"><div class="wrap prose">
+  <span class="eyebrow">A simple schedule</span>
+  <h2>Find your schedule</h2>
+  <div class="ptable sched"><div class="ptwrap"><table><caption>How often to detail and wash, by how you use your car</caption>
+  <thead><tr><th scope="col">If your car is…</th><th scope="col">Full detail</th><th scope="col">Wash</th></tr></thead><tbody>{table}</tbody></table></div></div>
+</div></section>
+<section class="band"><div class="wrap prose">
+  <span class="eyebrow">Why Houston is different</span>
+  <h2>What makes Houston cars need it more often</h2>
+  <p><b>Sun and heat.</b> Bird droppings, bug splatter and tree sap are harder to remove the longer they bake on the paint. Wash them off within a few days instead of waiting for the next detail.</p>
+  <p><b>Pollen and trees.</b> In spring, pollen coats every car parked outside. Cars parked under trees also collect sap and leaves all year, so they need washing more often.</p>
+  <p><b>Lovebug season.</b> Lovebugs swarm in late spring and again in late summer. Their remains stick hard to the front of the car and are easiest to remove while they're fresh.</p>
+  <p><b>Humidity.</b> Spills and damp carpet don't dry out fast in Houston air. Left alone, they can lead to odors, so clean them up quickly and keep the interior on schedule.</p>
+</div></section>
+<section class="band"><div class="wrap prose">
+  <span class="eyebrow">Staying on schedule</span>
+  <h2>The easy way to keep up</h2>
+  <p>Most people mean to detail every few months and end up waiting a year. A membership fixes that: we come to you every 2 weeks on a set schedule.</p>
+  <p>The maintenance membership is 2 details a month for <b>${m[0][1]} a month</b> for cars, <b>${m[1][1]}</b> for SUVs and trucks and <b>${m[2][1]}</b> for 3rd-row SUVs and minivans. Sign up for 12 months and we add a <b>5-year ceramic coating free</b>. If you only need the outside kept up, the Hand Wash Membership is 2 hand washes a month from <b>${w[0][1]} a month</b>.</p>
+  <div class="ctas"><a class="btn pri" href="/#membership">See memberships</a><a class="btn line" href="/car-detailing-cost-houston/">See every price</a></div>
+</div></section>
+"""
+    out += packages("One-time detail prices") + review_cards() + faq(OFTEN_FAQ)
+    out += book("Book a detail online in about a minute. We come to you.") + foot()
+    return out
+
+
 SEMI = dict(price=350, items=[
     "Fridge cleaned inside and out", "Microwave cleaned inside and out", "Sleeper bunk and mattress vacuumed",
     "Cabinets, shelves and storage wiped down", "Dashboard, console and steering wheel detailed",
@@ -1676,6 +1739,7 @@ def main():
 """)
     (ROOT / "exterior-wash").mkdir(exist_ok=True); (ROOT / "exterior-wash" / "index.html").write_text('<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="' + SITE + '/#wash-membership"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/#wash-membership"><a href="/#wash-membership">See our hand wash options</a>')
     (ROOT / "car-detailing-cost-houston").mkdir(exist_ok=True); (ROOT / "car-detailing-cost-houston" / "index.html").write_text(price_page())
+    (ROOT / OFTEN_PATH.strip("/")).mkdir(exist_ok=True); (ROOT / OFTEN_PATH.strip("/") / "index.html").write_text(often_page())
     (ROOT / "semi-truck-interior").mkdir(exist_ok=True); (ROOT / "semi-truck-interior" / "index.html").write_text(semi_page())
     (ROOT / "gift-cards").mkdir(exist_ok=True); (ROOT / "gift-cards" / "index.html").write_text(gift_page())
     # Short link for yard signs / QR codes: /book/ forwards to the Urable booking page.
@@ -1690,7 +1754,7 @@ def main():
     for slug, t, d, secs in (("terms", "Terms of Service", "Terms of service for Glossline Mobile Detailing: booking, pricing, payment, travel fee, cancellations, membership and ceramic coating offer.", TERMS),
                              ("privacy", "Privacy Policy", "How Glossline Mobile Detailing collects, uses and protects your information.", PRIVACY)):
         (ROOT / slug).mkdir(exist_ok=True); (ROOT / slug / "index.html").write_text(legal_page(slug, t, d, secs))
-    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES] + [f"/{h['slug']}/" for h in HOODS] + [f"/{v['slug']}/" for v in SERVICES] + ["/car-detailing-cost-houston/", "/semi-truck-interior/", "/gift-cards/", "/terms/", "/privacy/"]
+    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES] + [f"/{h['slug']}/" for h in HOODS] + [f"/{v['slug']}/" for v in SERVICES] + ["/car-detailing-cost-houston/", OFTEN_PATH, "/semi-truck-interior/", "/gift-cards/", "/terms/", "/privacy/"]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
