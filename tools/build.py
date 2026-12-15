@@ -89,14 +89,14 @@ WORK = [("lambo-interior", "Glossline technician detailing the orange and black 
         ("062", "Blue McLaren 720S with doors up"), ("096", "Black Lamborghini Urus, detailed"),
         ("114", "Silver BMW 8 Series after a wash"), ("003", "White BMW X7 after a full detail"),
         ("039", "White Jaguar F-Type, detailed"), ("080", "Red Ford Explorer after a wash and wax")]
-REVIEWS = [  # real Google reviews (excerpts), CarPlay Mobile Detailing listing
+REVIEWS = [  # real Google reviews (excerpts) from our Google Business Profile
     ("Catelyn A.", "Ehis was amazing! He answered all of my questions, explained everything in detail, and made the entire process so easy. And let me tell you, my car looked ABSOLUTELY IMPECCABLE when they were done!! … If you’re thinking about getting your vehicle detailed, DO IT and book with Ehis!"),
     ("Gabrielle S.", "I texted them around 6:00 AM looking for a detailing so I could sell a car. They responded around 7:00 and were there at 8:00 ready to go. The car looked shiny and as new as it could possibly look."),
     ("Junior B.", "I got the wash and wax package, and I honestly can’t believe how good my car looks. The paint looks brand new again, and the shine is incredible. You can tell they really took their time instead of rushing through it."),
     ("Celene R.", "They arrived on time and showed excellent attention to detail from start to finish. Professional, friendly and highly skilled. … Left my car looking brand new."),
     ("Jason L.", "They scheduled me the next day, came out and did a bang up job. I couldn’t be more pleased driving my new clean truck. I highly recommend them."),
 ]
-GOOGLE_REVIEWS_URL = "https://www.google.com/maps/place/CarPlay+Mobile+Detailing/@30.0136356,-95.5983078,17z/data=!4m8!3m7!1s0x8640d3f2c222a123:0x294eb048f10cd3d!8m2!3d30.0136356!4d-95.5983078!9m1!1b1"
+GOOGLE_REVIEWS_URL = "https://maps.google.com/?cid=186031889441672509"  # Glossline Google Business Profile listing (by listing ID)
 FAQS = [
     ("Are you licensed and insured?",
      "Yes. Glossline is licensed and insured, so your vehicle is covered while we work on it."),
