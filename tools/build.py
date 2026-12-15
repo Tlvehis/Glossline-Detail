@@ -289,6 +289,12 @@ HOODS = [
          intro="Acre lots, lakes and long wooded driveways. We bring our own water and power and detail right on your property.",
          why="Wooded acreage means sap, pollen and dust. The free 5-year ceramic coating protects the paint, and every-2-weeks visits keep it looking new."),
 ]
+# Only the wealthiest neighborhood in each area gets its own page. The others stay listed above (easy to restore)
+# but are built as forwarding pages to their city page, so old links and search rankings carry over.
+KEEP_HOODS = ["river-oaks", "benders-landing", "willowcreek-ranch", "towne-lake"]
+RETIRED_HOODS = [(h["slug"], h["city"].lower().replace(" ", "-")) for h in HOODS if h["slug"] not in KEEP_HOODS]
+HOODS = [h for h in HOODS if h["slug"] in KEEP_HOODS]
+
 FEE_NOTE = "$50 travel fee for Magnolia, The Woodlands, Katy, Humble, Sugar Land and Pearland. Waived when you book 2 or more vehicles."
 
 QUOTE_EMAIL = "info@glosslinetx.com"
@@ -962,7 +968,10 @@ HOOD_EXTRA = {'falls-at-champion-forest': ('Can you get through the gate at Fall
 def hood_page(h):
     n = h["name"]; t = h.get("title", n); path = f"/{h['slug']}/"
     hidx = {x["slug"]: x for x in HOODS}
-    near_html = '<p class="nearby"><b>Also nearby:</b> ' + ", ".join(f'<a href="/{x}/">{e(hidx[x].get("title", hidx[x]["name"]))}</a>' for x in HOOD_EXTRA[h["slug"]][2]) + "</p>"
+    city_slug = h["city"].lower().replace(" ", "-")
+    near_links = [f'<a href="/{x}/">{e(hidx[x].get("title", hidx[x]["name"]))}</a>' for x in HOOD_EXTRA[h["slug"]][2] if x in hidx]
+    near_links.append(f'<a href="/{city_slug}/">the rest of {e(h["city"])}</a>')
+    near_html = '<p class="nearby"><b>Also nearby:</b> ' + ", ".join(near_links) + "</p>"
     apts_html = (f'<p><b>We come to communities like</b> {e(", ".join(h["apts"][:-1]))} and {e(h["apts"][-1])}. Check your community\'s rules on car care in the lot.</p>') if h.get("apts") else ""
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
@@ -1659,6 +1668,12 @@ def main():
         (d / "index.html").write_text(hood_page(h))
     for v in SERVICES:
         (ROOT / v["slug"]).mkdir(exist_ok=True); (ROOT / v["slug"] / "index.html").write_text(service_page(v))
+    for slug, city_slug in RETIRED_HOODS:  # retired neighborhood pages forward to their city page
+        (ROOT / slug).mkdir(exist_ok=True)
+        (ROOT / slug / "index.html").write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title>
+<link rel="canonical" href="{SITE}/{city_slug}/"><meta http-equiv="refresh" content="0; url=/{city_slug}/">
+<script>location.replace("/{city_slug}/");</script></head><body><a href="/{city_slug}/">Mobile detailing in {city_slug.replace("-", " ").title()}</a></body></html>
+""")
     (ROOT / "exterior-wash").mkdir(exist_ok=True); (ROOT / "exterior-wash" / "index.html").write_text('<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="' + SITE + '/#wash-membership"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/#wash-membership"><a href="/#wash-membership">See our hand wash options</a>')
     (ROOT / "car-detailing-cost-houston").mkdir(exist_ok=True); (ROOT / "car-detailing-cost-houston" / "index.html").write_text(price_page())
     (ROOT / "semi-truck-interior").mkdir(exist_ok=True); (ROOT / "semi-truck-interior" / "index.html").write_text(semi_page())
