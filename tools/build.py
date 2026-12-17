@@ -15,9 +15,9 @@ SIZES = ["Small car", "Mid-size SUV", "3rd-row SUV / truck", "Minivan"]
 
 # The four packages, in the order shown on the site.
 PACKAGES = [
-    dict(name="Wash & Wax", what="Exterior only. A premium hand wash finished with wax.",
+    dict(name="Wash & Wax", what="Exterior only. A premium hand wash, clay bar treatment and hand wax.",
          prices=["175", "200", "275", "300"],
-         items=["Premium hand wash", "Spray wax", "Wheels and wheel wells detailed", "Tire shine", "Exterior windows", "Door jambs detailed"]),
+         items=["Premium hand wash", "Clay bar treatment", "Hand wax", "Wheels and wheel wells detailed", "Tire shine", "Exterior windows", "Door jambs detailed"]),
     dict(name="Interior Only", what="Everything inside deep cleaned. No exterior work.",
          prices=["315", "325", "355", "400"],
          items=["Panels, dash and console dusted", "Compressed-air blowout of cupholders and crevices",
@@ -1549,8 +1549,8 @@ def coatvwax_page():
     art = {"@context": "https://schema.org", "@type": "Article", "headline": "Ceramic coating vs. wax in Texas heat: which is better?",
            "author": {"@id": SITE + "/#business"}, "publisher": {"@id": SITE + "/#business"}, "datePublished": "2026-12-15", "dateModified": "2026-12-15"}
     pk = {p["name"]: p for p in PACKAGES}
-    rows = [("Spray wax", "A few weeks", f"In Wash & Wax, from ${pk['Wash & Wax']['prices'][0]}"),
-            ("Hand wax", "1 to 3 months", f"In the Supreme Detail, from ${pk['Supreme Detail']['prices'][0]}"),
+    rows = [("Spray wax", "A few weeks", f"In the Essential and Deluxe Details, from ${pk['Essential Detail']['prices'][0]}"),
+            ("Hand wax", "1 to 3 months", f"In Wash & Wax, from ${pk['Wash & Wax']['prices'][0]}, and the Supreme Detail"),
             ("Ceramic coating", "5 years, with regular washes", "From $999, or free with membership")]
     table = "".join(f"<tr><th scope=\"row\">{e(a)}</th><td>{e(b)}</td><td>{e(c)}</td></tr>" for a, b, c in rows)
     out = head("Ceramic Coating vs. Wax in Texas Heat | Glossline",
