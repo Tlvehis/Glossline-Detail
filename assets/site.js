@@ -7,7 +7,13 @@ const INSTAGRAM = "glosslinetx"; // handle without the @
 /* Meta Pixel events (base code + PageView are in each page's <head>) */
 function gcontact() { try { if (window.gtag) window.gtag("event", "conversion", { send_to: "AW-17873053982/UfN3CLWkx-4bEJ7SxMpC", transport_type: "beacon" }); } catch (e) {} }
 function gconv() { try { if (window.gtag) window.gtag("event", "conversion", { send_to: "AW-17873053982/w9jrCNjpvsQdEJ7SxMpC" }); } catch (e) {} }
-function track(ev, params) { try { if (window.fbq) window.fbq("track", ev, params || {}); } catch (e) {} }
+// Google Analytics: the same clicks, under plain names.
+function gaEvent(ev, p) {
+  const n = { Call: "call_click", Text: "text_click", "Gift card": "gift_card_click", Booking: "book_click",
+              Membership: "membership_click", "Custom quote": "quote_request", "10% email offer": "email_signup" }[p.content_name];
+  if (n && window.gtag) window.gtag("event", n, { send_to: "G-PGJYMJBP3D", click_area: p.content_category || "", transport_type: "beacon" });
+}
+function track(ev, params) { try { gaEvent(ev, params || {}); } catch (e) {} try { if (window.fbq) window.fbq("track", ev, params || {}); } catch (e) {} }
 
 (() => {
   for (const a of document.querySelectorAll(".book-link")) {
