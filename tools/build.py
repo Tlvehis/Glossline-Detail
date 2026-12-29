@@ -7,6 +7,10 @@ Booking link, phone and Instagram live in assets/site.js.
 from html import escape as e
 from pathlib import Path
 import json
+import re
+
+from local_content import LOCAL
+from articles import ARTICLES
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.glosslinetx.com"
@@ -129,45 +133,25 @@ FAQS = [
 
 CITIES = [
     dict(slug="spring", name="Spring", photo="066",
-         near="Klein, Gleannloch Farms, Spring Creek Oaks and the neighborhoods along Louetta, Cypresswood, FM 2920 and Kuykendahl",
-         intro="Spring is home base for a lot of our regulars. We pull up to your driveway, office lot or apartment garage and get to work, so your Saturday stays yours.",
-         extra="Spring families keep us busy with car-seat crumbs, pet hair and juice-box spills. A Deluxe Detail with seat shampoo added is made for exactly that."),
+         intro="Spring is home base for a lot of our regulars. We pull up to your driveway, office lot or apartment garage and get to work, so your Saturday stays yours."),
     dict(slug="tomball", name="Tomball", photo="047",
-         near="Old Town Tomball, Rosehill, Northpointe and the homes off Highway 249 and FM 2920",
-         intro="From trucks that work all week to the family SUV, we detail vehicles all over Tomball without you having to drive anywhere.",
-         extra="Lots of Tomball customers drive trucks. Wheels, wheel wells and door jambs are all part of the Deluxe Detail, and our 3rd-row SUV / truck pricing is listed up front."),
+         intro="From trucks that work all week to the family SUV, we detail vehicles all over Tomball without you having to drive anywhere."),
     dict(slug="cypress", name="Cypress", photo="071",
-         near="Willowbrook, Bridgeland, Towne Lake, Fairfield, Coles Crossing and the neighborhoods along Highway 290",
-         intro="Cypress has a lot of driveways, and we'll come to yours. Book online and a fully equipped Glossline technician shows up ready to work.",
-         extra="Selling or trading in? A detail before you list can help your car show at its best and bring in a better offer."),
+         intro="Cypress has a lot of driveways, and we'll come to yours. Book online and a fully equipped Glossline technician shows up ready to work."),
     dict(slug="katy", name="Katy", photo="114", fee=True,
-         near="Cinco Ranch, Cross Creek Ranch, Elyson, Firethorne and the neighborhoods along I-10 and the Grand Parkway",
-         intro="We bring the full Glossline detail to Katy, at your home or your office, on your schedule.",
-         extra="Commuting on I-10 every day? A bi-weekly membership keeps the car at a maintained level, so it never gets to the point of needing a rescue."),
+         intro="We bring the full Glossline detail to Katy, at your home or your office, on your schedule."),
     dict(slug="the-woodlands", name="The Woodlands", photo="098", fee=True,
-         near="Sterling Ridge, Alden Bridge, Creekside Park, Cochran's Crossing, Panther Creek and the rest of the villages",
-         intro="Whatever your village in The Woodlands, we'll come to you. No drop-off, no waiting room, just a detailed car in your driveway.",
-         extra="Tree-lined streets mean pollen, sap and leaves. A Supreme Detail, with clay bar and hand wax included, gives the paint a slick finish that's easier to keep clean."),
+         intro="Whatever your village in The Woodlands, we'll come to you. No drop-off, no waiting room, just a detailed car in your driveway."),
     dict(slug="houston", name="Houston", photo="064",
-         near="downtown, River Oaks, Memorial, City Centre, the Heights, Garden Oaks and northwest Houston",
-         intro="We detail cars across Houston, including downtown. Book a time and we'll come to your home, office or parking garage.",
-         extra="Parking in a downtown garage? Let us know when you book, and we'll confirm the details so we're ready to work on site."),
+         intro="We detail cars across Houston, including downtown. Book a time and we'll come to your home, office or parking garage."),
     dict(slug="magnolia", name="Magnolia", photo="105", fee=True,
-         near="the neighborhoods along FM 1488 and FM 1774",
-         intro="We make the trip up to Magnolia so you don't have to drive anywhere. Your technician arrives fully equipped and details the car in your driveway.",
-         extra="Bigger lots and longer drives mean dusty trucks and SUVs. Wash & Wax keeps the outside sharp, and the Deluxe Detail resets the whole vehicle."),
+         intro="We make the trip up to Magnolia so you don't have to drive anywhere. Your technician arrives fully equipped and details the car in your driveway."),
     dict(slug="humble", name="Humble", photo="080", fee=True,
-         near="Atascocita and the neighborhoods along FM 1960 and I-69",
-         intro="We detail cars across Humble and Atascocita, at home or at work, on a schedule that suits you.",
-         extra="Got a family hauler that's seen better days? Interior Only with seat shampoo brings the inside back without paying for exterior work you don't need."),
+         intro="We detail cars across Humble and Atascocita, at home or at work, on a schedule that suits you."),
     dict(slug="sugar-land", name="Sugar Land", photo="003", fee=True,
-         near="First Colony, Telfair, Riverstone and the neighborhoods along US 59 and Highway 6",
-         intro="Glossline comes to Sugar Land. Book online and we'll show up ready to work, so your car gets detailed while you get on with your day.",
-         extra="Want the shine to last? The Supreme Detail includes a clay bar and hand wax, or ask about the free 5-year ceramic coating with a membership."),
+         intro="Glossline comes to Sugar Land. Book online and we'll show up ready to work, so your car gets detailed while you get on with your day."),
     dict(slug="pearland", name="Pearland", photo="117", fee=True,
-         near="Shadow Creek Ranch, Silverlake and the neighborhoods along Highway 288",
-         intro="We cover Pearland too. Pick a package, choose a time, and a Glossline technician comes to you fully equipped.",
-         extra="Tired of the same old commute grime? A monthly membership keeps your car at a maintained level, so it never needs a rescue."),
+         intro="We cover Pearland too. Pick a package, choose a time, and a Glossline technician comes to you fully equipped."),
 ]
 NEIGHBORHOODS = ["River Oaks", "Memorial", "the Heights", "City Centre", "Willowbrook", "Cypresswood", "Louetta"]
 # Neighborhood landing pages. Every one leads with the membership and the free ceramic coating offer. None has a travel fee.
@@ -291,7 +275,8 @@ HOODS = [
 ]
 # Only the wealthiest neighborhood in each area gets its own page. The others stay listed above (easy to restore)
 # but are built as forwarding pages to their city page, so old links and search rankings carry over.
-KEEP_HOODS = ["river-oaks", "benders-landing", "willowcreek-ranch", "towne-lake"]
+# The Heights came back Dec 29, 2026: new location, and the printed door hangers link to /the-heights/.
+KEEP_HOODS = ["the-heights", "river-oaks", "benders-landing", "willowcreek-ranch", "towne-lake"]
 RETIRED_HOODS = [(h["slug"], h["city"].lower().replace(" ", "-")) for h in HOODS if h["slug"] not in KEEP_HOODS]
 HOODS = [h for h in HOODS if h["slug"] in KEEP_HOODS]
 
@@ -311,9 +296,12 @@ def fill_phone(html):
 import datetime
 TODAY = datetime.date.today().isoformat()
 import hashlib as _h
+SHOP = dict(street="11424 Spring Cypress Rd, Unit A3", city="Tomball", state="TX", zip="77377")  # keep identical everywhere, including Google Business Profile
+SHOP_LINE = f"{SHOP['street']}, {SHOP['city']}, {SHOP['state']} {SHOP['zip']}"
+GA4_ID = ""  # Google Analytics 4 Measurement ID ("G-XXXXXXXXXX"). Paste it here and rebuild to switch Analytics on.
 GOOGLE_ADS_ID = "AW-17873053982"  # Google Ads tag
 GTAG = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GOOGLE_ADS_ID}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GOOGLE_ADS_ID}');</script>"""
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GOOGLE_ADS_ID}');{f"gtag('config','{GA4_ID}');" if GA4_ID else ""}</script>"""
 META_PIXEL_ID = "1862089544525446"  # Meta (Facebook/Instagram) Pixel
 PIXEL = f"""<script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{META_PIXEL_ID}');fbq('track','PageView');</script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id={META_PIXEL_ID}&ev=PageView&noscript=1"></noscript>"""
@@ -353,6 +341,8 @@ def business_ld():
         "founder": {"@type": "Person", "name": "Ehis Aigberadion"},
         "telephone": "+1-713-302-5350", "email": "info@glosslinetx.com",
         "priceRange": f"${lo:.2f}–${hi:.2f}", "currenciesAccepted": "USD", "paymentAccepted": "Payment after service",
+        "address": {"@type": "PostalAddress", "streetAddress": SHOP["street"], "addressLocality": SHOP["city"],
+                    "addressRegion": SHOP["state"], "postalCode": SHOP["zip"], "addressCountry": "US"},
         "geo": {"@type": "GeoCoordinates", "latitude": 30.0136, "longitude": -95.5983},
         "areaServed": [{"@type": "City", "name": c["name"] + ", TX"} for c in CITIES] +
                       [{"@type": "Place", "name": n + ", Houston, TX"} for n in ("River Oaks", "Memorial", "The Heights", "City Centre", "Willowbrook", "Cypresswood", "Louetta")],
@@ -427,7 +417,8 @@ def foot():
     return f"""</main>
 <footer><div class="wrap">
   <div class="fbrand"><a class="logo" href="/" aria-label="Glossline home"><span class="wm">GLOSSLINE</span><span class="ul"></span><small>MOBILE DETAILING</small></a><div class="social"><a href="https://www.instagram.com/glosslinetx/" target="_blank" rel="noopener" aria-label="Glossline on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.8v3.1c-1.5 0-2.9-.4-4-1.2v6.1c0 3.3-2.6 5.7-5.8 5.7S5 18.1 5 15s2.6-5.6 5.8-5.6c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 0 0-.9-.2c-1.4 0-2.6 1.1-2.6 2.5s1.2 2.5 2.6 2.5 2.6-1.1 2.6-2.6V3z"/></svg></a><a href="https://www.facebook.com/glosslinetx" target="_blank" rel="noopener" aria-label="Glossline on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg></a></div></div>
-  <div class="fl">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for v in SERVICES)}{city_links}<a href="/car-detailing-cost-houston/">Price guide</a><a href="/how-often-to-detail-car-houston/">How often to detail</a><a href="/ceramic-coating-vs-wax/">Coating vs. wax</a><a href="/semi-truck-interior/">Semi truck interior</a><a href="/gift-cards/">Gift cards</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
+  <div class="fl">{"".join(f'<a href="/{v["slug"]}/">{e(v["name"])}</a>' for v in SERVICES)}{city_links}<a href="/car-detailing-cost-houston/">Price guide</a><a href="/how-often-to-detail-car-houston/">How often to detail</a><a href="/ceramic-coating-vs-wax/">Coating vs. wax</a>{"".join(f'<a href="/{x["slug"]}/">{e(x["foot"])}</a>' for x in ARTICLES)}<a href="/semi-truck-interior/">Semi truck interior</a><a href="/gift-cards/">Gift cards</a><a data-phone="tel" href="#"><span class="num"></span></a><a href="mailto:info@glosslinetx.com">info@glosslinetx.com</a></div>
+  <div class="faddr"><b>Shop:</b> {SHOP_LINE}. We detail at your home or office.</div>
   <div class="legal">© <span id="yr">2026</span> Glossline Mobile Detailing. Formerly CarPlay Mobile Detailing. <a href="/terms/">Terms of Service</a> · <a href="/privacy/">Privacy Policy</a></div>
 </div></footer>
 """ + email_popup() + f"""<div class="mbar"><a class="btn pri book-link" href="#book">Book online now</a></div>
@@ -922,44 +913,78 @@ def homepage():
     return out
 
 
-def city_page(c):
-    n = c["name"]
-    path = f"/{c['slug']}/"
-    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
-        {"@type": "ListItem", "position": 2, "name": f"Mobile detailing in {n}", "item": SITE + path}]}
-    out = head(f"Mobile Car Detailing in {n}, TX | Glossline",
-               f"Mobile car detailing in {n}, TX at your home or office. We bring water and power. Packages from ${LOW_PRICE}, see prices and book online. 700+ five-star reviews.",
-               path, [crumbs])
-    out += hero(f"Mobile car detailing in {n}, TX", "We come to you.", c["intro"], n, f'<a href="/">Home</a> / {e(n)}')
-    out += coat_banner(n)
-    out += f"""<section class="band"><div class="wrap twocol">
+def price_fill(t):
+    """Fill {ww} style price tags with the current small-car price."""
+    pk = {p["name"]: p["prices"][0] for p in PACKAGES}
+    for k, n in dict(ww="Wash & Wax", int="Interior Only", ess="Essential Detail", dlx="Deluxe Detail", sup="Supreme Detail").items():
+        t = t.replace("{" + k + "}", pk[n])
+    return t
+
+
+def local_faq_html(items):
+    qs = "".join(f"<details><summary>{e(q)}</summary><p>{a}</p></details>" for q, a in items)
+    return f"""<section class="band paper" id="faq"><div class="wrap">
+  <div class="head"><span class="eyebrow">FAQ</span><h2>Local questions</h2><p class="lede">Prices, payment and everything else: <a href="/#faq">see the full FAQ</a>.</p></div>
+  <div class="faq">{qs}</div>
+</div></section>"""
+
+
+def strip_tags(t):
+    return re.sub(r"<[^>]+>", "", t)
+
+
+def local_section(slug, name, photo):
+    """The part of a city page that is unique to that place. Text lives in tools/local_content.py."""
+    L = LOCAL[slug]
+    cards = "".join(f'<div class="why-c"><h3>{t}</h3><p>{price_fill(d)}</p></div>' for t, d in L["cards"])
+    paras = "".join(f"<p>{price_fill(p)}</p>" for p in L["paras"])
+    return f"""<section class="band"><div class="wrap twocol">
   <div class="prose">
-    <span class="eyebrow">Serving {e(n)}</span>
-    <h2>A full detail without leaving home</h2>
-    <p>We cover {e(c['near'])} and the rest of {e(n)}. We bring water and power, confirm the price, then get to work. You pay after.</p>
-    <p>{e(c['extra'])}</p>
-    {f'<p class="feeline">{e(n)} has a $50 travel fee per visit. Book 2 or more vehicles and we waive it.</p>' if c.get('fee') else f'<p class="feeline">No travel fee in {e(n)}.</p>'}
+    <span class="eyebrow">Serving {e(name)}</span>
+    <h2>{L["h2"]}</h2>
+    {paras}
+    <div class="lpick"><h3>{L["pick"][0]}</h3><p>{price_fill(L["pick"][1])}</p></div>
   </div>
-  <img src="/img/work/{c['photo']}.webp" alt="A vehicle freshly detailed by Glossline" loading="lazy" width="900" height="675">
+  <img src="/img/work/{photo}.webp" alt="{e(dict(WORK).get(photo, "A vehicle freshly detailed by Glossline"))}" loading="lazy" width="900" height="675">
+</div></section>
+<section class="band" id="local"><div class="wrap">
+  <div class="head"><h2>What cars in {e(name)} deal with</h2></div>
+  <div class="why">{cards}</div>
 </div></section>
 """
-    fee_a = (f"Yes, {n} has a $50 travel fee per visit. It's waived when you book 2 or more vehicles." if c.get("fee")
-             else f"No. There's no travel fee in {n}.")
-    city_faq = [(f"Do you come to {n}?", f"Yes. We detail vehicles all over {n}, including {c['near']}. We come to your home, office or apartment."),
-                (f"Is there a travel fee in {n}?", fee_a)] + \
-        [f for f in FAQS if f[0] in ("What is the final price of my detail?", "How long does it take?", "Which package is right for me?",
-                                    "How do I book?", "Do I pay before or after?", "Do you offer same-day service?", "Do I need to provide water or electricity?", "Do I need to be home during the detail?")]
-    city_ld = faq_ld(city_faq)
+
+
+def city_page(c):
+    """City pages. Also used for the Heights (place=...), which has its own location."""
+    n = c["name"]; t = c.get("title", n); L = LOCAL[c["slug"]]
+    hood = c.get("city")  # set for neighborhoods
+    where = f"{t}, Houston" if hood else f"{n}, TX"
+    path = f"/{c['slug']}/"
+    trail = [("Home", "/")] + ([("Houston", "/houston/")] if hood else []) + [(f"Mobile detailing in {n}", path)]
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": a, "item": SITE + u} for i, (a, u) in enumerate(trail)]}
     svc_ld = {"@context": "https://schema.org", "@type": "Service", "serviceType": "Mobile car detailing",
-              "name": f"Mobile car detailing in {n}, TX", "provider": {"@id": SITE + "/#business"},
-              "areaServed": {"@type": "City", "name": f"{n}, TX"},
+              "name": f"Mobile car detailing in {where}", "provider": {"@id": SITE + "/#business"},
+              "areaServed": {"@type": "Place" if hood else "City", "name": f"{where}, TX" if hood else where},
               "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": min(float(p["prices"][0]) for p in PACKAGES),
                          "highPrice": max(float(p["prices"][-1]) for p in PACKAGES), "offerCount": len(PACKAGES)}}
-    out += why() + review_cards() + packages(f"Detailing prices in {n}") + membership() + steps() + quote() + area(c["slug"]) + faq(city_faq) + email_offer()
-    out += f'<script type="application/ld+json">{json.dumps(city_ld)}</script><script type="application/ld+json">{json.dumps(svc_ld)}</script>'
-    out += book(f"Book a mobile detail in {n} in about a minute. We'll confirm your time and show up ready to work.") + foot()
-    return out
+    lfaq = [(q, price_fill(a)) for q, a in L["faq"]]
+    fee = "$50 travel fee, waived for 2+ vehicles." if c.get("fee") else "No travel fee."
+    out = head(f"Mobile Car Detailing in {where} | Glossline",
+               f"Mobile car detailing in {where} at your home or office. Packages from ${LOW_PRICE}. {fee} 700+ five-star reviews. Book online.",
+               path, [crumbs, svc_ld, faq_ld([(q, strip_tags(a)) for q, a in lfaq])])
+    out += hero(f"Mobile car detailing in {where}", "We come to you.", c["intro"], n,
+                " / ".join([f'<a href="{u}">{e(a)}</a>' for a, u in trail[:-1]] + [e(t)]))
+    out += coat_banner(t) + local_section(c["slug"], n, c["photo"])
+    out += packages(f"Detailing prices in {n}")
+    if hood:
+        out += membership(f"Membership plans in {n}", "Every 2 weeks comes with a free 5-year ceramic coating on a 12-month plan.")
+    order = [x["slug"] for x in CITIES]
+    out += review_cards(2, offset=order.index(c["slug"]) if c["slug"] in order else 3) + local_faq_html(lfaq) + area(c["slug"])
+    out += book(f"Book a mobile detail in {n} in about a minute.")
+    if not hood:  # these sections live on the home page, so point the links there
+        out = out.replace('href="#membership"', 'href="/#membership"')
+    return out + foot()
 
 
 HOOD_EXTRA = {'falls-at-champion-forest': ('Can you get through the gate at Falls at Champion Forest?', "Yes. Add your gate code or gate instructions when you book, and we'll come straight to your driveway.", ['gleannloch-farms', 'louetta', 'cypresswood']), 'spring-creek-estates': ('Can you detail several cars at one house?', "Yes. Add each vehicle when you book and we'll detail them all in the same visit.", ['willowcreek-ranch', 'timberlake-village', 'treeline']), 'treeline': ('Do you come to Treeline North too?', 'Yes. We detail in Treeline and Treeline North. Add any gate instructions when you book.', ['wildwood-at-northpointe', 'lakes-at-northpointe', 'spring-creek-estates']), 'benders-landing': ("Is there a travel fee for Bender's Landing?", "No. There's no travel fee for Bender's Landing.", ['gleannloch-farms', 'northgate-forest', 'willowcreek-ranch']), 'willowcreek-ranch': ('Can you detail cars on an acreage property?', 'Yes. We bring our own water and power, so we can work anywhere on the property we can safely reach the car. Add gate instructions when you book.', ['timberlake-village', 'gleannloch-farms', 'wildwood-at-northpointe']), 'gleannloch-farms': ('Can you detail a daily driver and a weekend car in the same visit?', 'Yes. Add each vehicle when you book. Each one can also have its own membership plan.', ['northgate-forest', 'wildwood-at-northpointe', 'louetta']), 'northgate-forest': ('Can you get into the gated part of Northgate Forest?', "Yes. Add your gate code or let the gate know when you book, and we'll come right to your driveway.", ['gleannloch-farms', 'willowbrook', 'louetta']), 'timberlake-village': ('Do you detail work trucks?', 'Yes. Pick 3rd-row SUV / truck when you book. Wheels, wheel wells and door jambs are all part of the Deluxe Detail.', ['willowcreek-ranch', 'wildwood-at-northpointe', 'lakewood-forest']), 'wildwood-at-northpointe': ('Is there a travel fee for Wildwood at Northpointe?', "No. Wildwood at Northpointe is in our main Tomball area, so there's no travel fee.", ['lakes-at-northpointe', 'lakewood-grove', 'willowcreek-ranch']), 'coles-crossing': ("Can you detail my car on a weekday while I'm at work?", "Yes. Pick any open weekday time when you book online. You don't need to be home.", ['towne-lake', 'cypress-creek-estates', 'timberlake-estates']), 'river-oaks': ('Can you detail luxury and exotic cars?', 'Yes. Every car gets the same careful hand detail, and the ceramic coating is a great way to protect expensive paint.', ['memorial', 'the-heights', 'city-centre']), 'memorial': ('Can you detail the family SUV and the minivan?', 'Yes. Minivan and 3rd-row SUV prices are listed up front, and kid messes and pet hair are exactly what the Deluxe Detail is for.', ['city-centre', 'river-oaks', 'the-heights']), 'the-heights': ('I only have street parking. Can you still detail my car?', 'Yes, as long as the car is legally parked and we can safely reach every side of it.', ['river-oaks', 'memorial', 'city-centre']), 'city-centre': ('Can you detail my car in my office or apartment garage?', 'Usually, yes. We bring our own water and power. Check that your garage allows it, and tell us your spot when you book.', ['memorial', 'river-oaks', 'the-heights']), 'willowbrook': ("Can you detail my car while I'm at work?", "Yes. Book with your work address and tell us where the car is parked. You don't need to be there.", ['louetta', 'cypresswood', 'mill-ridge-north']), 'cypresswood': ('Do you remove pet hair?', 'Yes. Add light or heavy pet hair removal when you book, depending on how much fur there is.', ['louetta', 'willowbrook', 'heatherwood-village']), 'louetta': ('Can you get kid spills out of the seats?', 'Yes. Add seat shampoo when you book, or pick the Deluxe Detail for the whole interior.', ['cypresswood', 'heatherwood-village', 'lakewood-forest']), 'lakes-at-northpointe': ('Can you get into the gated part of Lakes at Northpointe?', "Yes. Add your gate code or gate instructions when you book, and we'll come right to your driveway.", ['lakewood-grove', 'heatherwood-village', 'lakewood-forest']), 'lakewood-grove': ('My car is parked under trees all day. Will a ceramic coating help?', 'Yes. It makes sap, pollen and bird droppings easier to wash off and less likely to stain the paint.', ['lakes-at-northpointe', 'lakewood-forest', 'heatherwood-village']), 'lakewood-glen': ('Can you detail more than one car at my house?', "Yes. Add each vehicle when you book and we'll do them in the same visit.", ['heatherwood-village', 'mill-ridge-north', 'lakewood-forest']), 'heatherwood-village': ('Do you need my driveway, or can you work on the street?', 'Either works, as long as we can safely reach every side of the car. A driveway is easiest.', ['lakewood-glen', 'lakewood-forest', 'lakes-at-northpointe']), 'lakewood-forest': ('How soon can I get a spot?', 'Check open times when you book online. Same-day detailing is a $30 add-on when a spot is open.', ['heatherwood-village', 'lakewood-grove', 'louetta']), 'mill-ridge-north': ('Will you use my water or electricity?', 'No. Our van brings its own water and power, so all we need is the car.', ['lakewood-glen', 'cypress-creek-estates', 'willowbrook']), 'cypress-creek-estates': ('Do you detail trucks and big SUVs?', 'Yes. Pick 3rd-row SUV / truck when you book. Prices are listed up front.', ['timberlake-estates', 'mill-ridge-north', 'lakewood-glen']), 'timberlake-estates': ('My driveway is long. Where should the car be parked?', 'Anywhere on the driveway with room to walk all the way around it.', ['cypress-creek-estates', 'lakewood-glen', 'mill-ridge-north']), 'towne-lake': ('Can you help with water spots after a day on the lake?', 'Yes. We clean the paint and glass, and a ceramic coating helps water bead off so spots are less likely to form.', ['bridgeland', 'timberlake-estates', 'cypress-creek-estates']), 'bridgeland': ('Should I ceramic coat a brand-new car?', "Yes. New paint is the best time to coat it, before swirls and stains set in. It's free with the every-2-weeks membership.", ['towne-lake', 'timberlake-estates', 'cypress-creek-estates']), 'tomball-apartments': ('Do I need to be home while you detail my car?', "No. Tell us your building and parking spot when you book, and we'll text you when it's done.", ['lakewood-forest', 'lakes-at-northpointe', 'heatherwood-village'])}
@@ -1073,7 +1098,7 @@ SERVICES = [
               ("Do you detail dealer and rental lots?", "Yes. Send us the number of vehicles and what they need.")]),
     dict(slug="commercial-vehicle-detailing", name="Commercial van, truck & car detailing", kicker="Commercial vehicle detailing",
          title="Commercial Van & Truck Detailing in Houston | Glossline",
-         desc="Mobile detailing for work vans, box and utility trucks, shuttles, wrapped vehicles and company cars at your shop or yard. Wrap-safe washing, interiors cleaned out. Book one or get a fleet quote.",
+         desc="Mobile detailing for work vans, trucks, shuttles and wrapped vehicles at your shop or yard. Wrap-safe washing. Book one or get a fleet quote.",
          h1="Your work vehicle is your billboard.", sub="Work vans, trucks, shuttles and company cars detailed at your shop or yard. Wrap-safe, with our own water and power.",
          go=("Get a commercial quote", "#quote"), photo="com-wrapped-shuttle", alt="A company-wrapped shuttle bus after a Glossline commercial detail",
          gallery=[("com-sprinters", "Two Mercedes Sprinter vans detailed on site"), ("com-shuttle-fleet", "A row of company shuttles washed at the lot"), ("com-wrapped-carts", "Company-wrapped electric shuttles after a wash"), ("com-wrapped-transit", "A wrapped Ford Transit work van after a detail"), ("com-wrapped-van-kia", "A wrapped company van and car detailed together"), ("com-black-sprinter", "A black Sprinter passenger van after an interior and exterior detail"), ("com-transit-highroof", "A white high-roof Ford Transit after a wash"), ("com-utility-van", "A white utility body service truck after a detail"), ("fleet-wrapped-truck", "A company-wrapped Chevy work truck after a detail")],
@@ -1089,7 +1114,7 @@ SERVICES = [
               ("Do you do recurring service?", "Yes. Weekly, every 2 weeks or monthly, with one invoice for all your vehicles.")]),
     dict(slug="paint-correction", name="Paint correction", kicker="Paint correction",
          title="Paint Correction in Houston | Swirl Removal | Glossline",
-         desc="2-step machine paint correction that removes swirls, water spots and light scratches. Small cars from $750, mid-size from $1,200, large trucks and SUVs from $1,500. Add a 5-year ceramic coating to lock it in. 700+ five-star reviews.",
+         desc="2-step machine paint correction that removes swirls, water spots and light scratches. Small cars from $750, mid-size from $1,200, large SUVs from $1,500.",
          h1="Swirls out. Gloss back.", sub="Machine polishing that removes swirls, water spots and light scratches. Full 2-step correction from $750.",
          go=("See paint correction prices", "#svc"), photo="", alt="",
          lead="Automatic car washes and dirty towels leave fine scratches that make paint look dull and hazy in the sun. We measure the paint, then machine-polish the damage out panel by panel so the finish looks deep and glossy again.",
@@ -1146,7 +1171,7 @@ SERVICES = [
               ("Can I add it to a detail?", "Yes. Add it to any package when you book.")]),
     dict(slug="upholstery-cleaning", name="Couch & upholstery cleaning", kicker="In-home upholstery cleaning",
          title="Couch & Upholstery Cleaning in Houston | Glossline",
-         desc="Couch, sectional, chair and carpeted stair cleaning at your home with hot water extraction. Sofa from $150, loveseat $110, sectional from $250, stairs included with a couch. 700+ five-star reviews.",
+         desc="Couch and upholstery cleaning at your home with hot water extraction. Sofa from $150, loveseat $110, sectional from $250. Stairs included.",
          h1="Couch cleaning at your home.", sub="Hot water extraction for sofas, sectionals, chairs and carpeted stairs. Sofa from $150.",
          go=("See upholstery prices", "#svc"), photo="couch-clean", alt="A cream fabric chaise lounge after a Glossline upholstery cleaning",
          lead="The same deep shampoo we use on car seats works on your furniture. We come to your home, pre-treat stains, scrub and extract the dirt out of the fabric, then leave it to dry.",
@@ -1175,7 +1200,7 @@ SERVICES = [
               ("Can you remove my old tint first?", "Yes. Old tint removal is added to the price. See our window tint removal page.")]),
     dict(slug="ceramic-tint", name="Ceramic window tint", kicker="Ceramic tint",
          title="Ceramic Window Tint in Tomball | Glossline",
-         desc="Premium ceramic window tint installed at our Tomball shop: blocks heat and 99% of UV without dark film or signal interference. Sedan $649, SUV or truck $749, ceramic windshield $349.",
+         desc="Premium ceramic window tint installed at our Tomball shop: blocks heat and 99% of UV without dark film. Sedan $649, SUV or truck $749.",
          h1="Cooler car. Same clear view.", sub="Ceramic film that blocks heat, not your view. Sedan $649, SUV or truck $749.",
          go=("See ceramic tint prices", "#svc"), photo="", alt="",
          lead="Ceramic tint uses nano-ceramic particles to block infrared heat, so your car stays cooler in the Houston sun even with a lighter shade. It won't fade or turn purple and doesn't interfere with phone, GPS or radio signals.",
@@ -1235,7 +1260,7 @@ SERVICES = [
               ("Do you offer discounts for fleets?", "Yes. 3 or more machines in one visit get 10% off, and we can set up a regular schedule.")]),
     dict(slug="pressure-washing", name="Driveway & sidewalk pressure washing", kicker="Driveway and sidewalk pressure washing",
          title="Driveway Pressure Washing in Tomball & Spring | Glossline",
-         desc="Driveway, sidewalk and patio pressure washing with a surface cleaner: oil, mildew and dirt lifted, edges and joints rinsed. 2-car driveway $225, 3-car $299. Instant quote or custom quote.",
+         desc="Driveway, sidewalk and patio pressure washing in Tomball and Spring. Oil, mildew and dirt lifted. 2-car driveway $225, 3-car $299.",
          h1="Driveways that look brand new.", sub="Driveways, sidewalks and patios surface-cleaned and rinsed. 2-car driveway $225.",
          go=("Get my price", "#calc"), photo="", alt="",
          lead="Mildew, tire marks, oil spots and dirt make concrete look old. We pre-treat, clean with a rotary surface cleaner for an even, streak-free finish, then rinse the edges and joints.",
@@ -1598,6 +1623,32 @@ def coatvwax_page():
     return out
 
 
+def article_page(x):
+    """Guide pages from tools/articles.py."""
+    path = f"/{x['slug']}/"
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": x["crumb"], "item": SITE + path}]}
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": x["title"].split(" | ")[0], "description": x["desc"],
+           "image": SITE + "/img/og.jpg", "mainEntityOfPage": SITE + path, "author": {"@id": SITE + "/#business"},
+           "publisher": {"@id": SITE + "/#business"}, "datePublished": x["date"], "dateModified": x.get("updated", x["date"])}
+    out = head(x["title"], x["desc"], path, [crumbs, art, faq_ld(x["faq"])])
+    out += hero(x["kicker"], x["h1"], x["sub"], "Houston", f'<a href="/">Home</a> / {e(x["crumb"])}', ("See my price", "#packages"))
+    for eyebrow, h2, body in x["sections"]:
+        if isinstance(body, dict):
+            th = "".join(f'<th scope="col">{e(c)}</th>' if c else "<td></td>" for c in body["head"])
+            tr = "".join(f'<tr><th scope="row">{e(row[0])}</th>' + "".join(f"<td>{e(c)}</td>" for c in row[1:]) + "</tr>" for row in body["rows"])
+            body = f'<div class="ptable sched"><div class="ptwrap"><table><caption>{e(body["caption"])}</caption><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div></div>'
+        out += f"""<section class="band"><div class="wrap prose">
+  <span class="eyebrow">{e(eyebrow)}</span>
+  <h2>{e(h2)}</h2>
+  {price_fill(body)}
+</div></section>
+"""
+    out += packages("Detail prices") + review_cards(2) + faq(x["faq"]) + book()
+    return out.replace('href="#membership"', 'href="/#membership"') + foot()
+
+
 SEMI = dict(price=350, items=[
     "Fridge cleaned inside and out", "Microwave cleaned inside and out", "Sleeper bunk and mattress vacuumed",
     "Cabinets, shelves and storage wiped down", "Dashboard, console and steering wheel detailed",
@@ -1709,6 +1760,7 @@ def llms_txt():
          f"- Website: {SITE}/",
          "- Phone: (713) 302-5350",
          "- Email: info@glosslinetx.com",
+         f"- Shop address: {SHOP_LINE} (detailing is done at the customer's location)",
          f"- Booking: online only at {SITE}/#book",
          f"- Custom quotes: {SITE}/#quote",
          "- Instagram, TikTok and Facebook: @glosslinetx",
@@ -1733,6 +1785,7 @@ def llms_txt():
           "- 2 exterior hand washes a month (every 2 weeks): " + " / ".join(f"${w}/month ({v})" for v, w, f in WASH_PLANS),
           "- Each wash: " + ", ".join(WASH_ITEMS) + ". No interior work. No sign-up fee, 3-month minimum, then month to month. Whole service area. No ceramic coating offer.",
           "", "## Pages", f"- Home: {SITE}/"] + [f"- Mobile car detailing in {c['name']}, TX: {SITE}/{c['slug']}/" for c in CITIES] + [f"- Mobile detailing and membership in {h.get('title', h['name'])}, {h['city']}: {SITE}/{h['slug']}/" for h in HOODS]
+    L += ["", "## Guides"] + [f"- {x['title'].split(' | ')[0]}: {SITE}/{x['slug']}/" for x in ARTICLES]
     L += ["", "## FAQ"] + [f"- Q: {q}\n  A: {a}" for q, a in FAQS]
     return "\n".join(L) + "\n"
 
@@ -1778,7 +1831,7 @@ PRIVACY = [
     ("Overview", ["This policy explains what information Glossline Mobile Detailing collects through glosslinetx.com and when you book with us, and how we use it."]),
     ("Information we collect", ['<ul><li>Booking details you give us, such as your name, phone, email, service address, vehicle and appointment notes.</li><li>Quote requests, including the photos and details you send.</li><li>Your email address if you sign up for our email list.</li><li>Basic information about how you found our site (for example, the social app or search engine that sent you).</li><li>Information your browser stores on your device to remember things like your vehicle size and whether you closed our pop-up.</li></ul>']),
     ("How we use it", ["We use your information to schedule and provide your detail, send quotes, contact you about your appointment, process payments, send offers if you joined our email list, and understand which of our marketing works. We do not sell your personal information."]),
-    ("Services we use", ["Bookings and payments are handled by our booking and payment providers (Urable). Quote requests and email signups are delivered to us through FormSubmit. Our website is hosted on GitHub Pages and uses Google Fonts. We use the Meta Pixel to measure visits and booking clicks from our Facebook and Instagram ads and to show our ads to people likely to be interested; Meta may use cookies for this. These providers process information on our behalf under their own privacy policies."]),
+    ("Services we use", ["Bookings and payments are handled by our booking and payment providers (Urable). Quote requests and email signups are delivered to us through FormSubmit. Our website is hosted on GitHub Pages and uses Google Fonts. We use the Meta Pixel to measure visits and booking clicks from our Facebook and Instagram ads and to show our ads to people likely to be interested; Meta may use cookies for this. We also use Google Ads measurement, which may use cookies, to see which ads lead to visits and bookings. These providers process information on our behalf under their own privacy policies."]),
     ("Email and text messages", ["If you join our email list you can unsubscribe at any time. We may text or call you about your appointment or quote. You can ask us to stop non-essential messages at any time."]),
     ("How long we keep it", ["We keep booking and customer records for as long as needed to provide service, keep business records and meet legal obligations."]),
     ("Your choices", ["You can ask us to see, correct or delete the personal information we hold about you by emailing info@glosslinetx.com."]),
@@ -1795,7 +1848,7 @@ def main():
         (d / "index.html").write_text(city_page(c))
     for h in HOODS:
         d = ROOT / h["slug"]; d.mkdir(exist_ok=True)
-        (d / "index.html").write_text(hood_page(h))
+        (d / "index.html").write_text(city_page(h) if h["slug"] in LOCAL else hood_page(h))
     for v in SERVICES:
         (ROOT / v["slug"]).mkdir(exist_ok=True); (ROOT / v["slug"] / "index.html").write_text(service_page(v))
     for slug, city_slug in RETIRED_HOODS:  # retired neighborhood pages forward to their city page
@@ -1808,6 +1861,8 @@ def main():
     (ROOT / "car-detailing-cost-houston").mkdir(exist_ok=True); (ROOT / "car-detailing-cost-houston" / "index.html").write_text(price_page())
     (ROOT / OFTEN_PATH.strip("/")).mkdir(exist_ok=True); (ROOT / OFTEN_PATH.strip("/") / "index.html").write_text(often_page())
     (ROOT / COATVWAX_PATH.strip("/")).mkdir(exist_ok=True); (ROOT / COATVWAX_PATH.strip("/") / "index.html").write_text(coatvwax_page())
+    for x in ARTICLES:
+        (ROOT / x["slug"]).mkdir(exist_ok=True); (ROOT / x["slug"] / "index.html").write_text(article_page(x))
     (ROOT / "semi-truck-interior").mkdir(exist_ok=True); (ROOT / "semi-truck-interior" / "index.html").write_text(semi_page())
     (ROOT / "gift-cards").mkdir(exist_ok=True); (ROOT / "gift-cards" / "index.html").write_text(gift_page())
     # Short link for yard signs / QR codes: /book/ forwards to the Urable booking page.
@@ -1822,15 +1877,19 @@ def main():
     for slug, t, d, secs in (("terms", "Terms of Service", "Terms of service for Glossline Mobile Detailing: booking, pricing, payment, travel fee, cancellations, membership and ceramic coating offer.", TERMS),
                              ("privacy", "Privacy Policy", "How Glossline Mobile Detailing collects, uses and protects your information.", PRIVACY)):
         (ROOT / slug).mkdir(exist_ok=True); (ROOT / slug / "index.html").write_text(legal_page(slug, t, d, secs))
-    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES] + [f"/{h['slug']}/" for h in HOODS] + [f"/{v['slug']}/" for v in SERVICES] + ["/car-detailing-cost-houston/", OFTEN_PATH, COATVWAX_PATH, "/semi-truck-interior/", "/gift-cards/", "/terms/", "/privacy/"]
+    urls = ["/"] + [f"/{c['slug']}/" for c in CITIES] + [f"/{h['slug']}/" for h in HOODS] + [f"/{v['slug']}/" for v in SERVICES] + ["/car-detailing-cost-houston/", OFTEN_PATH, COATVWAX_PATH] + [f"/{x['slug']}/" for x in ARTICLES] + ["/semi-truck-interior/", "/gift-cards/", "/terms/", "/privacy/"]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
             "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended", "DuckAssistBot", "Meta-ExternalAgent"]
     (ROOT / "robots.txt").write_text("".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     (ROOT / "llms.txt").write_text(llms_txt())
+    home = (ROOT / "index.html").read_text()
     for f in [ROOT / "index.html"] + sorted(ROOT.glob("*/index.html")):
-        f.write_text(fill_phone(f.read_text()))
+        t = fill_phone(f.read_text())
+        # Links to a section this page doesn't have go to that section on the home page instead of doing nothing.
+        t = re.sub(r'href="#([\w-]+)"', lambda m: m[0] if f'id="{m[1]}"' in t or f'id="{m[1]}"' not in home else f'href="/#{m[1]}"', t)
+        f.write_text(t)
     print("built", len(urls), "pages")
 
 

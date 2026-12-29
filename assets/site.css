@@ -642,3 +642,10 @@ body:has(nav details.menu[open]) .mbar{display:none}
 .calc .calc-out small{color:var(--mute-d)}
 .qchk{display:flex;align-items:center;gap:10px;font-weight:600;padding-top:28px}
 .qchk input{width:20px;height:20px}
+
+/* Local pages and footer address */
+.lpick{border-left:4px solid var(--blue);background:#f1f9fe;border-radius:0 14px 14px 0;padding:18px 20px;display:grid;gap:6px}
+.lpick h3{font-size:18px}
+#local .why-c a,.lpick a,.twocol .prose p a,#faq p a,#faq .lede a{color:var(--blue-d);text-decoration:underline}
+footer .faddr{grid-column:1/-1;font-size:14px;color:#aeb8c3}
+footer .faddr b{color:#fff}
